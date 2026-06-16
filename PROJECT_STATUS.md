@@ -110,3 +110,28 @@ Validation:
 
 Git:
 - Commit: 9f85edd Harden agri inventory domain logic and tests
+
+## Milestone 2B - Agri Inventory Views and Filters
+
+Status: Complete
+
+Scope:
+- Professionalized stock policy list, form, and search views.
+- Professionalized stock observation list, form, and search views.
+- Added search filters for active/archived policies.
+- Added stock observation filters for:
+  - stockout
+  - low stock
+  - normal
+  - excess
+- Added grouping by region, duka, product, state, source, and observed user.
+- Exposed policy thresholds, latest observation metrics, reorder suggestions, and variance fields.
+- Avoided placeholder stat buttons or unimplemented actions.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_inventory returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: 882a189 Professionalize agri inventory views and filters

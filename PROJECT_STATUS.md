@@ -312,3 +312,27 @@ Validation:
 
 Git:
 - Commit: a6c67fd Add inventory-aware agri sales confirmation checks
+
+## Milestone 5A - Payments and Credit Ledger Workflow Hardening
+
+Status: Complete
+
+Scope:
+- Hardened mobile payment reference tracking.
+- Added payment lifecycle states: draft, confirmed, reconciled, rejected.
+- Added confirmation, reconciliation, rejection, and reset actions.
+- Added farmer and sale-order alignment checks.
+- Normalized payment references.
+- Hardened credit ledger debit, credit, balance, and state behavior.
+- Added mobile-payment linkage to credit ledger.
+- Added credit ledger state transitions for open, partially paid, paid, overdue, and written off.
+- Professionalized payment and credit ledger views with headers, statusbars, filters, and grouped search.
+- Expanded payment and credit tests.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_payments returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: f5d3050 Harden agri payments and credit ledger workflow

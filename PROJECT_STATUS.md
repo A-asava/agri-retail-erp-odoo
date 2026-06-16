@@ -164,3 +164,24 @@ Validation:
 
 Git:
 - Commit: a5e15d9 Polish agri inventory security and demo data
+
+## Milestone 3A - Farm Input Product Catalog Foundation
+
+Status: Complete
+
+Scope:
+- Added agri input category model.
+- Added agri input product model.
+- Added catalog views for input categories and input products.
+- Added catalog access control.
+- Added catalog demo records for seeds, fertilizers, and crop protection.
+- Added catalog tests for code normalization, package size validation, price validation, product count, and optional Odoo product linkage.
+- Kept Odoo product linkage optional to avoid fragile product/accounting schema constraints during early catalog hardening.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_inventory returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: 6daf289 Add agri input product catalog foundation

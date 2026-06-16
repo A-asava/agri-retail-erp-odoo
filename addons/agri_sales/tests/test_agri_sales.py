@@ -75,9 +75,25 @@ class TestAgriSales(TransactionCase):
         })
 
     def _existing_odoo_product(self):
-        product = self.env["product.product"].search([], limit=1)
-        self.assertTrue(product, "Expected at least one existing Odoo product fixture.")
+        product = self.env["product.product"].search([("sale_ok", "=", True)], limit=1)
+        self.assertTrue(product, "Expected at least one existing saleable Odoo product fixture.")
         return product
+
+    def _create_stock_policy(self, duka, agri_product, min_qty=5.0, max_qty=100.0, reorder_qty=20.0):
+        return self.env["agri.stock.policy"].create({
+            "duka_id": duka.id,
+            "input_product_id": agri_product.id,
+            "min_qty": min_qty,
+            "max_qty": max_qty,
+            "reorder_qty": reorder_qty,
+        })
+
+    def _create_stock_observation(self, duka, agri_product, observed_qty):
+        return self.env["agri.duka.stock.observation"].create({
+            "duka_id": duka.id,
+            "input_product_id": agri_product.id,
+            "observed_qty": observed_qty,
+        })
 
     def test_sale_order_can_reference_farmer_and_duka(self):
         region = self._create_region()
@@ -236,3 +252,100 @@ class TestAgriSales(TransactionCase):
 
         with self.assertRaises(ValidationError):
             order.action_confirm()
+
+    def test_confirm_requires_stock_policy_for_agri_input_product(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+        farmer = self._create_farmer(region)
+        odoo_product = self._existing_odoo_product()
+        agri_product = self._create_input_product(product=odoo_product)
+        order = self._create_order(farmer=farmer, duka=duka)
+
+        self.env["sale.order.line"].create({
+            "order_id": order.id,
+            "agri_input_product_id": agri_product.id,
+            "product_uom_qty": 1.0,
+        })
+
+        with self.assertRaises(ValidationError):
+            order.action_confirm()
+
+    def test_confirm_requires_latest_stock_observation(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+        farmer = self._create_farmer(region)
+        odoo_product = self._existing_odoo_product()
+        agri_product = self._create_input_product(product=odoo_product)
+        order = self._create_order(farmer=farmer, duka=duka)
+
+        self._create_stock_policy(duka, agri_product)
+
+        self.env["sale.order.line"].create({
+            "order_id": order.id,
+            "agri_input_product_id": agri_product.id,
+            "product_uom_qty": 1.0,
+        })
+
+        with self.assertRaises(ValidationError):
+            order.action_confirm()
+
+    def test_confirm_rejects_stockout_observation(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+        farmer = self._create_farmer(region)
+        odoo_product = self._existing_odoo_product()
+        agri_product = self._create_input_product(product=odoo_product)
+        order = self._create_order(farmer=farmer, duka=duka)
+
+        self._create_stock_policy(duka, agri_product)
+        self._create_stock_observation(duka, agri_product, observed_qty=0.0)
+
+        self.env["sale.order.line"].create({
+            "order_id": order.id,
+            "agri_input_product_id": agri_product.id,
+            "product_uom_qty": 1.0,
+        })
+
+        with self.assertRaises(ValidationError):
+            order.action_confirm()
+
+    def test_confirm_rejects_insufficient_latest_stock(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+        farmer = self._create_farmer(region)
+        odoo_product = self._existing_odoo_product()
+        agri_product = self._create_input_product(product=odoo_product)
+        order = self._create_order(farmer=farmer, duka=duka)
+
+        self._create_stock_policy(duka, agri_product)
+        self._create_stock_observation(duka, agri_product, observed_qty=3.0)
+
+        self.env["sale.order.line"].create({
+            "order_id": order.id,
+            "agri_input_product_id": agri_product.id,
+            "product_uom_qty": 5.0,
+        })
+
+        with self.assertRaises(ValidationError):
+            order.action_confirm()
+
+    def test_confirm_allows_enough_latest_stock(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+        farmer = self._create_farmer(region)
+        odoo_product = self._existing_odoo_product()
+        agri_product = self._create_input_product(product=odoo_product)
+        order = self._create_order(farmer=farmer, duka=duka)
+
+        self._create_stock_policy(duka, agri_product)
+        self._create_stock_observation(duka, agri_product, observed_qty=10.0)
+
+        self.env["sale.order.line"].create({
+            "order_id": order.id,
+            "agri_input_product_id": agri_product.id,
+            "product_uom_qty": 2.0,
+        })
+
+        order.action_confirm()
+
+        self.assertIn(order.state, ("sale", "done"))

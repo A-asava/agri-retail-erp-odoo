@@ -141,10 +141,23 @@ class SaleOrder(models.Model):
             for line in order.order_line.filtered("agri_input_product_id"):
                 line._ensure_agri_input_product_sale_ready()
 
+    def _ensure_agri_inventory_available(self):
+        for order in self:
+            agri_lines = order.order_line.filtered("agri_input_product_id")
+            if not agri_lines:
+                continue
+
+            if not order.agri_duka_id:
+                raise ValidationError("A duka is required before confirming an agri sale with input products.")
+
+            for line in agri_lines:
+                line._ensure_agri_input_inventory_available(order.agri_duka_id)
+
     def action_confirm(self):
         self._ensure_active_agri_duka()
         self._ensure_active_agri_farmer()
         self._ensure_agri_lines_are_sale_ready()
+        self._ensure_agri_inventory_available()
         return super().action_confirm()
 
     def action_mark_awaiting_stock(self):
@@ -281,4 +294,72 @@ class SaleOrderLine(models.Model):
                 raise ValidationError(
                     "%s is not linked to an Odoo product. Link or sync the catalog item before confirming the sale order."
                     % agri_product.display_name
+                )
+
+    def _agri_stock_policy_domain(self, duka):
+        self.ensure_one()
+        agri_product = self.agri_input_product_id
+
+        if not agri_product:
+            return [("id", "=", 0)]
+
+        return [
+            ("duka_id", "=", duka.id),
+            ("input_product_id", "=", agri_product.id),
+            ("active", "=", True),
+        ]
+
+    def _latest_agri_stock_observation(self, duka):
+        self.ensure_one()
+        agri_product = self.agri_input_product_id
+
+        if not agri_product:
+            return self.env["agri.duka.stock.observation"]
+
+        return self.env["agri.duka.stock.observation"].search(
+            [
+                ("duka_id", "=", duka.id),
+                ("input_product_id", "=", agri_product.id),
+            ],
+            order="observed_at desc, id desc",
+            limit=1,
+        )
+
+    def _ensure_agri_input_inventory_available(self, duka):
+        StockPolicy = self.env["agri.stock.policy"]
+
+        for line in self:
+            agri_product = line.agri_input_product_id
+            if not agri_product or not agri_product.inventory_tracking:
+                continue
+
+            policy = StockPolicy.search(line._agri_stock_policy_domain(duka), limit=1)
+            if not policy:
+                raise ValidationError(
+                    "No active stock policy exists for %s at %s."
+                    % (agri_product.display_name, duka.display_name)
+                )
+
+            latest = line._latest_agri_stock_observation(duka)
+            if not latest:
+                raise ValidationError(
+                    "No stock observation exists for %s at %s."
+                    % (agri_product.display_name, duka.display_name)
+                )
+
+            if latest.state == "stockout" or latest.observed_qty <= 0:
+                raise ValidationError(
+                    "%s is currently stocked out at %s."
+                    % (agri_product.display_name, duka.display_name)
+                )
+
+            if latest.observed_qty < line.product_uom_qty:
+                raise ValidationError(
+                    "Insufficient stock for %s at %s. Available: %.2f, requested: %.2f."
+                    % (
+                        agri_product.display_name,
+                        duka.display_name,
+                        latest.observed_qty,
+                        line.product_uom_qty,
+                    )
                 )

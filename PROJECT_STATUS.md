@@ -226,3 +226,89 @@ Validation:
 
 Git:
 - Commit: 64aae4e Add safe Odoo product sync for agri input catalog
+
+## Milestone 4A - Agri Sales Order Header Workflow
+
+Status: Complete
+
+Scope:
+- Hardened agri sale order header fields.
+- Added agri region, farmer status, and farmer credit status visibility.
+- Added farmer/duka/field-agent operational alignment validation.
+- Added credit-sale validation for farmer credit status.
+- Added fulfillment lifecycle transitions:
+  - Awaiting Stock
+  - Ready for Pickup
+  - Collected
+  - Delivery Planned
+  - Delivered
+  - Cancelled
+- Added active duka and blocked farmer progression checks.
+- Added agri sales search filters and menu action.
+- Expanded agri sales tests.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_sales returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: 946a20b Harden agri sales order header workflow
+
+## Milestone 4B - Agri Input Catalog to Sales Order Lines
+
+Status: Complete
+
+Scope:
+- Connected agri input products to sale order lines.
+- Added agri input product, category, input type, and Odoo-product-link visibility on sale order lines.
+- Auto-filled sale order line product, name, UoM, and unit price from the agri input catalog.
+- Added confirmation checks for unlinked and non-saleable agri input products.
+- Fixed sale.order.line creation by applying agri input defaults before Odoo writes required sale-line fields.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_sales returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: 057b0f5 Connect agri input catalog to sales order lines
+
+## Milestone 4B - Agri Input Catalog to Sales Order Lines
+
+Status: Complete
+
+Scope:
+- Connected agri input products to sale order lines.
+- Added agri input product, category, input type, and Odoo-product-link visibility on sale order lines.
+- Auto-filled sale order line product, name, UoM, and unit price from the agri input catalog.
+- Added confirmation checks for unlinked and non-saleable agri input products.
+- Fixed sale.order.line creation by applying agri input defaults before Odoo writes required sale-line fields.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_sales returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: 057b0f5 Connect agri input catalog to sales order lines
+
+## Milestone 4C - Inventory-Aware Agri Sales Confirmation
+
+Status: Complete
+
+Scope:
+- Added stock-policy requirement before confirming agri input sales.
+- Added latest stock-observation requirement before confirming agri input sales.
+- Blocked confirmation when duka stock is missing, stocked out, or below ordered quantity.
+- Allowed confirmation when latest observed stock is sufficient.
+- Connected visible sale order workflow to real duka inventory control.
+- Added tests for no policy, no observation, stockout, insufficient stock, and enough stock.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_sales returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: a6c67fd Add inventory-aware agri sales confirmation checks

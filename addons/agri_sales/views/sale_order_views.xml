@@ -4,19 +4,92 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='order_line']//list//field[@name='product_id']" position="before">
+                <field name="agri_input_product_id"/>
+                <field name="agri_input_category_id" optional="hide"/>
+                <field name="agri_input_type" optional="hide"/>
+                <field name="agri_has_odoo_product" optional="hide"/>
+            </xpath>
+
             <xpath expr="//sheet/notebook" position="inside">
                 <page string="Agri Retail">
                     <group>
-                        <field name="agri_farmer_id"/>
-                        <field name="agri_duka_id"/>
-                        <field name="agri_field_agent_id"/>
-                        <field name="agri_sale_channel"/>
-                        <field name="agri_order_mode"/>
-                        <field name="agri_fulfillment_state"/>
-                        <field name="agri_mobile_reference"/>
+                        <group string="Farmer and Duka">
+                            <field name="agri_farmer_id"/>
+                            <field name="agri_farmer_status" readonly="1"/>
+                            <field name="agri_farmer_credit_status" readonly="1"/>
+                            <field name="agri_duka_id"/>
+                            <field name="agri_region_id" readonly="1"/>
+                            <field name="agri_field_agent_id"/>
+                        </group>
+
+                        <group string="Sales Workflow">
+                            <field name="agri_sale_channel"/>
+                            <field name="agri_order_mode"/>
+                            <field name="agri_fulfillment_state"/>
+                            <field name="agri_mobile_reference"/>
+                        </group>
+                    </group>
+
+                    <group string="Agri Notes">
+                        <field name="agri_notes" nolabel="1"/>
                     </group>
                 </page>
             </xpath>
         </field>
     </record>
+
+    <record id="view_sale_order_search_agri_retail" model="ir.ui.view">
+        <field name="name">sale.order.search.agri.retail</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <search string="Search Agri Sales Orders">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="agri_farmer_id"/>
+                <field name="agri_duka_id"/>
+                <field name="agri_region_id"/>
+                <field name="agri_field_agent_id"/>
+                <field name="agri_sale_channel"/>
+                <field name="agri_order_mode"/>
+                <field name="agri_fulfillment_state"/>
+                <field name="state"/>
+
+                <filter string="Agri Orders" name="agri_orders" domain="['|', ('agri_farmer_id', '!=', False), ('agri_duka_id', '!=', False)]"/>
+                <filter string="Awaiting Stock" name="awaiting_stock" domain="[('agri_fulfillment_state', '=', 'awaiting_stock')]"/>
+                <filter string="Ready for Pickup" name="ready_for_pickup" domain="[('agri_fulfillment_state', '=', 'ready_for_pickup')]"/>
+                <filter string="Collected" name="collected" domain="[('agri_fulfillment_state', '=', 'collected')]"/>
+                <filter string="Delivery Planned" name="delivery_planned" domain="[('agri_fulfillment_state', '=', 'delivery_planned')]"/>
+                <filter string="Delivered" name="delivered" domain="[('agri_fulfillment_state', '=', 'delivered')]"/>
+                <filter string="Credit Orders" name="credit_orders" domain="[('agri_order_mode', '=', 'credit')]"/>
+
+                <group expand="0" string="Group By">
+                    <filter string="Duka" name="group_duka" context="{'group_by': 'agri_duka_id'}"/>
+                    <filter string="Region" name="group_region" context="{'group_by': 'agri_region_id'}"/>
+                    <filter string="Farmer" name="group_farmer" context="{'group_by': 'agri_farmer_id'}"/>
+                    <filter string="Field Agent" name="group_field_agent" context="{'group_by': 'agri_field_agent_id'}"/>
+                    <filter string="Sale Channel" name="group_sale_channel" context="{'group_by': 'agri_sale_channel'}"/>
+                    <filter string="Order Mode" name="group_order_mode" context="{'group_by': 'agri_order_mode'}"/>
+                    <filter string="Fulfillment State" name="group_fulfillment_state" context="{'group_by': 'agri_fulfillment_state'}"/>
+                    <filter string="Salesperson" name="group_user" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_agri_sale_order" model="ir.actions.act_window">
+        <field name="name">Agri Sales Orders</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sale_order_search_agri_retail"/>
+        <field name="context">{'search_default_agri_orders': 1, 'default_agri_sale_channel': 'duka', 'default_agri_order_mode': 'cash'}</field>
+    </record>
+
+    <menuitem id="menu_agri_sale_orders"
+              name="Agri Sales Orders"
+              parent="agri_sales.menu_agri_sales"
+              action="action_agri_sale_order"
+              sequence="10"
+              groups="agri_core.group_agri_user"/>
 </odoo>

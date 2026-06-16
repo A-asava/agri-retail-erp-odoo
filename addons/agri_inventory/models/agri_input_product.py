@@ -19,7 +19,7 @@ class AgriInputProduct(models.Model):
         "product.product",
         string="Linked Odoo Product",
         ondelete="restrict",
-        help="Optional link to an official Odoo product. This is kept optional to avoid fragile product creation during early catalog hardening.",
+        help="Optional link to an official Odoo product. Created only when the Odoo product schema is safe for ORM creation.",
     )
     has_odoo_product = fields.Boolean(compute="_compute_has_odoo_product", store=True)
 
@@ -102,6 +102,118 @@ class AgriInputProduct(models.Model):
         for rec in self:
             if rec.recommended_retail_price < 0:
                 raise ValidationError("Recommended retail price cannot be negative.")
+
+    def _default_product_category(self):
+        category = self.env.ref("product.product_category_all", raise_if_not_found=False)
+        if not category:
+            category = self.env["product.category"].search([], limit=1)
+        return category
+
+    def _missing_unmapped_required_product_template_columns(self):
+        ProductTemplate = self.env["product.template"]
+
+        self.env.cr.execute(
+            """
+            SELECT column_name
+            FROM information_schema.columns
+            WHERE table_schema = current_schema()
+              AND table_name = 'product_template'
+              AND is_nullable = 'NO'
+              AND column_default IS NULL
+            ORDER BY column_name
+            """
+        )
+
+        required_columns = {row[0] for row in self.env.cr.fetchall()}
+        orm_columns = {
+            name
+            for name, field in ProductTemplate._fields.items()
+            if getattr(field, "store", False)
+        }
+
+        orm_managed_columns = {
+            "id",
+            "create_uid",
+            "create_date",
+            "write_uid",
+            "write_date",
+        }
+
+        return sorted(required_columns - orm_columns - orm_managed_columns)
+
+    def _ensure_product_creation_schema_is_safe(self):
+        missing_columns = self._missing_unmapped_required_product_template_columns()
+        if missing_columns:
+            raise ValidationError(
+                "Cannot create an Odoo product safely because product_template has required "
+                "database columns that are not loaded as ORM fields: %s. "
+                "Link an existing Odoo product for now, or fix the Odoo product schema/module state before syncing."
+                % ", ".join(missing_columns)
+            )
+
+    def _prepare_odoo_product_vals(self):
+        self.ensure_one()
+
+        Product = self.env["product.product"]
+        ProductTemplate = self.env["product.template"]
+        product_category = self._default_product_category()
+        uom = self.default_uom_id or self._default_uom()
+
+        product_fields = Product._fields
+        template_fields = ProductTemplate._fields
+
+        vals = {
+            "name": self.name,
+            "default_code": self.code,
+            "uom_id": uom.id,
+            "uom_po_id": uom.id,
+            "list_price": self.recommended_retail_price,
+            "sale_ok": self.sale_ok,
+            "purchase_ok": True,
+        }
+
+        if product_category:
+            vals["categ_id"] = product_category.id
+
+        if "type" in template_fields or "type" in product_fields:
+            vals["type"] = "consu"
+
+        if "is_storable" in template_fields or "is_storable" in product_fields:
+            vals["is_storable"] = bool(self.inventory_tracking)
+
+        if "tracking" in template_fields or "tracking" in product_fields:
+            vals["tracking"] = "none"
+
+        if "service_tracking" in template_fields or "service_tracking" in product_fields:
+            vals["service_tracking"] = "no"
+
+        if "sale_line_warn" in template_fields or "sale_line_warn" in product_fields:
+            vals["sale_line_warn"] = "no-message"
+
+        if "purchase_line_warn" in template_fields or "purchase_line_warn" in product_fields:
+            vals["purchase_line_warn"] = "no-message"
+
+        if "invoice_policy" in template_fields or "invoice_policy" in product_fields:
+            vals["invoice_policy"] = "order"
+
+        return vals
+
+    def action_create_odoo_product(self):
+        Product = self.env["product.product"]
+
+        for rec in self:
+            if rec.product_id:
+                continue
+
+            existing = Product.search([("default_code", "=", rec.code)], limit=1)
+            if existing:
+                rec.product_id = existing
+                continue
+
+            rec._ensure_product_creation_schema_is_safe()
+            rec.product_id = Product.create(rec._prepare_odoo_product_vals())
+
+        return True
 
     def action_archive_product(self):
         for rec in self:

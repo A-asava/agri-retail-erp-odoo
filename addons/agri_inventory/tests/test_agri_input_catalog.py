@@ -84,3 +84,58 @@ class TestAgriInputCatalog(TransactionCase):
 
         self.assertFalse(product.product_id)
         self.assertFalse(product.has_odoo_product)
+
+    def test_action_create_odoo_product_links_existing_product(self):
+        category = self._create_category()
+        agri_product = self._create_product(category)
+        existing_product = self.env["product.product"].search([], limit=1)
+
+        self.assertTrue(existing_product, "Expected at least one existing Odoo product fixture.")
+        existing_product.default_code = agri_product.code
+
+        agri_product.action_create_odoo_product()
+
+        self.assertEqual(agri_product.product_id, existing_product)
+        self.assertTrue(agri_product.has_odoo_product)
+
+    def test_action_create_odoo_product_creates_when_schema_is_safe_or_blocks_cleanly(self):
+        category = self._create_category()
+        agri_product = self._create_product(
+            category,
+            name="Hybrid Maize Seed Sync Test",
+            recommended_retail_price=650.0,
+        )
+
+        missing_columns = agri_product._missing_unmapped_required_product_template_columns()
+
+        if missing_columns:
+            with self.assertRaises(ValidationError):
+                agri_product.action_create_odoo_product()
+            self.assertFalse(agri_product.product_id)
+            return
+
+        agri_product.action_create_odoo_product()
+
+        self.assertTrue(agri_product.product_id)
+        self.assertTrue(agri_product.has_odoo_product)
+        self.assertEqual(agri_product.product_id.default_code, agri_product.code)
+        self.assertEqual(agri_product.product_id.name, agri_product.name)
+        self.assertEqual(agri_product.product_id.list_price, agri_product.recommended_retail_price)
+
+    def test_action_create_odoo_product_is_idempotent(self):
+        category = self._create_category()
+        agri_product = self._create_product(category)
+        existing_product = self.env["product.product"].search([], limit=1)
+
+        if agri_product._missing_unmapped_required_product_template_columns():
+            self.assertTrue(existing_product, "Expected at least one existing Odoo product fixture.")
+            existing_product.default_code = agri_product.code
+
+        agri_product.action_create_odoo_product()
+        first_product = agri_product.product_id
+
+        agri_product.action_create_odoo_product()
+        second_product = agri_product.product_id
+
+        self.assertTrue(first_product)
+        self.assertEqual(first_product, second_product)

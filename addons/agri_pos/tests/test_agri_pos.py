@@ -25,7 +25,7 @@ class TestAgriPos(TransactionCase):
             "status": status,
         })
 
-    def _create_farmer(self, region, duka=None, status="active"):
+    def _create_farmer(self, region, duka=None, status="active", credit_status="eligible"):
         partner = self.env["res.partner"].create({
             "name": f"POS Farmer Partner {uuid4().hex[:6]}",
         })
@@ -37,7 +37,7 @@ class TestAgriPos(TransactionCase):
             "preferred_duka_id": duka.id if duka else False,
             "partner_id": partner.id,
             "status": status,
-            "credit_status": "eligible",
+            "credit_status": credit_status,
         })
 
     def _existing_odoo_product(self, exclude_ids=None):
@@ -65,7 +65,7 @@ class TestAgriPos(TransactionCase):
 
         return Category.create(vals)
 
-    def _create_input_product(self, product=None, price=250.0):
+    def _create_input_product(self, product=None, price=250.0, sale_ok=True):
         Product = self.env["agri.input.product"]
         uom = self.env.ref("uom.product_uom_unit", raise_if_not_found=False)
 
@@ -89,11 +89,37 @@ class TestAgriPos(TransactionCase):
             selection = Product._fields["seasonality"].selection
             vals["seasonality"] = "all_year" if any(item[0] == "all_year" for item in selection) else selection[0][0]
         if "sale_ok" in Product._fields:
-            vals["sale_ok"] = True
+            vals["sale_ok"] = sale_ok
         if "inventory_tracking" in Product._fields:
             vals["inventory_tracking"] = True
 
         return Product.create(vals)
+
+    def _create_stock_policy(self, duka, agri_input, min_qty=5.0, max_qty=50.0, reorder_qty=20.0):
+        vals = {
+            "duka_id": duka.id,
+            "input_product_id": agri_input.id,
+            "min_qty": min_qty,
+            "max_qty": max_qty,
+            "reorder_qty": reorder_qty,
+        }
+
+        if agri_input.product_id:
+            vals["product_id"] = agri_input.product_id.id
+
+        return self.env["agri.stock.policy"].create(vals)
+
+    def _create_stock_observation(self, duka, agri_input, observed_qty):
+        vals = {
+            "duka_id": duka.id,
+            "input_product_id": agri_input.id,
+            "observed_qty": observed_qty,
+        }
+
+        if agri_input.product_id:
+            vals["product_id"] = agri_input.product_id.id
+
+        return self.env["agri.duka.stock.observation"].create(vals)
 
     def test_pos_config_can_link_active_duka(self):
         region = self._create_region()
@@ -143,6 +169,8 @@ class TestAgriPos(TransactionCase):
         self.assertIn("agri_mobile_reference", PosOrder._fields)
         self.assertIn("agri_input_line_count", PosOrder._fields)
         self.assertIn("agri_input_total_amount", PosOrder._fields)
+        self.assertIn("agri_is_credit_mode", PosOrder._fields)
+        self.assertIn("agri_is_mobile_mode", PosOrder._fields)
 
     def test_pos_order_line_agri_fields_are_registered(self):
         PosLine = self.env["pos.order.line"]
@@ -152,6 +180,9 @@ class TestAgriPos(TransactionCase):
         self.assertIn("agri_recommended_retail_price", PosLine._fields)
         self.assertIn("agri_duka_id", PosLine._fields)
         self.assertIn("agri_farmer_id", PosLine._fields)
+        self.assertIn("agri_latest_observed_qty", PosLine._fields)
+        self.assertIn("agri_stock_policy_id", PosLine._fields)
+        self.assertIn("agri_stock_observation_id", PosLine._fields)
 
     def test_pos_order_rejects_farmer_duka_region_mismatch(self):
         region_a = self._create_region("POSA")
@@ -175,6 +206,20 @@ class TestAgriPos(TransactionCase):
         with self.assertRaises(ValidationError):
             order._check_agri_mobile_reference()
 
+    def test_pos_order_rejects_mixed_without_mobile_reference(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+        farmer = self._create_farmer(region, duka=duka)
+
+        order = self.env["pos.order"].new({
+            "agri_order_mode": "mixed",
+            "agri_farmer_id": farmer.id,
+            "agri_duka_id": duka.id,
+        })
+
+        with self.assertRaises(ValidationError):
+            order._check_agri_mobile_reference()
+
     def test_pos_order_accepts_and_normalizes_mobile_reference(self):
         order = self.env["pos.order"].new({
             "agri_order_mode": "mobile_money",
@@ -184,6 +229,28 @@ class TestAgriPos(TransactionCase):
         order._check_agri_mobile_reference()
 
         self.assertEqual(order.agri_mobile_reference, "MPESA-POS-001")
+
+    def test_pos_credit_mode_requires_farmer(self):
+        order = self.env["pos.order"].new({
+            "agri_order_mode": "credit",
+        })
+
+        with self.assertRaises(ValidationError):
+            order._check_agri_credit_rules()
+
+    def test_pos_credit_mode_rejects_blocked_farmer(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+        farmer = self._create_farmer(region, duka=duka, credit_status="blocked")
+
+        order = self.env["pos.order"].new({
+            "agri_order_mode": "credit",
+            "agri_farmer_id": farmer.id,
+            "agri_duka_id": duka.id,
+        })
+
+        with self.assertRaises(ValidationError):
+            order._check_agri_credit_rules()
 
     def test_pos_order_line_maps_odoo_product_to_agri_input_product(self):
         product = self._existing_odoo_product()
@@ -229,3 +296,71 @@ class TestAgriPos(TransactionCase):
 
         with self.assertRaises(ValidationError):
             line._check_agri_input_product_alignment()
+
+    def test_pos_input_line_requires_stock_policy(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+        product = self._existing_odoo_product()
+        agri_input = self._create_input_product(product=product, price=300.0)
+
+        line = self.env["pos.order.line"].new({
+            "product_id": product.id,
+            "agri_input_product_id": agri_input.id,
+            "qty": 1.0,
+            "price_unit": 300.0,
+        })
+
+        with self.assertRaises(ValidationError):
+            line._ensure_agri_input_inventory_available(duka)
+
+    def test_pos_input_line_requires_stock_observation(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+        product = self._existing_odoo_product()
+        agri_input = self._create_input_product(product=product, price=300.0)
+        self._create_stock_policy(duka, agri_input)
+
+        line = self.env["pos.order.line"].new({
+            "product_id": product.id,
+            "agri_input_product_id": agri_input.id,
+            "qty": 1.0,
+            "price_unit": 300.0,
+        })
+
+        with self.assertRaises(ValidationError):
+            line._ensure_agri_input_inventory_available(duka)
+
+    def test_pos_input_line_rejects_insufficient_stock(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+        product = self._existing_odoo_product()
+        agri_input = self._create_input_product(product=product, price=300.0)
+        self._create_stock_policy(duka, agri_input)
+        self._create_stock_observation(duka, agri_input, observed_qty=1.0)
+
+        line = self.env["pos.order.line"].new({
+            "product_id": product.id,
+            "agri_input_product_id": agri_input.id,
+            "qty": 2.0,
+            "price_unit": 300.0,
+        })
+
+        with self.assertRaises(ValidationError):
+            line._ensure_agri_input_inventory_available(duka)
+
+    def test_pos_input_line_allows_available_stock(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+        product = self._existing_odoo_product()
+        agri_input = self._create_input_product(product=product, price=300.0)
+        self._create_stock_policy(duka, agri_input)
+        self._create_stock_observation(duka, agri_input, observed_qty=10.0)
+
+        line = self.env["pos.order.line"].new({
+            "product_id": product.id,
+            "agri_input_product_id": agri_input.id,
+            "qty": 2.0,
+            "price_unit": 300.0,
+        })
+
+        line._ensure_agri_input_inventory_available(duka)

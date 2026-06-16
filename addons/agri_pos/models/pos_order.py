@@ -68,6 +68,16 @@ class PosOrder(models.Model):
         store=True,
         currency_field="currency_id",
     )
+    agri_is_credit_mode = fields.Boolean(
+        string="Agri Credit Mode",
+        compute="_compute_agri_payment_flags",
+        store=True,
+    )
+    agri_is_mobile_mode = fields.Boolean(
+        string="Agri Mobile Mode",
+        compute="_compute_agri_payment_flags",
+        store=True,
+    )
 
     @api.depends("lines.agri_input_product_id", "lines.qty", "lines.price_subtotal_incl")
     def _compute_agri_input_summary(self):
@@ -77,16 +87,28 @@ class PosOrder(models.Model):
             order.agri_input_item_qty = sum(input_lines.mapped("qty"))
             order.agri_input_total_amount = sum(input_lines.mapped("price_subtotal_incl"))
 
+    @api.depends("agri_order_mode")
+    def _compute_agri_payment_flags(self):
+        for order in self:
+            order.agri_is_credit_mode = order.agri_order_mode in ("credit", "mixed")
+            order.agri_is_mobile_mode = order.agri_order_mode in ("mobile_money", "mixed")
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             self._prepare_agri_pos_order_vals(vals)
-        return super().create(vals_list)
+
+        orders = super().create(vals_list)
+        orders._ensure_agri_pos_order_ready()
+        return orders
 
     def write(self, vals):
         vals = dict(vals)
         self._prepare_agri_pos_order_vals(vals)
-        return super().write(vals)
+
+        result = super().write(vals)
+        self._ensure_agri_pos_order_ready()
+        return result
 
     @api.model
     def _prepare_agri_pos_order_vals(self, vals):
@@ -142,6 +164,21 @@ class PosOrder(models.Model):
             if farmer.preferred_duka_id and not order.agri_duka_id:
                 order.agri_duka_id = farmer.preferred_duka_id
 
+    def _agri_credit_modes(self):
+        return ("credit", "mixed")
+
+    def _agri_mobile_modes(self):
+        return ("mobile_money", "mixed")
+
+    def _ensure_agri_pos_order_ready(self):
+        self._check_agri_duka_active()
+        self._check_agri_farmer_active()
+        self._check_agri_farmer_duka_alignment()
+        self._check_agri_mobile_reference()
+        self._check_agri_credit_rules()
+        self._check_agri_input_lines_require_duka()
+        self._ensure_agri_pos_inventory_available()
+
     @api.constrains("agri_duka_id")
     def _check_agri_duka_active(self):
         for order in self:
@@ -166,17 +203,43 @@ class PosOrder(models.Model):
     @api.constrains("agri_order_mode", "agri_mobile_reference")
     def _check_agri_mobile_reference(self):
         for order in self:
-            if order.agri_order_mode == "mobile_money" and not order.agri_mobile_reference:
-                raise ValidationError("A mobile money reference is required for mobile-money POS orders.")
+            if order.agri_order_mode in order._agri_mobile_modes() and not order.agri_mobile_reference:
+                raise ValidationError("A mobile money reference is required for mobile or mixed POS orders.")
 
             if order.agri_mobile_reference:
-                order.agri_mobile_reference = order.agri_mobile_reference.strip().upper()
+                normalized_reference = order.agri_mobile_reference.strip().upper()
+                if order.agri_mobile_reference != normalized_reference:
+                    order.agri_mobile_reference = normalized_reference
+
+    @api.constrains("agri_order_mode", "agri_farmer_id")
+    def _check_agri_credit_rules(self):
+        for order in self:
+            if order.agri_order_mode not in order._agri_credit_modes():
+                continue
+
+            farmer = order.agri_farmer_id
+            if not farmer:
+                raise ValidationError("Credit and mixed POS orders must be linked to a farmer.")
+
+            if farmer.credit_status == "blocked":
+                raise ValidationError("This farmer is blocked from credit POS purchases.")
+
+            if order.agri_order_mode == "credit" and farmer.credit_status not in ("eligible", "limited"):
+                raise ValidationError("This farmer is not eligible for credit POS purchases.")
 
     @api.constrains("lines", "agri_duka_id")
     def _check_agri_input_lines_require_duka(self):
         for order in self:
             if order.lines.filtered(lambda line: line.agri_input_product_id) and not order.agri_duka_id:
                 raise ValidationError("POS orders containing agri input products must be linked to a duka.")
+
+    def _ensure_agri_pos_inventory_available(self):
+        for order in self:
+            input_lines = order.lines.filtered(lambda line: line.agri_input_product_id)
+            if not input_lines:
+                continue
+
+            input_lines._ensure_agri_input_inventory_available(order.agri_duka_id)
 
     def action_view_agri_input_lines(self):
         self.ensure_one()

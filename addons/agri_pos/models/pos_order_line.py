@@ -42,22 +42,64 @@ class PosOrderLine(models.Model):
         store=True,
         readonly=True,
     )
+    agri_latest_observed_qty = fields.Float(
+        string="Latest Observed Stock",
+        compute="_compute_agri_stock_snapshot",
+        store=False,
+    )
+    agri_stock_policy_id = fields.Many2one(
+        "agri.stock.policy",
+        string="Agri Stock Policy",
+        compute="_compute_agri_stock_snapshot",
+        store=False,
+    )
+    agri_stock_observation_id = fields.Many2one(
+        "agri.duka.stock.observation",
+        string="Latest Stock Observation",
+        compute="_compute_agri_stock_snapshot",
+        store=False,
+    )
 
     @api.depends("agri_input_product_id")
     def _compute_agri_input_flags(self):
         for line in self:
             line.agri_is_input_product = bool(line.agri_input_product_id)
 
+    @api.depends("agri_input_product_id", "order_id.agri_duka_id")
+    def _compute_agri_stock_snapshot(self):
+        for line in self:
+            policy = self.env["agri.stock.policy"]
+            observation = self.env["agri.duka.stock.observation"]
+
+            if line.agri_input_product_id and line.order_id.agri_duka_id:
+                policy = line._latest_agri_stock_policy(line.order_id.agri_duka_id)
+                observation = line._latest_agri_stock_observation(line.order_id.agri_duka_id)
+
+            line.agri_stock_policy_id = policy
+            line.agri_stock_observation_id = observation
+            line.agri_latest_observed_qty = observation.observed_qty if observation else 0.0
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             self._prepare_agri_input_line_vals(vals)
-        return super().create(vals_list)
+
+        lines = super().create(vals_list)
+        lines._ensure_parent_agri_pos_orders_ready()
+        return lines
 
     def write(self, vals):
         vals = dict(vals)
         self._prepare_agri_input_line_vals(vals)
-        return super().write(vals)
+
+        result = super().write(vals)
+        self._ensure_parent_agri_pos_orders_ready()
+        return result
+
+    def _ensure_parent_agri_pos_orders_ready(self):
+        orders = self.mapped("order_id")
+        if orders:
+            orders._ensure_agri_pos_order_ready()
 
     @api.model
     def _find_agri_input_product_for_odoo_product(self, product_id):
@@ -129,4 +171,82 @@ class PosOrderLine(models.Model):
             if line.product_id != agri_input.product_id:
                 raise ValidationError(
                     "The POS line product must match the linked agri input product's Odoo product."
+                )
+
+    def _agri_stock_policy_domain(self, duka):
+        self.ensure_one()
+
+        if not duka or not self.agri_input_product_id:
+            return []
+
+        return [
+            ("duka_id", "=", duka.id),
+            ("input_product_id", "=", self.agri_input_product_id.id),
+        ]
+
+    def _agri_stock_observation_domain(self, duka):
+        self.ensure_one()
+
+        if not duka or not self.agri_input_product_id:
+            return []
+
+        return [
+            ("duka_id", "=", duka.id),
+            ("input_product_id", "=", self.agri_input_product_id.id),
+        ]
+
+    def _latest_agri_stock_policy(self, duka):
+        self.ensure_one()
+
+        domain = self._agri_stock_policy_domain(duka)
+        if not domain:
+            return self.env["agri.stock.policy"]
+
+        return self.env["agri.stock.policy"].search(domain, limit=1)
+
+    def _latest_agri_stock_observation(self, duka):
+        self.ensure_one()
+
+        domain = self._agri_stock_observation_domain(duka)
+        if not domain:
+            return self.env["agri.duka.stock.observation"]
+
+        return self.env["agri.duka.stock.observation"].search(
+            domain,
+            order="create_date desc, id desc",
+            limit=1,
+        )
+
+    def _ensure_agri_input_inventory_available(self, duka):
+        for line in self:
+            agri_input = line.agri_input_product_id
+            if not agri_input or line.qty <= 0:
+                continue
+
+            if not duka:
+                raise ValidationError("POS orders containing agri input products must be linked to a duka.")
+
+            if agri_input.sale_ok is False:
+                raise ValidationError("This agri input product is not enabled for sale.")
+
+            policy = line._latest_agri_stock_policy(duka)
+            if not policy:
+                raise ValidationError(
+                    "No stock policy exists for this duka and agri input product."
+                )
+
+            latest = line._latest_agri_stock_observation(duka)
+            if not latest:
+                raise ValidationError(
+                    "No stock observation exists for this duka and agri input product."
+                )
+
+            if latest.observed_qty <= 0:
+                raise ValidationError(
+                    "This agri input product is currently out of stock for the selected duka."
+                )
+
+            if latest.observed_qty < line.qty:
+                raise ValidationError(
+                    "Insufficient observed stock for this agri input product in the selected duka."
                 )

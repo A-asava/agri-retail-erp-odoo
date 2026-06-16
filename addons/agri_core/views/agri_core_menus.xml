@@ -1,0 +1,4 @@
+<odoo>
+    <menuitem id="menu_agri_root" name="Agri Retail ERP" sequence="10" groups="agri_core.group_agri_user"/>
+    <menuitem id="menu_agri_core" name="Core" parent="menu_agri_root" sequence="10" groups="agri_core.group_agri_user"/>
+</odoo>

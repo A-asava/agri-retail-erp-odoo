@@ -1,0 +1,18 @@
+<odoo>
+    <record id="view_agri_credit_ledger_tree" model="ir.ui.view">
+        <field name="name">agri.credit.ledger.list</field>
+        <field name="model">agri.credit.ledger</field>
+        <field name="arch" type="xml"><list><field name="farmer_id"/><field name="sale_order_id"/><field name="debit_amount"/><field name="credit_amount"/><field name="balance_amount"/><field name="due_date"/><field name="state"/></list></field>
+    </record>
+    <record id="view_agri_credit_ledger_form" model="ir.ui.view">
+        <field name="name">agri.credit.ledger.form</field>
+        <field name="model">agri.credit.ledger</field>
+        <field name="arch" type="xml"><form><sheet><group><field name="farmer_id"/><field name="sale_order_id"/><field name="debit_amount"/><field name="credit_amount"/><field name="balance_amount"/><field name="due_date"/><field name="state"/></group><field name="notes"/></sheet></form></field>
+    </record>
+    <record id="action_agri_credit_ledger" model="ir.actions.act_window">
+        <field name="name">Credit Ledger</field>
+        <field name="res_model">agri.credit.ledger</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_agri_credit_ledger" name="Credit Ledger" parent="agri_payments.menu_agri_payments" action="action_agri_credit_ledger" sequence="20" groups="agri_core.group_agri_user"/>
+</odoo>

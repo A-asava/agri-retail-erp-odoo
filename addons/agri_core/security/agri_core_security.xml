@@ -1,0 +1,21 @@
+<odoo>
+    <record id="group_agri_user" model="res.groups">
+        <field name="name">Agri User</field>
+    </record>
+    <record id="group_agri_field_agent" model="res.groups">
+        <field name="name">Agri Field Agent</field>
+        <field name="implied_ids" eval="[(4, ref('agri_core.group_agri_user'))]"/>
+    </record>
+    <record id="group_agri_duka_manager" model="res.groups">
+        <field name="name">Agri Duka Manager</field>
+        <field name="implied_ids" eval="[(4, ref('agri_core.group_agri_user'))]"/>
+    </record>
+    <record id="group_agri_operations_manager" model="res.groups">
+        <field name="name">Agri Operations Manager</field>
+        <field name="implied_ids" eval="[(4, ref('agri_core.group_agri_user'))]"/>
+    </record>
+    <record id="group_agri_admin" model="res.groups">
+        <field name="name">Agri Administrator</field>
+        <field name="implied_ids" eval="[(4, ref('agri_core.group_agri_operations_manager'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,22 @@
+{
+    "name": "Agri Retail Core",
+    "summary": "Farmer, duka, field-agent, and region foundation for rural retail ERP.",
+    "version": "18.0.1.0.0",
+    "category": "Agriculture/Retail",
+    "author": "Saidi Abdulaziz",
+    "license": "LGPL-3",
+    "depends": ["base", "mail", "contacts"],
+    "data": [
+        "security/agri_core_security.xml",
+        "security/ir.model.access.csv",
+        "views/agri_core_menus.xml",
+        "views/agri_region_views.xml",
+        "views/agri_farmer_group_views.xml",
+        "views/agri_duka_views.xml",
+        "views/agri_field_agent_views.xml",
+        "views/agri_farmer_views.xml",
+        "data/agri_core_demo.xml",
+    ],
+    "application": True,
+    "installable": True,
+}

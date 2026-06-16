@@ -1,0 +1,26 @@
+<odoo>
+    <record id="region_kenya_west" model="agri.region">
+        <field name="name">Kenya West Demo Region</field>
+        <field name="code">KE-WEST</field>
+    </record>
+    <record id="duka_kakamega_demo" model="agri.duka">
+        <field name="name">Kakamega Demo Duka</field>
+        <field name="code">DUKA-KAK-001</field>
+        <field name="region_id" ref="agri_core.region_kenya_west"/>
+    </record>
+    <record id="agent_demo" model="agri.field.agent">
+        <field name="name">Demo Field Agent</field>
+        <field name="code">AGT-001</field>
+        <field name="region_id" ref="agri_core.region_kenya_west"/>
+        <field name="duka_id" ref="agri_core.duka_kakamega_demo"/>
+    </record>
+    <record id="farmer_demo" model="agri.farmer">
+        <field name="name">Demo Farmer</field>
+        <field name="farmer_code">FARM-001</field>
+        <field name="phone">0700000001</field>
+        <field name="region_id" ref="agri_core.region_kenya_west"/>
+        <field name="preferred_duka_id" ref="agri_core.duka_kakamega_demo"/>
+        <field name="field_agent_id" ref="agri_core.agent_demo"/>
+        <field name="status">active</field>
+    </record>
+</odoo>

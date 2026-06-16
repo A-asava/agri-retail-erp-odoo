@@ -1,0 +1,10 @@
+<odoo>
+    <template id="report_farmer_purchase_history_document">
+        <t t-call="web.external_layout">
+            <main>
+                <h2>Farmer Purchase History</h2>
+                <p>This QWeb report template will be completed after the sale-order workflow is stable.</p>
+            </main>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,3 @@
+<odoo>
+    <menuitem id="menu_agri_payments" name="Payments and Credit" parent="agri_core.menu_agri_root" sequence="40" groups="agri_core.group_agri_user"/>
+</odoo>

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_agri_stock_policy_user,agri.stock.policy user,model_agri_stock_policy,agri_core.group_agri_user,1,0,0,0
+access_agri_stock_policy_inventory,agri.stock.policy inventory,model_agri_stock_policy,agri_core.group_agri_operations_manager,1,1,1,0
+access_agri_stock_policy_admin,agri.stock.policy admin,model_agri_stock_policy,agri_core.group_agri_admin,1,1,1,1
+access_agri_duka_stock_observation_user,agri.duka.stock.observation user,model_agri_duka_stock_observation,agri_core.group_agri_user,1,0,0,0
+access_agri_duka_stock_observation_manager,agri.duka.stock.observation manager,model_agri_duka_stock_observation,agri_core.group_agri_duka_manager,1,1,1,0
+access_agri_duka_stock_observation_admin,agri.duka.stock.observation admin,model_agri_duka_stock_observation,agri_core.group_agri_admin,1,1,1,1

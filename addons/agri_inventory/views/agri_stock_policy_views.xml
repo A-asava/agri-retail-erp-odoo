@@ -1,0 +1,18 @@
+<odoo>
+    <record id="view_agri_stock_policy_tree" model="ir.ui.view">
+        <field name="name">agri.stock.policy.list</field>
+        <field name="model">agri.stock.policy</field>
+        <field name="arch" type="xml"><list><field name="duka_id"/><field name="product_id"/><field name="min_qty"/><field name="max_qty"/><field name="reorder_qty"/><field name="active"/></list></field>
+    </record>
+    <record id="view_agri_stock_policy_form" model="ir.ui.view">
+        <field name="name">agri.stock.policy.form</field>
+        <field name="model">agri.stock.policy</field>
+        <field name="arch" type="xml"><form><sheet><group><field name="duka_id"/><field name="product_id"/><field name="min_qty"/><field name="max_qty"/><field name="reorder_qty"/><field name="active"/></group><field name="notes"/></sheet></form></field>
+    </record>
+    <record id="action_agri_stock_policy" model="ir.actions.act_window">
+        <field name="name">Stock Policies</field>
+        <field name="res_model">agri.stock.policy</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_agri_stock_policy" name="Stock Policies" parent="agri_inventory.menu_agri_inventory" action="action_agri_stock_policy" sequence="20" groups="agri_core.group_agri_user"/>
+</odoo>

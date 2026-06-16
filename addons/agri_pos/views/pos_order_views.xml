@@ -1,0 +1,15 @@
+<odoo>
+    <record id="view_pos_pos_form_agri" model="ir.ui.view">
+        <field name="name">pos.order.form.agri</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Agri Retail">
+                    <field name="agri_farmer_id"/>
+                    <field name="agri_mobile_reference"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

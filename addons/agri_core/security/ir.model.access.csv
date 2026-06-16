@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_agri_region_user,agri.region user,model_agri_region,agri_core.group_agri_user,1,0,0,0
+access_agri_region_admin,agri.region admin,model_agri_region,agri_core.group_agri_admin,1,1,1,1
+access_agri_farmer_group_user,agri.farmer.group user,model_agri_farmer_group,agri_core.group_agri_user,1,0,0,0
+access_agri_farmer_group_admin,agri.farmer.group admin,model_agri_farmer_group,agri_core.group_agri_admin,1,1,1,1
+access_agri_duka_user,agri.duka user,model_agri_duka,agri_core.group_agri_user,1,0,0,0
+access_agri_duka_manager,agri.duka manager,model_agri_duka,agri_core.group_agri_duka_manager,1,1,1,0
+access_agri_duka_admin,agri.duka admin,model_agri_duka,agri_core.group_agri_admin,1,1,1,1
+access_agri_field_agent_user,agri.field.agent user,model_agri_field_agent,agri_core.group_agri_user,1,0,0,0
+access_agri_field_agent_manager,agri.field.agent manager,model_agri_field_agent,agri_core.group_agri_operations_manager,1,1,1,0
+access_agri_farmer_user,agri.farmer user,model_agri_farmer,agri_core.group_agri_user,1,0,0,0
+access_agri_farmer_agent,agri.farmer field agent,model_agri_farmer,agri_core.group_agri_field_agent,1,1,1,0
+access_agri_farmer_admin,agri.farmer admin,model_agri_farmer,agri_core.group_agri_admin,1,1,1,1

@@ -52,6 +52,55 @@ class PosOrder(models.Model):
     )
     agri_notes = fields.Text(string="Agri Notes")
 
+    agri_input_line_count = fields.Integer(
+        string="Agri Input Lines",
+        compute="_compute_agri_input_summary",
+        store=True,
+    )
+    agri_input_item_qty = fields.Float(
+        string="Agri Input Quantity",
+        compute="_compute_agri_input_summary",
+        store=True,
+    )
+    agri_input_total_amount = fields.Monetary(
+        string="Agri Input Amount",
+        compute="_compute_agri_input_summary",
+        store=True,
+        currency_field="currency_id",
+    )
+
+    @api.depends("lines.agri_input_product_id", "lines.qty", "lines.price_subtotal_incl")
+    def _compute_agri_input_summary(self):
+        for order in self:
+            input_lines = order.lines.filtered(lambda line: line.agri_input_product_id)
+            order.agri_input_line_count = len(input_lines)
+            order.agri_input_item_qty = sum(input_lines.mapped("qty"))
+            order.agri_input_total_amount = sum(input_lines.mapped("price_subtotal_incl"))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            self._prepare_agri_pos_order_vals(vals)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        vals = dict(vals)
+        self._prepare_agri_pos_order_vals(vals)
+        return super().write(vals)
+
+    @api.model
+    def _prepare_agri_pos_order_vals(self, vals):
+        if vals.get("agri_mobile_reference"):
+            vals["agri_mobile_reference"] = vals["agri_mobile_reference"].strip().upper()
+
+        config_id = vals.get("config_id")
+        if config_id and not vals.get("agri_duka_id"):
+            config = self.env["pos.config"].browse(config_id)
+            if config.exists() and config.agri_duka_id:
+                vals["agri_duka_id"] = config.agri_duka_id.id
+
+        return vals
+
     @api.model
     def _order_fields(self, ui_order):
         vals = super()._order_fields(ui_order)
@@ -122,3 +171,25 @@ class PosOrder(models.Model):
 
             if order.agri_mobile_reference:
                 order.agri_mobile_reference = order.agri_mobile_reference.strip().upper()
+
+    @api.constrains("lines", "agri_duka_id")
+    def _check_agri_input_lines_require_duka(self):
+        for order in self:
+            if order.lines.filtered(lambda line: line.agri_input_product_id) and not order.agri_duka_id:
+                raise ValidationError("POS orders containing agri input products must be linked to a duka.")
+
+    def action_view_agri_input_lines(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "name": "Agri Input POS Lines",
+            "res_model": "pos.order.line",
+            "view_mode": "list,form",
+            "domain": [
+                ("order_id", "=", self.id),
+                ("agri_input_product_id", "!=", False),
+            ],
+            "context": {
+                "default_order_id": self.id,
+            },
+        }

@@ -16,6 +16,9 @@
                     <group string="Payment Context">
                         <field name="agri_order_mode"/>
                         <field name="agri_mobile_reference"/>
+                        <field name="agri_input_line_count" readonly="1"/>
+                        <field name="agri_input_item_qty" readonly="1"/>
+                        <field name="agri_input_total_amount" readonly="1"/>
                         <field name="agri_notes"/>
                     </group>
                 </group>

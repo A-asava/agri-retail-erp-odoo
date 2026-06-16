@@ -518,3 +518,20 @@ Validation:
 
 Git:
 - Commit: 20b358c Add agri reports demo data and demo script
+
+## Milestone 8C - Portfolio Packaging and README Polish
+
+Status: Complete
+
+Scope:
+- Replaced the project README with a portfolio-ready overview.
+- Documented project purpose, technology stack, custom addons, business workflow, demo data, validation commands, engineering highlights, and repository structure.
+- Replaced the portfolio case-study template with a structured case study covering problem, solution, architecture, milestones, testing strategy, demo narrative, and interview talking points.
+- Preserved the existing validated technical baseline while improving presentation readiness.
+
+Validation:
+- Documentation-only change. No business logic changed.
+- Full validation should still be run before committing.
+
+Git:
+- Pending commit after validation.

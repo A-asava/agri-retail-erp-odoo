@@ -1,0 +1,15 @@
+<odoo>
+    <record id="view_order_form_agri_payments" model="ir.ui.view">
+        <field name="name">sale.order.form.agri.payments</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='agri_mobile_reference']" position="after">
+                <field name="agri_payment_status" readonly="1"/>
+                <field name="agri_payment_total" readonly="1"/>
+                <field name="agri_reconciled_payment_total" readonly="1"/>
+                <field name="agri_credit_balance_total" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -312,3 +312,49 @@ Validation:
 
 Git:
 - Commit: a6c67fd Add inventory-aware agri sales confirmation checks
+
+## Milestone 5A - Payments and Credit Ledger Workflow Hardening
+
+Status: Complete
+
+Scope:
+- Hardened mobile payment reference tracking.
+- Added payment lifecycle states: draft, confirmed, reconciled, rejected.
+- Added confirmation, reconciliation, rejection, and reset actions.
+- Added farmer and sale-order alignment checks.
+- Normalized payment references.
+- Hardened credit ledger debit, credit, balance, and state behavior.
+- Added mobile-payment linkage to credit ledger.
+- Added credit ledger state transitions for open, partially paid, paid, overdue, and written off.
+- Professionalized payment and credit ledger views with headers, statusbars, filters, and grouped search.
+- Expanded payment and credit tests.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_payments returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: f5d3050 Harden agri payments and credit ledger workflow
+
+## Milestone 5B - Sales, Mobile Payments, and Credit Ledger Integration
+
+Status: Complete
+
+Scope:
+- Added agri payment and credit summary fields to sale orders.
+- Added sale-order links to mobile payments and credit ledger entries.
+- Auto-created credit debit ledger entries for credit and mixed agri sale orders on confirmation.
+- Auto-created credit ledger repayment entries from reconciled mobile payments.
+- Updated sale-order agri mobile reference when payments are confirmed or reconciled.
+- Added sale-order payment status tracking: no amount, unpaid, partially paid, paid, and credit open.
+- Added sale-order payment view extension.
+- Added tests for credit sale ledger creation, cash-sale exclusion, reconciled-payment ledger credits, and payment-status tracking.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_payments returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: Connect agri sales to payments and credit ledger

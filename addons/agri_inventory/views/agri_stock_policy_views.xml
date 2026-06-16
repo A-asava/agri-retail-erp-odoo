@@ -1,18 +1,102 @@
 <odoo>
+    <record id="view_agri_stock_policy_search" model="ir.ui.view">
+        <field name="name">agri.stock.policy.search</field>
+        <field name="model">agri.stock.policy</field>
+        <field name="arch" type="xml">
+            <search string="Search Stock Policies">
+                <field name="duka_id"/>
+                <field name="region_id"/>
+                <field name="product_id"/>
+                <field name="active"/>
+
+                <filter string="Active" name="active_policies" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="archived_policies" domain="[('active', '=', False)]"/>
+
+                <group expand="0" string="Group By">
+                    <filter string="Region" name="group_region" context="{'group_by': 'region_id'}"/>
+                    <filter string="Duka" name="group_duka" context="{'group_by': 'duka_id'}"/>
+                    <filter string="Product" name="group_product" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="view_agri_stock_policy_tree" model="ir.ui.view">
         <field name="name">agri.stock.policy.list</field>
         <field name="model">agri.stock.policy</field>
-        <field name="arch" type="xml"><list><field name="duka_id"/><field name="product_id"/><field name="min_qty"/><field name="max_qty"/><field name="reorder_qty"/><field name="active"/></list></field>
+        <field name="arch" type="xml">
+            <list string="Stock Policies">
+                <field name="duka_id"/>
+                <field name="region_id"/>
+                <field name="product_id"/>
+                <field name="product_uom_id"/>
+                <field name="min_qty"/>
+                <field name="max_qty"/>
+                <field name="reorder_qty"/>
+                <field name="observation_count"/>
+                <field name="last_observed_qty"/>
+                <field name="last_observed_state"/>
+                <field name="last_observed_at"/>
+                <field name="active"/>
+            </list>
+        </field>
     </record>
+
     <record id="view_agri_stock_policy_form" model="ir.ui.view">
         <field name="name">agri.stock.policy.form</field>
         <field name="model">agri.stock.policy</field>
-        <field name="arch" type="xml"><form><sheet><group><field name="duka_id"/><field name="product_id"/><field name="min_qty"/><field name="max_qty"/><field name="reorder_qty"/><field name="active"/></group><field name="notes"/></sheet></form></field>
+        <field name="arch" type="xml">
+            <form string="Stock Policy">
+                <sheet>
+                    <group>
+                        <group string="Policy Scope">
+                            <field name="duka_id"/>
+                            <field name="region_id" readonly="1"/>
+                            <field name="product_id"/>
+                            <field name="product_uom_id" readonly="1"/>
+                            <field name="active"/>
+                        </group>
+
+                        <group string="Thresholds">
+                            <field name="min_qty"/>
+                            <field name="max_qty"/>
+                            <field name="reorder_qty"/>
+                        </group>
+                    </group>
+
+                    <group string="Latest Observation">
+                        <group>
+                            <field name="observation_count" readonly="1"/>
+                            <field name="last_observed_qty" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="last_observed_state" readonly="1"/>
+                            <field name="last_observed_at" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
     </record>
+
     <record id="action_agri_stock_policy" model="ir.actions.act_window">
         <field name="name">Stock Policies</field>
         <field name="res_model">agri.stock.policy</field>
         <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_agri_stock_policy_search"/>
+        <field name="context">{'search_default_active_policies': 1}</field>
     </record>
-    <menuitem id="menu_agri_stock_policy" name="Stock Policies" parent="agri_inventory.menu_agri_inventory" action="action_agri_stock_policy" sequence="20" groups="agri_core.group_agri_user"/>
+
+    <menuitem id="menu_agri_stock_policy"
+              name="Stock Policies"
+              parent="agri_inventory.menu_agri_inventory"
+              action="action_agri_stock_policy"
+              sequence="10"
+              groups="agri_core.group_agri_user"/>
 </odoo>

@@ -1,18 +1,104 @@
 <odoo>
+    <record id="view_agri_duka_stock_observation_search" model="ir.ui.view">
+        <field name="name">agri.duka.stock.observation.search</field>
+        <field name="model">agri.duka.stock.observation</field>
+        <field name="arch" type="xml">
+            <search string="Search Stock Observations">
+                <field name="observed_at"/>
+                <field name="duka_id"/>
+                <field name="region_id"/>
+                <field name="product_id"/>
+                <field name="state"/>
+                <field name="source"/>
+                <field name="observed_by_id"/>
+                <field name="reference"/>
+
+                <filter string="Stockout" name="stockout" domain="[('state', '=', 'stockout')]"/>
+                <filter string="Low Stock" name="low_stock" domain="[('state', '=', 'low')]"/>
+                <filter string="Normal" name="normal_stock" domain="[('state', '=', 'normal')]"/>
+                <filter string="Excess" name="excess_stock" domain="[('state', '=', 'excess')]"/>
+
+                <group expand="0" string="Group By">
+                    <filter string="Region" name="group_region" context="{'group_by': 'region_id'}"/>
+                    <filter string="Duka" name="group_duka" context="{'group_by': 'duka_id'}"/>
+                    <filter string="Product" name="group_product" context="{'group_by': 'product_id'}"/>
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Source" name="group_source" context="{'group_by': 'source'}"/>
+                    <filter string="Observed By" name="group_observed_by" context="{'group_by': 'observed_by_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="view_agri_duka_stock_observation_tree" model="ir.ui.view">
         <field name="name">agri.duka.stock.observation.list</field>
         <field name="model">agri.duka.stock.observation</field>
-        <field name="arch" type="xml"><list><field name="observed_at"/><field name="duka_id"/><field name="product_id"/><field name="observed_qty"/><field name="state"/></list></field>
+        <field name="arch" type="xml">
+            <list string="Stock Observations">
+                <field name="observed_at"/>
+                <field name="duka_id"/>
+                <field name="region_id"/>
+                <field name="product_id"/>
+                <field name="product_uom_id"/>
+                <field name="observed_qty"/>
+                <field name="state"/>
+                <field name="suggested_reorder_qty"/>
+                <field name="variance_from_min_qty"/>
+                <field name="source"/>
+                <field name="observed_by_id"/>
+                <field name="reference"/>
+            </list>
+        </field>
     </record>
+
     <record id="view_agri_duka_stock_observation_form" model="ir.ui.view">
         <field name="name">agri.duka.stock.observation.form</field>
         <field name="model">agri.duka.stock.observation</field>
-        <field name="arch" type="xml"><form><sheet><group><field name="observed_at"/><field name="duka_id"/><field name="product_id"/><field name="observed_qty"/><field name="state"/></group><field name="notes"/></sheet></form></field>
+        <field name="arch" type="xml">
+            <form string="Stock Observation">
+                <sheet>
+                    <group>
+                        <group string="Observation">
+                            <field name="observed_at"/>
+                            <field name="duka_id"/>
+                            <field name="region_id" readonly="1"/>
+                            <field name="product_id"/>
+                            <field name="product_uom_id" readonly="1"/>
+                            <field name="observed_qty"/>
+                        </group>
+
+                        <group string="Assessment">
+                            <field name="state" readonly="1"/>
+                            <field name="policy_id" readonly="1"/>
+                            <field name="variance_from_min_qty" readonly="1"/>
+                            <field name="suggested_reorder_qty" readonly="1"/>
+                            <field name="source"/>
+                            <field name="observed_by_id"/>
+                            <field name="reference"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
     </record>
+
     <record id="action_agri_duka_stock_observation" model="ir.actions.act_window">
         <field name="name">Stock Observations</field>
         <field name="res_model">agri.duka.stock.observation</field>
         <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_agri_duka_stock_observation_search"/>
     </record>
-    <menuitem id="menu_agri_duka_stock_observation" name="Stock Observations" parent="agri_inventory.menu_agri_inventory" action="action_agri_duka_stock_observation" sequence="20" groups="agri_core.group_agri_user"/>
+
+    <menuitem id="menu_agri_duka_stock_observation"
+              name="Stock Observations"
+              parent="agri_inventory.menu_agri_inventory"
+              action="action_agri_duka_stock_observation"
+              sequence="20"
+              groups="agri_core.group_agri_user"/>
 </odoo>

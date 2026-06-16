@@ -6,21 +6,101 @@ class AgriMobilePayment(models.Model):
     _name = "agri.mobile.payment"
     _description = "Agri Mobile Payment Reference"
     _inherit = ["mail.thread", "mail.activity.mixin"]
-    _order = "payment_date desc"
+    _order = "payment_date desc, id desc"
 
-    provider = fields.Selection([("mpesa", "M-Pesa"), ("airtel", "Airtel Money"), ("bank", "Bank"), ("other", "Other")], required=True, default="mpesa")
-    reference = fields.Char(required=True, tracking=True)
-    farmer_id = fields.Many2one("agri.farmer", required=True, ondelete="restrict")
-    sale_order_id = fields.Many2one("sale.order", string="Sale Order", ondelete="set null")
-    amount = fields.Monetary(required=True, currency_field="currency_id")
-    currency_id = fields.Many2one("res.currency", default=lambda self: self.env.company.currency_id.id, required=True)
-    payment_date = fields.Datetime(default=fields.Datetime.now, required=True)
-    state = fields.Selection([("draft", "Draft"), ("confirmed", "Confirmed"), ("reconciled", "Reconciled"), ("rejected", "Rejected")], default="draft", tracking=True)
+    provider = fields.Selection(
+        [
+            ("mpesa", "M-Pesa"),
+            ("airtel", "Airtel Money"),
+            ("bank", "Bank"),
+            ("other", "Other"),
+        ],
+        required=True,
+        default="mpesa",
+        tracking=True,
+    )
+    reference = fields.Char(required=True, tracking=True, index=True)
+    farmer_id = fields.Many2one("agri.farmer", required=True, ondelete="restrict", tracking=True)
+    sale_order_id = fields.Many2one("sale.order", string="Sale Order", ondelete="set null", tracking=True)
+    sale_order_state = fields.Selection(related="sale_order_id.state", store=True, readonly=True)
+    sale_order_amount_total = fields.Monetary(
+        related="sale_order_id.amount_total",
+        currency_field="currency_id",
+        store=True,
+        readonly=True,
+    )
+
+    amount = fields.Monetary(required=True, currency_field="currency_id", tracking=True)
+    currency_id = fields.Many2one(
+        "res.currency",
+        default=lambda self: self.env.company.currency_id.id,
+        required=True,
+    )
+    payment_date = fields.Datetime(default=fields.Datetime.now, required=True, tracking=True)
+    confirmed_at = fields.Datetime(readonly=True)
+    reconciled_at = fields.Datetime(readonly=True)
+    rejected_at = fields.Datetime(readonly=True)
+    rejected_reason = fields.Text()
+
+    state = fields.Selection(
+        [
+            ("draft", "Draft"),
+            ("confirmed", "Confirmed"),
+            ("reconciled", "Reconciled"),
+            ("rejected", "Rejected"),
+        ],
+        default="draft",
+        required=True,
+        tracking=True,
+    )
     notes = fields.Text()
 
     _sql_constraints = [
-        ("agri_mobile_reference_unique", "unique(provider, reference)", "Mobile payment reference must be unique per provider."),
+        (
+            "agri_mobile_reference_unique",
+            "unique(provider, reference)",
+            "Mobile payment reference must be unique per provider.",
+        ),
     ]
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            self._normalize_vals(vals)
+        return super().create(vals_list)
+
+    def write(self, vals):
+        vals = dict(vals)
+        self._normalize_vals(vals)
+        return super().write(vals)
+
+    @api.model
+    def _normalize_vals(self, vals):
+        if vals.get("reference"):
+            vals["reference"] = vals["reference"].strip().upper()
+        return vals
+
+    @api.onchange("sale_order_id")
+    def _onchange_sale_order_id(self):
+        for payment in self:
+            order = payment.sale_order_id
+            if not order:
+                continue
+
+            if order.agri_farmer_id:
+                payment.farmer_id = order.agri_farmer_id
+
+            if order.currency_id:
+                payment.currency_id = order.currency_id
+
+            if not payment.amount and order.amount_total:
+                payment.amount = order.amount_total
+
+    @api.constrains("reference")
+    def _check_reference(self):
+        for rec in self:
+            if not rec.reference or not rec.reference.strip():
+                raise ValidationError("Payment reference is required.")
 
     @api.constrains("amount")
     def _check_amount(self):
@@ -28,6 +108,62 @@ class AgriMobilePayment(models.Model):
             if rec.amount <= 0:
                 raise ValidationError("Payment amount must be greater than zero.")
 
+    @api.constrains("farmer_id", "sale_order_id")
+    def _check_sale_order_farmer_alignment(self):
+        for payment in self:
+            order_farmer = payment.sale_order_id.agri_farmer_id
+            if order_farmer and payment.farmer_id and order_farmer != payment.farmer_id:
+                raise ValidationError("The mobile payment farmer must match the farmer on the sale order.")
+
+    def _ensure_can_confirm(self):
+        for payment in self:
+            if payment.state not in ("draft", "rejected"):
+                raise ValidationError("Only draft or rejected mobile payments can be confirmed.")
+
+    def _ensure_can_reconcile(self):
+        for payment in self:
+            if payment.state != "confirmed":
+                raise ValidationError("Only confirmed mobile payments can be reconciled.")
+
+    def _ensure_can_reject(self):
+        for payment in self:
+            if payment.state == "reconciled":
+                raise ValidationError("Reconciled mobile payments cannot be rejected.")
+
     def action_confirm(self):
+        self._ensure_can_confirm()
+
         for payment in self:
             payment.state = "confirmed"
+            payment.confirmed_at = fields.Datetime.now()
+            payment.rejected_at = False
+            payment.rejected_reason = False
+
+            if payment.sale_order_id:
+                payment.sale_order_id.agri_mobile_reference = payment.reference
+
+    def action_reconcile(self):
+        self._ensure_can_reconcile()
+
+        for payment in self:
+            payment.state = "reconciled"
+            payment.reconciled_at = fields.Datetime.now()
+
+            if payment.sale_order_id:
+                payment.sale_order_id.agri_mobile_reference = payment.reference
+
+    def action_reject(self):
+        self._ensure_can_reject()
+
+        for payment in self:
+            payment.state = "rejected"
+            payment.rejected_at = fields.Datetime.now()
+
+    def action_reset_to_draft(self):
+        for payment in self:
+            if payment.state == "reconciled":
+                raise ValidationError("Reconciled mobile payments cannot be reset to draft.")
+            payment.state = "draft"
+            payment.confirmed_at = False
+            payment.reconciled_at = False
+            payment.rejected_at = False

@@ -2,17 +2,97 @@
     <record id="view_agri_mobile_payment_tree" model="ir.ui.view">
         <field name="name">agri.mobile.payment.list</field>
         <field name="model">agri.mobile.payment</field>
-        <field name="arch" type="xml"><list><field name="payment_date"/><field name="provider"/><field name="reference"/><field name="farmer_id"/><field name="sale_order_id"/><field name="amount"/><field name="state"/></list></field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="payment_date"/>
+                <field name="provider"/>
+                <field name="reference"/>
+                <field name="farmer_id"/>
+                <field name="sale_order_id"/>
+                <field name="sale_order_state" optional="hide"/>
+                <field name="amount"/>
+                <field name="state"/>
+            </list>
+        </field>
     </record>
+
     <record id="view_agri_mobile_payment_form" model="ir.ui.view">
         <field name="name">agri.mobile.payment.form</field>
         <field name="model">agri.mobile.payment</field>
-        <field name="arch" type="xml"><form><sheet><group><field name="payment_date"/><field name="provider"/><field name="reference"/><field name="farmer_id"/><field name="sale_order_id"/><field name="amount"/><field name="state"/></group><field name="notes"/></sheet></form></field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button name="action_reconcile" type="object" string="Reconcile"/>
+                    <button name="action_reject" type="object" string="Reject"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,reconciled,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Payment">
+                            <field name="payment_date"/>
+                            <field name="provider"/>
+                            <field name="reference"/>
+                            <field name="amount"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group string="Farmer and Sale">
+                            <field name="farmer_id"/>
+                            <field name="sale_order_id"/>
+                            <field name="sale_order_state" readonly="1"/>
+                            <field name="sale_order_amount_total" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Audit">
+                        <field name="confirmed_at" readonly="1"/>
+                        <field name="reconciled_at" readonly="1"/>
+                        <field name="rejected_at" readonly="1"/>
+                        <field name="rejected_reason"/>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
     </record>
+
+    <record id="view_agri_mobile_payment_search" model="ir.ui.view">
+        <field name="name">agri.mobile.payment.search</field>
+        <field name="model">agri.mobile.payment</field>
+        <field name="arch" type="xml">
+            <search string="Search Mobile Payments">
+                <field name="reference"/>
+                <field name="farmer_id"/>
+                <field name="sale_order_id"/>
+                <field name="provider"/>
+                <field name="state"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Reconciled" name="reconciled" domain="[('state', '=', 'reconciled')]"/>
+                <filter string="Rejected" name="rejected" domain="[('state', '=', 'rejected')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Provider" name="group_provider" context="{'group_by': 'provider'}"/>
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Farmer" name="group_farmer" context="{'group_by': 'farmer_id'}"/>
+                    <filter string="Sale Order" name="group_sale_order" context="{'group_by': 'sale_order_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="action_agri_mobile_payment" model="ir.actions.act_window">
         <field name="name">Mobile Payments</field>
         <field name="res_model">agri.mobile.payment</field>
         <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_agri_mobile_payment_search"/>
     </record>
-    <menuitem id="menu_agri_mobile_payment" name="Mobile Payments" parent="agri_payments.menu_agri_payments" action="action_agri_mobile_payment" sequence="20" groups="agri_core.group_agri_user"/>
+
+    <menuitem id="menu_agri_mobile_payment"
+              name="Mobile Payments"
+              parent="agri_payments.menu_agri_payments"
+              action="action_agri_mobile_payment"
+              sequence="10"
+              groups="agri_core.group_agri_user"/>
 </odoo>

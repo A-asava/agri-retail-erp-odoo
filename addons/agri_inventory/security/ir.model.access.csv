@@ -9,3 +9,9 @@ access_agri_duka_stock_observation_field_agent,agri.duka.stock.observation field
 access_agri_duka_stock_observation_duka_manager,agri.duka.stock.observation duka manager,model_agri_duka_stock_observation,agri_core.group_agri_duka_manager,1,1,1,0
 access_agri_duka_stock_observation_operations_manager,agri.duka.stock.observation operations manager,model_agri_duka_stock_observation,agri_core.group_agri_operations_manager,1,1,1,0
 access_agri_duka_stock_observation_admin,agri.duka.stock.observation admin,model_agri_duka_stock_observation,agri_core.group_agri_admin,1,1,1,1
+access_agri_input_category_user,agri.input.category user,model_agri_input_category,agri_core.group_agri_user,1,0,0,0
+access_agri_input_category_operations_manager,agri.input.category operations manager,model_agri_input_category,agri_core.group_agri_operations_manager,1,1,1,0
+access_agri_input_category_admin,agri.input.category admin,model_agri_input_category,agri_core.group_agri_admin,1,1,1,1
+access_agri_input_product_user,agri.input.product user,model_agri_input_product,agri_core.group_agri_user,1,0,0,0
+access_agri_input_product_operations_manager,agri.input.product operations manager,model_agri_input_product,agri_core.group_agri_operations_manager,1,1,1,0
+access_agri_input_product_admin,agri.input.product admin,model_agri_input_product,agri_core.group_agri_admin,1,1,1,1

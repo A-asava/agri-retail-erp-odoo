@@ -9,6 +9,7 @@
     "data": [
         "security/ir.model.access.csv",
         "views/agri_inventory_menus.xml",
+        "views/agri_input_catalog_views.xml",
         "views/agri_stock_policy_views.xml",
         "views/agri_duka_stock_observation_views.xml",
         "data/agri_inventory_demo.xml",

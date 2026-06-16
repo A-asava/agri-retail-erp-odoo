@@ -84,3 +84,29 @@ Validation:
 
 Notes:
 - The recurring Courier PFB warning remains non-blocking.
+
+## Milestone 2A - Agri Inventory Domain Logic and Tests
+
+Status: Complete
+
+Scope:
+- Hardened duka stock policy domain logic.
+- Added validation for negative quantities.
+- Added validation for max quantity below min quantity.
+- Added validation for reorder quantity above max quantity.
+- Added stock observation state computation:
+  - stockout
+  - low
+  - normal
+  - excess
+- Added reorder suggestion logic for low-stock and stockout observations.
+- Added latest observation tracking on stock policy.
+- Expanded agri_inventory tests.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_inventory returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: 9f85edd Harden agri inventory domain logic and tests

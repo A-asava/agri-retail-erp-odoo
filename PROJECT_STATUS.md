@@ -358,3 +358,49 @@ Validation:
 
 Git:
 - Commit: Connect agri sales to payments and credit ledger
+
+## Milestone 6B - POS Product Catalog Integration
+
+Status: Complete
+
+Scope:
+- Added POS order-line linkage to the agri input product catalog.
+- Added automatic mapping from linked Odoo products to agri input products on POS lines.
+- Added agri input product defaults for POS lines, including linked Odoo product and recommended retail price.
+- Added POS order agri input summary fields: input line count, input item quantity, and input total amount.
+- Added backend validation to prevent mismatched POS product and agri input product references.
+- Added validation requiring POS orders with agri input lines to be linked to a duka.
+- Updated POS order form with agri input summary fields.
+- Expanded POS tests for config, order context, order-line catalog mapping, defaults, and mismatch validation.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_pos returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: e7e2167 Connect agri input catalog to POS order lines
+
+## Milestone 6C - POS Inventory and Payment Awareness
+
+Status: Complete
+
+Scope:
+- Added POS inventory checks for agri input product lines.
+- Required POS agri input lines to have linked dukas.
+- Required stock policy and latest stock observation before POS agri input sale.
+- Blocked POS sale when observed stock is zero or insufficient.
+- Added POS payment-mode awareness for cash, mobile money, credit, and mixed orders.
+- Required mobile reference for mobile-money and mixed POS orders.
+- Required farmer linkage for credit and mixed POS orders.
+- Blocked credit POS purchases for credit-blocked farmers.
+- Added POS order payment-mode helper flags.
+- Expanded POS tests for stock policy, stock observation, insufficient stock, available stock, mobile-reference rules, and credit rules.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_pos returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: 07df8b8 Add POS inventory and payment awareness

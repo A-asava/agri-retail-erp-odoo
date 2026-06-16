@@ -6,8 +6,23 @@
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="inside">
                 <group string="Agri Retail">
-                    <field name="agri_farmer_id"/>
-                    <field name="agri_mobile_reference"/>
+                    <group string="Farmer and Duka">
+                        <field name="agri_farmer_id"/>
+                        <field name="agri_farmer_status" readonly="1"/>
+                        <field name="agri_farmer_credit_status" readonly="1"/>
+                        <field name="agri_duka_id"/>
+                        <field name="agri_region_id" readonly="1"/>
+                    </group>
+                    <group string="Payment Context">
+                        <field name="agri_order_mode"/>
+                        <field name="agri_is_credit_mode" readonly="1"/>
+                        <field name="agri_is_mobile_mode" readonly="1"/>
+                        <field name="agri_mobile_reference"/>
+                        <field name="agri_input_line_count" readonly="1"/>
+                        <field name="agri_input_item_qty" readonly="1"/>
+                        <field name="agri_input_total_amount" readonly="1"/>
+                        <field name="agri_notes"/>
+                    </group>
                 </group>
             </xpath>
         </field>

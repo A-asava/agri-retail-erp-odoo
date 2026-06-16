@@ -6,7 +6,16 @@
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="inside">
                 <group string="Agri Retail">
-                    <field name="agri_duka_id"/>
+                    <group>
+                        <field name="agri_duka_id"/>
+                        <field name="agri_region_id" readonly="1"/>
+                        <field name="agri_duka_status" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="agri_enable_farmer_context"/>
+                        <field name="agri_allow_mobile_reference"/>
+                        <field name="agri_require_active_duka"/>
+                    </group>
                 </group>
             </xpath>
         </field>

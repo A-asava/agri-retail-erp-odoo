@@ -1,0 +1,203 @@
+<odoo>
+    <record id="view_agri_input_category_search" model="ir.ui.view">
+        <field name="name">agri.input.category.search</field>
+        <field name="model">agri.input.category</field>
+        <field name="arch" type="xml">
+            <search string="Search Input Categories">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="input_type"/>
+                <field name="active"/>
+
+                <filter string="Active" name="active_categories" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="archived_categories" domain="[('active', '=', False)]"/>
+
+                <group expand="0" string="Group By">
+                    <filter string="Input Type" name="group_input_type" context="{'group_by': 'input_type'}"/>
+                    <filter string="Parent Category" name="group_parent" context="{'group_by': 'parent_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_agri_input_category_tree" model="ir.ui.view">
+        <field name="name">agri.input.category.list</field>
+        <field name="model">agri.input.category</field>
+        <field name="arch" type="xml">
+            <list string="Input Categories">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="input_type"/>
+                <field name="parent_id"/>
+                <field name="product_count"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_agri_input_category_form" model="ir.ui.view">
+        <field name="name">agri.input.category.form</field>
+        <field name="model">agri.input.category</field>
+        <field name="arch" type="xml">
+            <form string="Input Category">
+                <sheet>
+                    <group>
+                        <group string="Category">
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="input_type"/>
+                            <field name="parent_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Metrics">
+                            <field name="product_count" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_agri_input_category" model="ir.actions.act_window">
+        <field name="name">Input Categories</field>
+        <field name="res_model">agri.input.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_agri_input_category_search"/>
+        <field name="context">{'search_default_active_categories': 1}</field>
+    </record>
+
+    <record id="view_agri_input_product_search" model="ir.ui.view">
+        <field name="name">agri.input.product.search</field>
+        <field name="model">agri.input.product</field>
+        <field name="arch" type="xml">
+            <search string="Search Input Products">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="category_id"/>
+                <field name="input_type"/>
+                <field name="target_crop"/>
+                <field name="seasonality"/>
+                <field name="sale_ok"/>
+                <field name="inventory_tracking"/>
+                <field name="has_odoo_product"/>
+                <field name="active"/>
+
+                <filter string="Active" name="active_products" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="archived_products" domain="[('active', '=', False)]"/>
+                <filter string="Saleable" name="saleable" domain="[('sale_ok', '=', True)]"/>
+                <filter string="Inventory Tracked" name="inventory_tracked" domain="[('inventory_tracking', '=', True)]"/>
+                <filter string="Linked to Odoo Product" name="linked_odoo_product" domain="[('has_odoo_product', '=', True)]"/>
+                <filter string="Not Linked to Odoo Product" name="not_linked_odoo_product" domain="[('has_odoo_product', '=', False)]"/>
+
+                <group expand="0" string="Group By">
+                    <filter string="Category" name="group_category" context="{'group_by': 'category_id'}"/>
+                    <filter string="Input Type" name="group_input_type" context="{'group_by': 'input_type'}"/>
+                    <filter string="Seasonality" name="group_seasonality" context="{'group_by': 'seasonality'}"/>
+                    <filter string="Target Crop" name="group_target_crop" context="{'group_by': 'target_crop'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_agri_input_product_tree" model="ir.ui.view">
+        <field name="name">agri.input.product.list</field>
+        <field name="model">agri.input.product</field>
+        <field name="arch" type="xml">
+            <list string="Input Products">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="category_id"/>
+                <field name="input_type"/>
+                <field name="target_crop"/>
+                <field name="package_size"/>
+                <field name="package_uom_id"/>
+                <field name="recommended_retail_price"/>
+                <field name="sale_ok"/>
+                <field name="inventory_tracking"/>
+                <field name="has_odoo_product"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_agri_input_product_form" model="ir.ui.view">
+        <field name="name">agri.input.product.form</field>
+        <field name="model">agri.input.product</field>
+        <field name="arch" type="xml">
+            <form string="Input Product">
+                <sheet>
+                    <group>
+                        <group string="Catalog Identity">
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="category_id"/>
+                            <field name="input_type" readonly="1"/>
+                            <field name="active"/>
+                        </group>
+
+                        <group string="Odoo Product Link">
+                            <field name="product_id"/>
+                            <field name="has_odoo_product" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Packaging">
+                            <field name="default_uom_id"/>
+                            <field name="package_size"/>
+                            <field name="package_uom_id"/>
+                        </group>
+
+                        <group string="Commercial and Operational Flags">
+                            <field name="recommended_retail_price"/>
+                            <field name="sale_ok"/>
+                            <field name="inventory_tracking"/>
+                            <field name="seasonality"/>
+                            <field name="target_crop"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_agri_input_product" model="ir.actions.act_window">
+        <field name="name">Input Products</field>
+        <field name="res_model">agri.input.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_agri_input_product_search"/>
+        <field name="context">{'search_default_active_products': 1}</field>
+    </record>
+
+    <menuitem id="menu_agri_input_catalog"
+              name="Input Catalog"
+              parent="agri_inventory.menu_agri_inventory"
+              sequence="5"
+              groups="agri_core.group_agri_user"/>
+
+    <menuitem id="menu_agri_input_category"
+              name="Input Categories"
+              parent="agri_inventory.menu_agri_input_catalog"
+              action="action_agri_input_category"
+              sequence="10"
+              groups="agri_core.group_agri_user"/>
+
+    <menuitem id="menu_agri_input_product"
+              name="Input Products"
+              parent="agri_inventory.menu_agri_input_catalog"
+              action="action_agri_input_product"
+              sequence="20"
+              groups="agri_core.group_agri_user"/>
+</odoo>

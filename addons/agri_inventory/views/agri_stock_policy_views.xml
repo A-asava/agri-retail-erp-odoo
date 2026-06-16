@@ -6,7 +6,11 @@
             <search string="Search Stock Policies">
                 <field name="duka_id"/>
                 <field name="region_id"/>
-                <field name="product_id"/>
+                <field name="input_product_id"/>
+                <field name="business_product_name"/>
+                <field name="input_product_id"/>
+                <field name="input_product_id"/>
+                            <field name="product_id"/>
                 <field name="active"/>
 
                 <filter string="Active" name="active_policies" domain="[('active', '=', True)]"/>

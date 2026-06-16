@@ -1,4 +1,65 @@
 <odoo>
+    <record id="input_category_seed_demo" model="agri.input.category">
+        <field name="name">Seeds</field>
+        <field name="code">INPUT-SEED</field>
+        <field name="input_type">seed</field>
+        <field name="notes">Demo category for crop seed products.</field>
+    </record>
+
+    <record id="input_category_fertilizer_demo" model="agri.input.category">
+        <field name="name">Fertilizers</field>
+        <field name="code">INPUT-FERT</field>
+        <field name="input_type">fertilizer</field>
+        <field name="notes">Demo category for fertilizer and soil nutrition products.</field>
+    </record>
+
+    <record id="input_category_crop_protection_demo" model="agri.input.category">
+        <field name="name">Crop Protection</field>
+        <field name="code">INPUT-CROP-PROT</field>
+        <field name="input_type">crop_protection</field>
+        <field name="notes">Demo category for crop protection products.</field>
+    </record>
+
+    <record id="input_product_maize_seed_demo" model="agri.input.product">
+        <field name="name">Hybrid Maize Seed 2kg</field>
+        <field name="code">INPUT-MAIZE-SEED-2KG</field>
+        <field name="category_id" ref="agri_inventory.input_category_seed_demo"/>
+        <field name="default_uom_id" ref="uom.product_uom_unit"/>
+        <field name="package_size">2.0</field>
+        <field name="package_uom_id" ref="uom.product_uom_unit"/>
+        <field name="target_crop">Maize</field>
+        <field name="seasonality">planting</field>
+        <field name="recommended_retail_price">650.0</field>
+        <field name="notes">Demo farm input catalog item. Not yet linked to a live Odoo product record.</field>
+    </record>
+
+    <record id="input_product_dap_fertilizer_demo" model="agri.input.product">
+        <field name="name">DAP Fertilizer 50kg</field>
+        <field name="code">INPUT-DAP-50KG</field>
+        <field name="category_id" ref="agri_inventory.input_category_fertilizer_demo"/>
+        <field name="default_uom_id" ref="uom.product_uom_unit"/>
+        <field name="package_size">50.0</field>
+        <field name="package_uom_id" ref="uom.product_uom_unit"/>
+        <field name="target_crop">Maize</field>
+        <field name="seasonality">planting</field>
+        <field name="recommended_retail_price">4200.0</field>
+        <field name="notes">Demo fertilizer catalog item for rural retail planning.</field>
+    </record>
+
+    <record id="input_product_can_demo" model="agri.input.product">
+        <field name="name">CAN Fertilizer 50kg</field>
+        <field name="code">INPUT-CAN-50KG</field>
+        <field name="category_id" ref="agri_inventory.input_category_fertilizer_demo"/>
+        <field name="default_uom_id" ref="uom.product_uom_unit"/>
+        <field name="package_size">50.0</field>
+        <field name="package_uom_id" ref="uom.product_uom_unit"/>
+        <field name="target_crop">Maize</field>
+        <field name="seasonality">top_dressing</field>
+        <field name="recommended_retail_price">3800.0</field>
+        <field name="notes">Demo top-dressing fertilizer catalog item.</field>
+    </record>
+
+
     <!--
         Temporary technical inventory fixture:
         The current dev database has no agricultural product catalog yet.
@@ -9,7 +70,8 @@
 
     <record id="stock_policy_kakamega_demo" model="agri.stock.policy">
         <field name="duka_id" ref="agri_core.duka_kakamega_demo"/>
-        <field name="product_id" ref="point_of_sale.product_product_tip"/>
+        <field name="input_product_id" ref="agri_inventory.input_product_maize_seed_demo"/>
+        <field name="product_id" eval="False"/>
         <field name="min_qty">10.0</field>
         <field name="max_qty">80.0</field>
         <field name="reorder_qty">40.0</field>
@@ -18,7 +80,8 @@
 
     <record id="stock_policy_bungoma_demo" model="agri.stock.policy">
         <field name="duka_id" ref="agri_core.duka_bungoma_demo"/>
-        <field name="product_id" ref="point_of_sale.product_product_tip"/>
+        <field name="input_product_id" ref="agri_inventory.input_product_dap_fertilizer_demo"/>
+        <field name="product_id" eval="False"/>
         <field name="min_qty">5.0</field>
         <field name="max_qty">60.0</field>
         <field name="reorder_qty">25.0</field>
@@ -27,7 +90,8 @@
 
     <record id="stock_observation_kakamega_low_demo" model="agri.duka.stock.observation">
         <field name="duka_id" ref="agri_core.duka_kakamega_demo"/>
-        <field name="product_id" ref="point_of_sale.product_product_tip"/>
+        <field name="input_product_id" ref="agri_inventory.input_product_maize_seed_demo"/>
+        <field name="product_id" eval="False"/>
         <field name="observed_qty">4.0</field>
         <field name="source">manual_count</field>
         <field name="reference">COUNT-KAK-001</field>
@@ -36,7 +100,8 @@
 
     <record id="stock_observation_kakamega_normal_demo" model="agri.duka.stock.observation">
         <field name="duka_id" ref="agri_core.duka_kakamega_demo"/>
-        <field name="product_id" ref="point_of_sale.product_product_tip"/>
+        <field name="input_product_id" ref="agri_inventory.input_product_maize_seed_demo"/>
+        <field name="product_id" eval="False"/>
         <field name="observed_qty">45.0</field>
         <field name="source">cycle_count</field>
         <field name="reference">COUNT-KAK-002</field>
@@ -45,7 +110,8 @@
 
     <record id="stock_observation_bungoma_stockout_demo" model="agri.duka.stock.observation">
         <field name="duka_id" ref="agri_core.duka_bungoma_demo"/>
-        <field name="product_id" ref="point_of_sale.product_product_tip"/>
+        <field name="input_product_id" ref="agri_inventory.input_product_dap_fertilizer_demo"/>
+        <field name="product_id" eval="False"/>
         <field name="observed_qty">0.0</field>
         <field name="source">manual_count</field>
         <field name="reference">COUNT-BGM-001</field>
@@ -54,7 +120,8 @@
 
     <record id="stock_observation_bungoma_excess_demo" model="agri.duka.stock.observation">
         <field name="duka_id" ref="agri_core.duka_bungoma_demo"/>
-        <field name="product_id" ref="point_of_sale.product_product_tip"/>
+        <field name="input_product_id" ref="agri_inventory.input_product_dap_fertilizer_demo"/>
+        <field name="product_id" eval="False"/>
         <field name="observed_qty">75.0</field>
         <field name="source">delivery_check</field>
         <field name="reference">COUNT-BGM-002</field>

@@ -336,3 +336,25 @@ Validation:
 
 Git:
 - Commit: f5d3050 Harden agri payments and credit ledger workflow
+
+## Milestone 5B - Sales, Mobile Payments, and Credit Ledger Integration
+
+Status: Complete
+
+Scope:
+- Added agri payment and credit summary fields to sale orders.
+- Added sale-order links to mobile payments and credit ledger entries.
+- Auto-created credit debit ledger entries for credit and mixed agri sale orders on confirmation.
+- Auto-created credit ledger repayment entries from reconciled mobile payments.
+- Updated sale-order agri mobile reference when payments are confirmed or reconciled.
+- Added sale-order payment status tracking: no amount, unpaid, partially paid, paid, and credit open.
+- Added sale-order payment view extension.
+- Added tests for credit sale ledger creation, cash-sale exclusion, reconciled-payment ledger credits, and payment-status tracking.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_payments returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: Connect agri sales to payments and credit ledger

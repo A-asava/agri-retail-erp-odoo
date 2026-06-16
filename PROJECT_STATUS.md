@@ -453,3 +453,27 @@ Validation:
 
 Git:
 - Commit: 2856439 Add agri operational report drilldowns
+
+## Milestone 7C - Operational Reporting UX Polish
+
+Status: Complete
+
+Scope:
+- Added report prepared-by tracking.
+- Added human-readable snapshot scope summary.
+- Added stock health status, credit health status, attention-required flag, and total commercial amount.
+- Added duka/region alignment safeguard for scoped snapshots.
+- Added onchange behavior to keep report scope consistent.
+- Added duplicate-for-today action for recurring daily operational review.
+- Improved operational snapshot list with health/status columns and visual decorations.
+- Improved snapshot form header and summary fields.
+- Added Today, Scoped by Region, Scoped by Duka, and Prepared By search/grouping options.
+- Expanded tests for scope validation, scope summary, duplicate action, and scoped health defaults.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_reports returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: f6232d9 Polish agri operational reporting UX

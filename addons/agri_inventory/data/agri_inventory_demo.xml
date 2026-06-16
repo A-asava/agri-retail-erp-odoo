@@ -1,2 +1,63 @@
 <odoo>
+    <!--
+        Temporary technical inventory fixture:
+        The current dev database has no agricultural product catalog yet.
+        We therefore reference the existing consumable POS product fixture.
+        A dedicated product catalog milestone will replace this with realistic
+        seed, fertilizer, and farm-input products.
+    -->
+
+    <record id="stock_policy_kakamega_demo" model="agri.stock.policy">
+        <field name="duka_id" ref="agri_core.duka_kakamega_demo"/>
+        <field name="product_id" ref="point_of_sale.product_product_tip"/>
+        <field name="min_qty">10.0</field>
+        <field name="max_qty">80.0</field>
+        <field name="reorder_qty">40.0</field>
+        <field name="notes">Demo stock policy for validating duka-level threshold monitoring and reorder suggestions.</field>
+    </record>
+
+    <record id="stock_policy_bungoma_demo" model="agri.stock.policy">
+        <field name="duka_id" ref="agri_core.duka_bungoma_demo"/>
+        <field name="product_id" ref="point_of_sale.product_product_tip"/>
+        <field name="min_qty">5.0</field>
+        <field name="max_qty">60.0</field>
+        <field name="reorder_qty">25.0</field>
+        <field name="notes">Demo stock policy for a second duka to validate multi-location inventory behavior.</field>
+    </record>
+
+    <record id="stock_observation_kakamega_low_demo" model="agri.duka.stock.observation">
+        <field name="duka_id" ref="agri_core.duka_kakamega_demo"/>
+        <field name="product_id" ref="point_of_sale.product_product_tip"/>
+        <field name="observed_qty">4.0</field>
+        <field name="source">manual_count</field>
+        <field name="reference">COUNT-KAK-001</field>
+        <field name="notes">Demo low-stock observation expected to produce a reorder suggestion.</field>
+    </record>
+
+    <record id="stock_observation_kakamega_normal_demo" model="agri.duka.stock.observation">
+        <field name="duka_id" ref="agri_core.duka_kakamega_demo"/>
+        <field name="product_id" ref="point_of_sale.product_product_tip"/>
+        <field name="observed_qty">45.0</field>
+        <field name="source">cycle_count</field>
+        <field name="reference">COUNT-KAK-002</field>
+        <field name="notes">Demo normal-stock observation after replenishment.</field>
+    </record>
+
+    <record id="stock_observation_bungoma_stockout_demo" model="agri.duka.stock.observation">
+        <field name="duka_id" ref="agri_core.duka_bungoma_demo"/>
+        <field name="product_id" ref="point_of_sale.product_product_tip"/>
+        <field name="observed_qty">0.0</field>
+        <field name="source">manual_count</field>
+        <field name="reference">COUNT-BGM-001</field>
+        <field name="notes">Demo stockout observation for operational reporting.</field>
+    </record>
+
+    <record id="stock_observation_bungoma_excess_demo" model="agri.duka.stock.observation">
+        <field name="duka_id" ref="agri_core.duka_bungoma_demo"/>
+        <field name="product_id" ref="point_of_sale.product_product_tip"/>
+        <field name="observed_qty">75.0</field>
+        <field name="source">delivery_check</field>
+        <field name="reference">COUNT-BGM-002</field>
+        <field name="notes">Demo excess-stock observation after a delivery check.</field>
+    </record>
 </odoo>

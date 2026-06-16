@@ -59,3 +59,28 @@ Known non-blocking warning:
 
 Git:
 - Initial baseline commit created after passing tests.
+
+## Milestone 1C - Agri Core Security and Demo Data
+
+Status: Complete
+
+Scope:
+- Added Agri Retail ERP security category and role hierarchy.
+- Expanded agri_core access control for regions, dukas, field agents, farmer groups, and farmers.
+- Replaced placeholder demo records with Kenya-oriented rural retail demo data:
+  - Western operations zone
+  - Kakamega and Bungoma territories
+  - Dukas
+  - Field agents
+  - Farmer groups
+  - Farmers
+- Avoided direct res.partner demo creation because this Odoo database has accounting-related partner constraints that require additional fields during partner creation.
+- Partner linkage remains available through application actions and can be hardened later with controlled ORM methods.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_core returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Notes:
+- The recurring Courier PFB warning remains non-blocking.

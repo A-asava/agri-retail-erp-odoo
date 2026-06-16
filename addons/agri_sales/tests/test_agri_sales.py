@@ -8,6 +8,9 @@ class TestAgriSales(TransactionCase):
     def _unique_code(self, prefix):
         return f"{prefix}{uuid4().hex[:8]}".upper()
 
+    def _unit(self):
+        return self.env.ref("uom.product_uom_unit")
+
     def _create_region(self, prefix="SALREG"):
         return self.env["agri.region"].create({
             "name": f"Sales Region {uuid4().hex[:6]}",
@@ -49,6 +52,32 @@ class TestAgriSales(TransactionCase):
         }
         vals.update(extra)
         return self.env["sale.order"].create(vals)
+
+    def _create_input_category(self):
+        return self.env["agri.input.category"].create({
+            "name": f"Sales Input Category {uuid4().hex[:6]}",
+            "code": self._unique_code("SALCAT"),
+            "input_type": "seed",
+        })
+
+    def _create_input_product(self, product=None, sale_ok=True, price=650.0):
+        category = self._create_input_category()
+        return self.env["agri.input.product"].create({
+            "name": f"Sales Input Product {uuid4().hex[:6]}",
+            "code": self._unique_code("SALPROD"),
+            "category_id": category.id,
+            "default_uom_id": self._unit().id,
+            "package_size": 2.0,
+            "package_uom_id": self._unit().id,
+            "recommended_retail_price": price,
+            "sale_ok": sale_ok,
+            "product_id": product.id if product else False,
+        })
+
+    def _existing_odoo_product(self):
+        product = self.env["product.product"].search([], limit=1)
+        self.assertTrue(product, "Expected at least one existing Odoo product fixture.")
+        return product
 
     def test_sale_order_can_reference_farmer_and_duka(self):
         region = self._create_region()
@@ -154,3 +183,56 @@ class TestAgriSales(TransactionCase):
 
         with self.assertRaises(ValidationError):
             order.action_mark_ready_for_pickup()
+
+    def test_sale_line_uses_agri_input_product_defaults(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+        farmer = self._create_farmer(region)
+        odoo_product = self._existing_odoo_product()
+        agri_product = self._create_input_product(product=odoo_product, price=725.0)
+        order = self._create_order(farmer=farmer, duka=duka)
+
+        line = self.env["sale.order.line"].create({
+            "order_id": order.id,
+            "agri_input_product_id": agri_product.id,
+            "product_uom_qty": 2.0,
+        })
+
+        self.assertEqual(line.product_id, odoo_product)
+        self.assertEqual(line.product_uom, agri_product.default_uom_id)
+        self.assertEqual(line.price_unit, 725.0)
+        self.assertEqual(line.name, agri_product.name)
+        self.assertEqual(order.agri_input_line_count, 1)
+
+    def test_confirm_rejects_unlinked_agri_input_product(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+        farmer = self._create_farmer(region)
+        agri_product = self._create_input_product(product=False)
+        order = self._create_order(farmer=farmer, duka=duka)
+
+        self.env["sale.order.line"].create({
+            "order_id": order.id,
+            "agri_input_product_id": agri_product.id,
+            "product_uom_qty": 1.0,
+        })
+
+        with self.assertRaises(ValidationError):
+            order.action_confirm()
+
+    def test_confirm_rejects_non_saleable_agri_input_product(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+        farmer = self._create_farmer(region)
+        odoo_product = self._existing_odoo_product()
+        agri_product = self._create_input_product(product=odoo_product, sale_ok=False)
+        order = self._create_order(farmer=farmer, duka=duka)
+
+        self.env["sale.order.line"].create({
+            "order_id": order.id,
+            "agri_input_product_id": agri_product.id,
+            "product_uom_qty": 1.0,
+        })
+
+        with self.assertRaises(ValidationError):
+            order.action_confirm()

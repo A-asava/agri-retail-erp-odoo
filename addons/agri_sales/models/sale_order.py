@@ -66,6 +66,12 @@ class SaleOrder(models.Model):
     )
     agri_mobile_reference = fields.Char(string="Mobile Money Reference", tracking=True)
     agri_notes = fields.Text(string="Agri Sales Notes")
+    agri_input_line_count = fields.Integer(compute="_compute_agri_input_line_count")
+
+    @api.depends("order_line.agri_input_product_id")
+    def _compute_agri_input_line_count(self):
+        for order in self:
+            order.agri_input_line_count = len(order.order_line.filtered("agri_input_product_id"))
 
     @api.onchange("agri_farmer_id")
     def _onchange_agri_farmer_id(self):
@@ -130,9 +136,15 @@ class SaleOrder(models.Model):
             if order.agri_farmer_id and order.agri_farmer_id.status == "blocked":
                 raise ValidationError("Blocked farmers cannot proceed through agri sales.")
 
+    def _ensure_agri_lines_are_sale_ready(self):
+        for order in self:
+            for line in order.order_line.filtered("agri_input_product_id"):
+                line._ensure_agri_input_product_sale_ready()
+
     def action_confirm(self):
         self._ensure_active_agri_duka()
         self._ensure_active_agri_farmer()
+        self._ensure_agri_lines_are_sale_ready()
         return super().action_confirm()
 
     def action_mark_awaiting_stock(self):
@@ -168,3 +180,105 @@ class SaleOrder(models.Model):
     def action_cancel_agri_fulfillment(self):
         for order in self:
             order.agri_fulfillment_state = "cancelled"
+
+
+class SaleOrderLine(models.Model):
+    _inherit = "sale.order.line"
+
+    agri_input_product_id = fields.Many2one(
+        "agri.input.product",
+        string="Agri Input Product",
+        ondelete="restrict",
+        help="Farm input catalog item represented by this sale line.",
+    )
+    agri_input_category_id = fields.Many2one(
+        "agri.input.category",
+        string="Agri Input Category",
+        related="agri_input_product_id.category_id",
+        store=True,
+        readonly=True,
+    )
+    agri_input_type = fields.Selection(
+        related="agri_input_product_id.input_type",
+        store=True,
+        readonly=True,
+    )
+    agri_has_odoo_product = fields.Boolean(
+        related="agri_input_product_id.has_odoo_product",
+        store=True,
+        readonly=True,
+    )
+
+    @api.onchange("agri_input_product_id")
+    def _onchange_agri_input_product_id(self):
+        for line in self:
+            line._apply_agri_input_product_defaults()
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            self._apply_agri_input_product_vals(vals)
+
+        records = super().create(vals_list)
+        return records
+
+    def write(self, vals):
+        vals = dict(vals)
+        if "agri_input_product_id" in vals:
+            self._apply_agri_input_product_vals(vals)
+
+        return super().write(vals)
+
+    @api.model
+    def _apply_agri_input_product_vals(self, vals):
+        agri_product_id = vals.get("agri_input_product_id")
+        if not agri_product_id:
+            return vals
+
+        agri_product = self.env["agri.input.product"].browse(agri_product_id).exists()
+        if not agri_product:
+            return vals
+
+        if agri_product.product_id and not vals.get("product_id"):
+            vals["product_id"] = agri_product.product_id.id
+
+        if not vals.get("name"):
+            vals["name"] = agri_product.name
+
+        if "price_unit" not in vals:
+            vals["price_unit"] = agri_product.recommended_retail_price
+
+        if agri_product.default_uom_id and not vals.get("product_uom"):
+            vals["product_uom"] = agri_product.default_uom_id.id
+
+        return vals
+
+    def _apply_agri_input_product_defaults(self):
+        for line in self:
+            agri_product = line.agri_input_product_id
+            if not agri_product:
+                continue
+
+            if agri_product.product_id:
+                line.product_id = agri_product.product_id
+
+            line.name = agri_product.name
+            line.price_unit = agri_product.recommended_retail_price
+
+            if agri_product.default_uom_id:
+                line.product_uom = agri_product.default_uom_id
+
+    def _ensure_agri_input_product_sale_ready(self):
+        for line in self:
+            agri_product = line.agri_input_product_id
+            if not agri_product:
+                continue
+
+            if not agri_product.sale_ok:
+                raise ValidationError("%s is not marked as saleable in the agri input catalog." % agri_product.display_name)
+
+            if not agri_product.product_id:
+                raise ValidationError(
+                    "%s is not linked to an Odoo product. Link or sync the catalog item before confirming the sale order."
+                    % agri_product.display_name
+                )

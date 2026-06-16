@@ -1,28 +1,90 @@
 <odoo>
+    <record id="view_agri_region_search" model="ir.ui.view">
+        <field name="name">agri.region.search</field>
+        <field name="model">agri.region</field>
+        <field name="arch" type="xml">
+            <search string="Search Regions">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="country_id"/>
+                <field name="region_type"/>
+                <filter string="Active" name="active_regions" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="inactive_regions" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Country" name="group_country" context="{'group_by': 'country_id'}"/>
+                    <filter string="Type" name="group_type" context="{'group_by': 'region_type'}"/>
+                    <filter string="Parent Region" name="group_parent" context="{'group_by': 'parent_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="view_agri_region_tree" model="ir.ui.view">
         <field name="name">agri.region.list</field>
         <field name="model">agri.region</field>
         <field name="arch" type="xml">
-            <list><field name="name"/><field name="code"/><field name="country_id"/><field name="active"/></list>
+            <list string="Regions">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="region_type"/>
+                <field name="country_id"/>
+                <field name="parent_id"/>
+                <field name="duka_count"/>
+                <field name="farmer_count"/>
+                <field name="field_agent_count"/>
+                <field name="active"/>
+            </list>
         </field>
     </record>
+
     <record id="view_agri_region_form" model="ir.ui.view">
         <field name="name">agri.region.form</field>
         <field name="model">agri.region</field>
         <field name="arch" type="xml">
-            <form>
+            <form string="Region">
                 <sheet>
-                    <group><field name="name"/><field name="code"/><field name="country_id"/><field name="active"/></group>
-                    <group><field name="notes"/></group>
+
+                    <group>
+                        <group string="Identity">
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="region_type"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Structure">
+                            <field name="country_id"/>
+                            <field name="parent_id"/>
+                            <field name="manager_user_id"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Sub-regions">
+                            <field name="child_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="region_type"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
                 </sheet>
-                
             </form>
         </field>
     </record>
+
     <record id="action_agri_region" model="ir.actions.act_window">
         <field name="name">Regions</field>
         <field name="res_model">agri.region</field>
         <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_agri_region_search"/>
+        <field name="context">{'search_default_active_regions': 1}</field>
     </record>
-    <menuitem id="menu_agri_region" name="Regions" parent="agri_core.menu_agri_core" action="action_agri_region" sequence="20" groups="agri_core.group_agri_user"/>
+
+    <menuitem id="menu_agri_region" name="Regions" parent="agri_core.menu_agri_core" action="action_agri_region" sequence="10" groups="agri_core.group_agri_user"/>
 </odoo>

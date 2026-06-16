@@ -1,28 +1,119 @@
 <odoo>
+    <record id="view_agri_farmer_search" model="ir.ui.view">
+        <field name="name">agri.farmer.search</field>
+        <field name="model">agri.farmer</field>
+        <field name="arch" type="xml">
+            <search string="Search Farmers">
+                <field name="name"/>
+                <field name="farmer_code"/>
+                <field name="phone"/>
+                <field name="national_identifier"/>
+                <field name="external_reference"/>
+                <field name="region_id"/>
+                <field name="preferred_duka_id"/>
+                <field name="field_agent_id"/>
+                <field name="farmer_group_id"/>
+                <field name="status"/>
+                <field name="credit_status"/>
+                <filter string="Active" name="active_farmers" domain="[('status', '=', 'active')]"/>
+                <filter string="Draft" name="draft_farmers" domain="[('status', '=', 'draft')]"/>
+                <filter string="Blocked" name="blocked_farmers" domain="[('status', '=', 'blocked')]"/>
+                <filter string="Credit Eligible" name="credit_eligible" domain="[('credit_status', '=', 'eligible')]"/>
+                <filter string="Credit Blocked" name="credit_blocked" domain="[('credit_status', '=', 'blocked')]"/>
+                <filter string="Archived" name="archived_farmers" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Region" name="group_region" context="{'group_by': 'region_id'}"/>
+                    <filter string="Duka" name="group_duka" context="{'group_by': 'preferred_duka_id'}"/>
+                    <filter string="Field Agent" name="group_agent" context="{'group_by': 'field_agent_id'}"/>
+                    <filter string="Farmer Group" name="group_farmer_group" context="{'group_by': 'farmer_group_id'}"/>
+                    <filter string="Status" name="group_status" context="{'group_by': 'status'}"/>
+                    <filter string="Credit Status" name="group_credit_status" context="{'group_by': 'credit_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <record id="view_agri_farmer_tree" model="ir.ui.view">
         <field name="name">agri.farmer.list</field>
         <field name="model">agri.farmer</field>
         <field name="arch" type="xml">
-            <list><field name="name"/><field name="farmer_code"/><field name="phone"/><field name="region_id"/><field name="preferred_duka_id"/><field name="status"/><field name="credit_status"/></list>
+            <list string="Farmers">
+                <field name="name"/>
+                <field name="farmer_code"/>
+                <field name="phone"/>
+                <field name="region_id"/>
+                <field name="preferred_duka_id"/>
+                <field name="field_agent_id"/>
+                <field name="farmer_group_id"/>
+                <field name="status"/>
+                <field name="credit_status"/>
+                <field name="enrollment_date"/>
+                <field name="active"/>
+            </list>
         </field>
     </record>
+
     <record id="view_agri_farmer_form" model="ir.ui.view">
         <field name="name">agri.farmer.form</field>
         <field name="model">agri.farmer</field>
         <field name="arch" type="xml">
-            <form>
+            <form string="Farmer">
+                <header>
+                    <button name="action_activate" type="object" string="Activate" class="btn-primary"/>
+                    <button name="action_deactivate" type="object" string="Deactivate"/>
+                    <button name="action_block" type="object" string="Block"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"/>
+                    <button name="action_create_partner" type="object" string="Create Customer"/>
+                    <field name="status" widget="statusbar" statusbar_visible="draft,active,inactive,blocked"/>
+                </header>
+
                 <sheet>
-                    <group><field name="name"/><field name="farmer_code"/><field name="phone"/><field name="region_id"/><field name="preferred_duka_id"/><field name="status"/><field name="credit_status"/></group>
-                    <group><field name="notes"/></group>
+                    <group>
+                        <group string="Identity">
+                            <field name="name"/>
+                            <field name="farmer_code"/>
+                            <field name="partner_id"/>
+                            <field name="phone"/>
+                            <field name="national_identifier"/>
+                            <field name="external_reference"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Operations">
+                            <field name="region_id"/>
+                            <field name="preferred_duka_id"/>
+                            <field name="field_agent_id"/>
+                            <field name="farmer_group_id"/>
+                            <field name="credit_status"/>
+                        </group>
+                    </group>
+
+                    <group string="Dates and Location">
+                        <group>
+                            <field name="enrollment_date"/>
+                            <field name="last_engagement_date"/>
+                        </group>
+                        <group>
+                            <field name="latitude"/>
+                            <field name="longitude"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
                 </sheet>
-                
             </form>
         </field>
     </record>
+
     <record id="action_agri_farmer" model="ir.actions.act_window">
         <field name="name">Farmers</field>
         <field name="res_model">agri.farmer</field>
         <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_agri_farmer_search"/>
     </record>
-    <menuitem id="menu_agri_farmer" name="Farmers" parent="agri_core.menu_agri_core" action="action_agri_farmer" sequence="20" groups="agri_core.group_agri_user"/>
+
+    <menuitem id="menu_agri_farmer" name="Farmers" parent="agri_core.menu_agri_core" action="action_agri_farmer" sequence="50" groups="agri_core.group_agri_user"/>
 </odoo>

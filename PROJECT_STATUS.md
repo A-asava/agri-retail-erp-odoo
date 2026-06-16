@@ -477,3 +477,25 @@ Validation:
 
 Git:
 - Commit: f6232d9 Polish agri operational reporting UX
+
+## Milestone 8A - End-to-End Acceptance Test
+
+Status: Complete
+
+Scope:
+- Added a cross-module end-to-end acceptance test under `agri_reports`.
+- Validated the complete rural retail workflow from region, duka, farmer, input product, stock policy, and stock observation through credit sale confirmation.
+- Verified credit ledger creation from confirmed credit sales.
+- Verified mobile payment confirmation and reconciliation.
+- Verified credit balance clearance after reconciled payment.
+- Verified POS agri input inventory availability against duka stock.
+- Verified operational snapshot metrics for farmers, dukas, stock, sales, payments, credit balance, and health status.
+- Registered the new acceptance test in the reports test suite.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_reports returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: bb48e18 Add agri end-to-end acceptance test

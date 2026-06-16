@@ -1,46 +1,186 @@
-# Portfolio Case Study Template
+# Portfolio Case Study: Agri Retail ERP for Odoo
 
-## Title
+## Project summary
 
-Agri Retail ERP for Odoo: Rural Sales, Inventory, POS, Mobile Payment, and Credit Workflows
+Agri Retail ERP is a custom Odoo 18 extension for rural agricultural retail operations. It models how farmers, field agents, dukas, inventory teams, finance users, and operations managers interact in a distributed agri-input retail network.
+
+The project was built as a production-style ERP engineering portfolio project with modular Odoo addons, PostgreSQL-backed workflows, XML views, business constraints, automated tests, demo data, and end-to-end acceptance validation.
 
 ## Problem
 
-Rural agricultural retail operations need reliable software for farmers, shops, stock, sales, payments, credit, and reporting. Standard ERP tools provide many building blocks, but rural operations require domain-specific extensions around farmer identity, field agents, duka-based inventory, mobile money references, and credit repayment tracking.
+Rural retail operations often involve disconnected processes:
+
+- farmer registration happens separately from sales;
+- duka stock visibility is delayed or manual;
+- credit sales need repayment tracking;
+- mobile money references need reconciliation;
+- POS and sales workflows need farmer and duka context;
+- managers need operational visibility across stock, payments, credit, and sales.
+
+The project addresses this by connecting these workflows inside Odoo.
 
 ## Solution
 
-A modular Odoo 18 addon suite that extends Sales, Inventory, Purchase, POS, and Accounting-ready workflows.
+The system extends Odoo with six domain modules:
 
-## Technical stack
+- agri_core: regions, dukas, field agents, farmer groups, farmers
+- agri_inventory: input catalog, stock policies, stock observations
+- agri_sales: farmer-linked sales orders and inventory-aware confirmation
+- agri_payments: mobile money and credit ledger workflows
+- agri_pos: farmer/duka-aware POS readiness
+- agri_reports: operational snapshots, drill-downs, demo data, and acceptance testing
 
-- Odoo 18
-- Python
-- PostgreSQL
-- XML/QWeb
-- JavaScript/OWL extension points
-- Docker Compose
-- Odoo automated tests
+## Architecture
 
-## Modules
+The architecture follows a modular Odoo addon structure:
 
-- agri_core
-- agri_inventory
-- agri_sales
-- agri_payments
-- agri_pos
-- agri_reports
+    addons/agri_core
+    addons/agri_inventory
+    addons/agri_sales
+    addons/agri_payments
+    addons/agri_pos
+    addons/agri_reports
 
-## Evidence
+Each module owns its business logic, views, security rules, and tests. Cross-module integration is introduced progressively through milestone branches and validated after every change.
 
-- GitHub repository.
-- Docker setup.
-- Install/update/test commands.
-- Screenshots.
-- Demo script.
-- Test logs.
-- Architecture documentation.
+## Key engineering decisions
 
-## Interview framing
+### 1. Modular domain boundaries
 
-This project demonstrates the ability to work with Odoo as an ERP framework, not just build standalone systems from scratch.
+The system keeps core identity and operational geography separate from inventory, sales, payments, POS, and reporting. This keeps the implementation maintainable and allows each module to evolve independently.
+
+### 2. Business-rule enforcement in the backend
+
+Critical workflow rules are enforced in Odoo models, not only in the UI. Examples include:
+
+- farmer and duka region alignment
+- active duka requirement
+- farmer credit eligibility
+- mobile money reference validation
+- stock availability before sales confirmation
+- credit ledger consistency
+- payment reconciliation effects
+
+### 3. Test-driven hardening
+
+Each milestone added or improved tests before being merged. The final acceptance test validates the full workflow from core setup through reporting.
+
+### 4. Safe product synchronization
+
+The project avoids unsafe direct XML creation of Odoo product-template records in the local schema because installed modules can introduce required fields. The safer approach is controlled ORM synchronization and linking to existing Odoo products.
+
+## End-to-end workflow
+
+The tested workflow is:
+
+1. Create region.
+2. Create duka.
+3. Register farmer.
+4. Create agri input product.
+5. Create stock policy.
+6. Record stock observation.
+7. Create farmer credit sale.
+8. Confirm sale with inventory checks.
+9. Create credit ledger.
+10. Confirm mobile money payment.
+11. Reconcile payment.
+12. Clear credit balance.
+13. Verify POS input inventory availability.
+14. Create operational snapshot.
+15. Verify report metrics and health status.
+
+## Testing strategy
+
+The project includes targeted module tests and a combined custom suite.
+
+Run all custom tests:
+
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+
+Run reporting and acceptance tests:
+
+    ./scripts/test_modules.sh agri_reports
+
+Update modules:
+
+    ./scripts/update_modules.sh
+
+Expected result: commands return exit code 0.
+
+## Milestone summary
+
+### Milestone 1: Core hardening
+
+Implemented and tested region, duka, field-agent, farmer-group, and farmer foundations.
+
+### Milestone 2: Inventory hardening
+
+Added duka stock policies, observations, stock states, and reorder logic.
+
+### Milestone 3: Product catalog
+
+Added agri input categories/products and connected them to inventory.
+
+### Milestone 4: Sales
+
+Connected agri inputs to sale order lines and enforced stock-aware confirmation.
+
+### Milestone 5: Payments and credit
+
+Added mobile payments, credit ledger, and sale-order payment status integration.
+
+### Milestone 6: POS
+
+Added duka/farmer POS context, input product mapping, and inventory/payment awareness.
+
+### Milestone 7: Reports
+
+Added operational snapshots, drill-downs, health indicators, and reporting demo data.
+
+### Milestone 8: Demo and acceptance readiness
+
+Added end-to-end acceptance testing, demo data, demo script, README polish, and portfolio packaging.
+
+## Demo narrative
+
+A farmer in Kakamega is registered under a field agent and preferred duka. The duka stocks farm inputs such as hybrid maize seed. Operations define a stock policy and record physical stock observations. The farmer buys inputs on credit. The sale creates a credit ledger entry. A mobile money payment is confirmed and reconciled, clearing the farmer's credit balance. Operations review a snapshot showing farmer, stock, sales, payment, and credit health metrics.
+
+## What this demonstrates
+
+This project demonstrates:
+
+- Odoo module development
+- Python backend engineering
+- PostgreSQL-backed ERP workflows
+- XML view/action/menu customization
+- business process modeling
+- test-driven development
+- end-to-end acceptance testing
+- reporting and operational dashboards
+- domain-driven design for field operations
+
+## Interview talking points
+
+Use this project to discuss:
+
+- how to decompose ERP workflows into Odoo modules;
+- how Odoo ORM constraints protect business correctness;
+- how stock observations can support rural inventory decisions;
+- how credit and mobile money workflows can be linked;
+- how acceptance tests reduce regression risk;
+- how to handle real-world schema constraints safely;
+- how to build software for field operations where usability and data quality matter.
+
+## Final validation checklist
+
+Before presenting:
+
+    git status --short
+    ./scripts/update_modules.sh
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+
+Expected result:
+
+- clean git working tree
+- module update returns 0
+- combined custom suite returns 0

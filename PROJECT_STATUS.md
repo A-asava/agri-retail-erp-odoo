@@ -477,3 +477,61 @@ Validation:
 
 Git:
 - Commit: f6232d9 Polish agri operational reporting UX
+
+## Milestone 8A - End-to-End Acceptance Test
+
+Status: Complete
+
+Scope:
+- Added a cross-module end-to-end acceptance test under `agri_reports`.
+- Validated the complete rural retail workflow from region, duka, farmer, input product, stock policy, and stock observation through credit sale confirmation.
+- Verified credit ledger creation from confirmed credit sales.
+- Verified mobile payment confirmation and reconciliation.
+- Verified credit balance clearance after reconciled payment.
+- Verified POS agri input inventory availability against duka stock.
+- Verified operational snapshot metrics for farmers, dukas, stock, sales, payments, credit balance, and health status.
+- Registered the new acceptance test in the reports test suite.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_reports returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: bb48e18 Add agri end-to-end acceptance test
+
+## Milestone 8B - Demo Data and Demo Script Polish
+
+Status: Complete
+
+Scope:
+- Added reporting demo data for Kakamega and Bungoma operational snapshots.
+- Registered `agri_reports/data/agri_reports_demo.xml` in the reports manifest.
+- Added tests confirming the reporting demo snapshot records exist and are linked to the expected demo dukas.
+- Replaced the demo script with a stronger live walkthrough covering core, inventory, sales, payments, POS readiness, reporting, and acceptance testing.
+- Documented current demo limitation around avoiding risky product-template XML fixtures.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_reports returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: 20b358c Add agri reports demo data and demo script
+
+## Milestone 8C - Portfolio Packaging and README Polish
+
+Status: Complete
+
+Scope:
+- Replaced the project README with a portfolio-ready overview.
+- Documented project purpose, technology stack, custom addons, business workflow, demo data, validation commands, engineering highlights, and repository structure.
+- Replaced the portfolio case-study template with a structured case study covering problem, solution, architecture, milestones, testing strategy, demo narrative, and interview talking points.
+- Preserved the existing validated technical baseline while improving presentation readiness.
+
+Validation:
+- Documentation-only change. No business logic changed.
+- Full validation should still be run before committing.
+
+Git:
+- Pending commit after validation.

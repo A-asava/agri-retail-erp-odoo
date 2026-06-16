@@ -1,98 +1,227 @@
 # Agri Retail ERP for Odoo
 
-A production-grade Odoo 18 custom addon suite for rural agricultural retail operations.
+A production-style Odoo 18 ERP extension for rural agricultural retail operations.
 
-The project is designed around field realities common in smallholder farmer service models: farmer registration, rural shop/duka operations, field-agent assisted sales, product and input catalogues, stock movement, purchase requests, POS sales, mobile money references, cash/credit order handling, payment reconciliation, pickup/delivery tracking, and management reporting.
+This project demonstrates how Odoo can be extended into a domain-specific platform for farmer registration, duka operations, farm input catalog management, stock monitoring, credit sales, mobile money reconciliation, POS readiness, and operational reporting.
 
-This repository intentionally contains **custom modules and implementation documentation only**. It does not vendor the full Odoo Community source tree. Development runs against the official `odoo:18.0` Docker image and mounts the custom addon suite into `/mnt/extra-addons`.
+## Project purpose
 
-## Why this project exists
+The goal is to model a realistic rural retail workflow where farmers buy agricultural inputs through local dukas and field teams. The system connects operational records across the full chain:
 
-This project is a serious portfolio and implementation artifact. It is not a toy mini-project. The code is structured to show the ability to work inside Odoo's module architecture while designing an adaptable ERP layer for real operations.
+Core -> Inventory -> Product Catalog -> Sales -> Payments and Credit -> POS -> Reports
 
-## Architecture at a glance
+The implementation is designed as a portfolio-grade engineering project, with modular Odoo addons, business constraints, demo data, automated tests, and end-to-end acceptance coverage.
 
-```text
-agri-retail-erp-odoo/
-  addons/
-    agri_core/        # Farmer, duka, field-agent, region, farmer-group foundation
-    agri_inventory/   # Duka stock policy, inventory control, stock observation models
-    agri_sales/       # Sale order extensions for farmer orders and rural retail channels
-    agri_payments/    # Mobile money references, credit ledger, repayment tracking
-    agri_pos/         # POS configuration extensions and farmer-linked POS sales
-    agri_reports/     # Operational reports, menu consolidation, dashboard actions
-  config/
-    odoo.conf
-  docs/
-    00_project_charter.md
-    01_source_implementation_plan.md
-    02_testing_strategy.md
-    03_domain_model.md
-    04_debugging_runbook.md
-    05_one_acre_alignment.md
-    06_security_and_access_control.md
-    07_demo_script.md
-    08_definition_of_done.md
-  scripts/
-    init_db.sh
-    update_modules.sh
-    test_modules.sh
-    shell.sh
-    scaffold_check.sh
-```
+## Technology stack
 
-## Local setup
+- Odoo 18.0
+- Python
+- PostgreSQL 15
+- Docker Compose
+- XML views and actions
+- Odoo ORM
+- Odoo test framework
+- Modular addon architecture
 
-From your normal projects directory:
+## Custom addons
 
-```bash
-cd /Users/macbookpro2019/projects
-unzip ~/Downloads/agri_retail_erp_odoo_scaffold.zip
-cd agri-retail-erp-odoo
-cp .env.example .env
-docker compose pull
-docker compose up -d db
-./scripts/init_db.sh
-docker compose up -d odoo
-```
+### agri_core
 
-Open Odoo at:
+Foundation module for rural operations.
 
-```text
-http://localhost:8069
-```
+Covers:
 
-Default development database name:
+- regions
+- dukas
+- field agents
+- farmer groups
+- farmers
+- farmer status and credit status
+- region and duka alignment rules
 
-```text
-agri_retail_erp
-```
+### agri_inventory
 
-## Install or update custom modules
+Inventory and farm input module.
 
-```bash
-./scripts/update_modules.sh
-```
+Covers:
 
-## Run module tests
+- input categories
+- input products
+- duka stock policies
+- stock observations
+- low-stock, stockout, normal, and excess stock states
+- reorder suggestions
+- safe agri input product linkage strategy
 
-```bash
-./scripts/test_modules.sh
-```
+### agri_sales
 
-## Source policy
+Sales workflow extension.
 
-Do not copy Odoo Community core into this repository. Use the Docker image for the runtime and keep this repository focused on custom code, tests, documentation, and deployment decisions. If source diving is needed, clone Odoo separately outside this repo, for example:
+Covers:
 
-```bash
-cd /Users/macbookpro2019/projects
-mkdir -p external-src
-cd external-src
-git clone --depth 1 --branch 18.0 https://github.com/odoo/odoo.git odoo-18-source
-```
+- farmer-linked sales orders
+- duka-linked sales orders
+- cash, mobile money, credit, and mixed modes
+- agri input sales lines
+- inventory-aware confirmation checks
+- fulfillment state tracking
 
-Keep `external-src/` out of Git for this project.
+### agri_payments
 
-## Current milestone
+Mobile money and credit ledger module.
 
-Milestone 0 creates the repository skeleton, documentation, Docker runtime, module boundaries, initial manifests, security files, model shells, and test strategy. The next milestone is implementation of `agri_core` with real installable models and transaction tests.
+Covers:
+
+- mobile payment references
+- payment confirmation
+- payment reconciliation
+- credit ledger entries
+- repayment tracking
+- sale order payment status
+
+### agri_pos
+
+POS readiness module.
+
+Covers:
+
+- duka-aware POS configuration
+- farmer-aware POS orders
+- POS input product mapping
+- inventory availability checks for POS input lines
+- credit and mobile-money validation rules
+
+### agri_reports
+
+Operational reporting module.
+
+Covers:
+
+- operational snapshots
+- farmer, duka, stock, sales, POS, payment, and credit metrics
+- stock health and credit health summaries
+- attention-required indicators
+- drill-down actions to source records
+- demo operational snapshots
+- end-to-end acceptance test
+
+## Business workflow
+
+A typical flow is:
+
+1. Configure operating region and duka.
+2. Register field agent and farmer.
+3. Maintain farm input catalog.
+4. Configure duka stock policy.
+5. Record stock observation.
+6. Create farmer sale order.
+7. Confirm sale only when stock and farmer rules pass.
+8. Create credit ledger if the sale is on credit.
+9. Confirm and reconcile mobile money payment.
+10. Review operational snapshot and drill down to source records.
+
+## Demo data
+
+The project includes demo data for:
+
+- Kenya Western Operations
+- Kakamega Territory
+- Bungoma Territory
+- Kakamega Demo Duka
+- Bungoma Demo Duka
+- field agents
+- farmer groups
+- demo farmers
+- input categories
+- input products
+- stock policies
+- stock observations
+- operational snapshots
+
+See:
+
+    docs/07_demo_script.md
+
+## Validation
+
+Update all custom modules:
+
+    ./scripts/update_modules.sh
+
+Run one module test suite:
+
+    ./scripts/test_modules.sh agri_reports
+
+Run the full custom suite:
+
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+
+Expected result: all validation commands return exit code 0.
+
+## Current validated baseline
+
+The current validated mainline includes:
+
+- core operations foundation
+- inventory hardening
+- agri input product catalog
+- inventory-aware sales workflow
+- mobile payments and credit ledger integration
+- POS backend/product/inventory/payment awareness
+- operational reports and drill-downs
+- end-to-end acceptance testing
+- demo script and reporting demo data
+
+## Engineering highlights
+
+- Domain-driven Odoo model design.
+- Cross-module business rule enforcement.
+- PostgreSQL-backed Odoo ORM workflows.
+- Modular security and menu structure.
+- Test-driven hardening by milestone.
+- End-to-end acceptance test covering the full business flow.
+- Controlled product synchronization strategy to avoid unsafe product-template writes.
+- Practical demo data and UI walkthrough.
+
+## Portfolio relevance
+
+This project demonstrates skills relevant to production ERP and field operations software:
+
+- Python/Odoo backend engineering
+- PostgreSQL data modeling
+- business workflow design
+- automated testing
+- ERP customization
+- debugging and module upgrade discipline
+- rural retail and field operations domain modeling
+- operational reporting and dashboard design
+
+## Repository structure
+
+    addons/
+      agri_core/
+      agri_inventory/
+      agri_sales/
+      agri_payments/
+      agri_pos/
+      agri_reports/
+
+    docs/
+      00_project_charter.md
+      01_source_implementation_plan.md
+      02_testing_strategy.md
+      03_domain_model.md
+      04_debugging_runbook.md
+      05_one_acre_alignment.md
+      06_security_and_access_control.md
+      07_demo_script.md
+      08_definition_of_done.md
+      09_portfolio_case_study_template.md
+
+    scripts/
+      update_modules.sh
+      test_modules.sh
+
+## Status
+
+The project is in demo-acceptance readiness hardening. The current milestone focuses on portfolio packaging, final validation, and merge readiness.

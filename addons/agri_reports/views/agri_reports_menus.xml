@@ -1,5 +1,7 @@
 <odoo>
     <menuitem id="menu_agri_reports" name="Reports" parent="agri_core.menu_agri_root" sequence="90" groups="agri_core.group_agri_operations_manager"/>
+
+    <menuitem id="menu_agri_report_operational_snapshot" name="Operational Snapshots" parent="menu_agri_reports" action="action_agri_operational_snapshot" sequence="5" groups="agri_core.group_agri_operations_manager"/>
     <menuitem id="menu_agri_report_farmers" name="Farmers" parent="menu_agri_reports" action="agri_core.action_agri_farmer" sequence="10" groups="agri_core.group_agri_operations_manager"/>
     <menuitem id="menu_agri_report_payments" name="Mobile Payments" parent="menu_agri_reports" action="agri_payments.action_agri_mobile_payment" sequence="20" groups="agri_core.group_agri_operations_manager"/>
     <menuitem id="menu_agri_report_credit" name="Credit Ledger" parent="menu_agri_reports" action="agri_payments.action_agri_credit_ledger" sequence="30" groups="agri_core.group_agri_operations_manager"/>

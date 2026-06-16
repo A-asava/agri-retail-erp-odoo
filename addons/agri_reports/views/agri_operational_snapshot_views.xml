@@ -1,0 +1,128 @@
+<odoo>
+    <record id="view_agri_operational_snapshot_list" model="ir.ui.view">
+        <field name="name">agri.operational.snapshot.list</field>
+        <field name="model">agri.operational.snapshot</field>
+        <field name="arch" type="xml">
+            <list string="Operational Snapshots">
+                <field name="report_date"/>
+                <field name="region_id"/>
+                <field name="duka_id"/>
+                <field name="farmer_count"/>
+                <field name="active_duka_count"/>
+                <field name="stockout_observation_count"/>
+                <field name="sale_amount_total"/>
+                <field name="pos_amount_total"/>
+                <field name="mobile_payment_amount_total"/>
+                <field name="credit_balance_total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_agri_operational_snapshot_form" model="ir.ui.view">
+        <field name="name">agri.operational.snapshot.form</field>
+        <field name="model">agri.operational.snapshot</field>
+        <field name="arch" type="xml">
+            <form string="Operational Snapshot">
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="report_date"/>
+                            <field name="region_id"/>
+                            <field name="duka_id"/>
+                        </group>
+                        <group>
+                            <field name="company_id" readonly="1"/>
+                            <field name="currency_id" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Core">
+                            <group>
+                                <group string="Farmers">
+                                    <field name="farmer_count" readonly="1"/>
+                                    <field name="active_farmer_count" readonly="1"/>
+                                    <field name="blocked_farmer_count" readonly="1"/>
+                                </group>
+                                <group string="Dukas">
+                                    <field name="duka_count" readonly="1"/>
+                                    <field name="active_duka_count" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Inventory">
+                            <group>
+                                <field name="input_product_count" readonly="1"/>
+                                <field name="stock_policy_count" readonly="1"/>
+                                <field name="stock_observation_count" readonly="1"/>
+                                <field name="stockout_observation_count" readonly="1"/>
+                                <field name="reorder_observation_count" readonly="1"/>
+                            </group>
+                        </page>
+
+                        <page string="Sales and POS">
+                            <group>
+                                <group string="Sales Orders">
+                                    <field name="sale_order_count" readonly="1"/>
+                                    <field name="sale_amount_total" readonly="1"/>
+                                </group>
+                                <group string="POS">
+                                    <field name="pos_order_count" readonly="1"/>
+                                    <field name="pos_amount_total" readonly="1"/>
+                                    <field name="pos_input_line_count" readonly="1"/>
+                                    <field name="pos_input_qty_total" readonly="1"/>
+                                    <field name="pos_input_amount_total" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Payments and Credit">
+                            <group>
+                                <group string="Mobile Payments">
+                                    <field name="mobile_payment_count" readonly="1"/>
+                                    <field name="mobile_payment_amount_total" readonly="1"/>
+                                    <field name="reconciled_mobile_payment_amount_total" readonly="1"/>
+                                </group>
+                                <group string="Credit Ledger">
+                                    <field name="credit_ledger_count" readonly="1"/>
+                                    <field name="credit_debit_total" readonly="1"/>
+                                    <field name="credit_paid_total" readonly="1"/>
+                                    <field name="credit_balance_total" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_agri_operational_snapshot_search" model="ir.ui.view">
+        <field name="name">agri.operational.snapshot.search</field>
+        <field name="model">agri.operational.snapshot</field>
+        <field name="arch" type="xml">
+            <search string="Operational Snapshots">
+                <field name="report_date"/>
+                <field name="region_id"/>
+                <field name="duka_id"/>
+                <group expand="0" string="Group By">
+                    <filter string="Date" name="group_report_date" context="{'group_by': 'report_date'}"/>
+                    <filter string="Region" name="group_region" context="{'group_by': 'region_id'}"/>
+                    <filter string="Duka" name="group_duka" context="{'group_by': 'duka_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_agri_operational_snapshot" model="ir.actions.act_window">
+        <field name="name">Operational Snapshots</field>
+        <field name="res_model">agri.operational.snapshot</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_name': 'Operational Snapshot'}</field>
+    </record>
+</odoo>

@@ -499,3 +499,22 @@ Validation:
 
 Git:
 - Commit: bb48e18 Add agri end-to-end acceptance test
+
+## Milestone 8B - Demo Data and Demo Script Polish
+
+Status: Complete
+
+Scope:
+- Added reporting demo data for Kakamega and Bungoma operational snapshots.
+- Registered `agri_reports/data/agri_reports_demo.xml` in the reports manifest.
+- Added tests confirming the reporting demo snapshot records exist and are linked to the expected demo dukas.
+- Replaced the demo script with a stronger live walkthrough covering core, inventory, sales, payments, POS readiness, reporting, and acceptance testing.
+- Documented current demo limitation around avoiding risky product-template XML fixtures.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_reports returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: 20b358c Add agri reports demo data and demo script

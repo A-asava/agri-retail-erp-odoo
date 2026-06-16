@@ -65,13 +65,32 @@ class AgriMobilePayment(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        seen_keys = set()
+
         for vals in vals_list:
             self._normalize_vals(vals)
+            provider = vals.get("provider") or "mpesa"
+            reference = vals.get("reference")
+
+            if reference:
+                key = (provider, reference)
+                if key in seen_keys:
+                    raise ValidationError("Mobile payment reference must be unique per provider.")
+                seen_keys.add(key)
+
+                self._ensure_unique_reference(provider, reference)
+
         return super().create(vals_list)
 
     def write(self, vals):
         vals = dict(vals)
         self._normalize_vals(vals)
+
+        for payment in self:
+            provider = vals.get("provider", payment.provider)
+            reference = vals.get("reference", payment.reference)
+            payment._ensure_unique_reference(provider, reference, exclude_id=payment.id)
+
         return super().write(vals)
 
     @api.model
@@ -79,6 +98,22 @@ class AgriMobilePayment(models.Model):
         if vals.get("reference"):
             vals["reference"] = vals["reference"].strip().upper()
         return vals
+
+    @api.model
+    def _ensure_unique_reference(self, provider, reference, exclude_id=False):
+        if not provider or not reference:
+            return
+
+        domain = [
+            ("provider", "=", provider),
+            ("reference", "=", reference),
+        ]
+
+        if exclude_id:
+            domain.append(("id", "!=", exclude_id))
+
+        if self.search_count(domain):
+            raise ValidationError("Mobile payment reference must be unique per provider.")
 
     @api.onchange("sale_order_id")
     def _onchange_sale_order_id(self):
@@ -151,6 +186,42 @@ class AgriMobilePayment(models.Model):
 
             if payment.sale_order_id:
                 payment.sale_order_id.agri_mobile_reference = payment.reference
+
+        self._create_credit_ledger_entries_from_reconciled_payments()
+
+
+    def _create_credit_ledger_entries_from_reconciled_payments(self):
+        Ledger = self.env["agri.credit.ledger"]
+
+        for payment in self:
+            if payment.state != "reconciled" or not payment.sale_order_id:
+                continue
+
+            existing = Ledger.search([
+                ("mobile_payment_id", "=", payment.id),
+                ("credit_amount", ">", 0),
+            ], limit=1)
+
+            vals = {
+                "farmer_id": payment.farmer_id.id,
+                "sale_order_id": payment.sale_order_id.id,
+                "mobile_payment_id": payment.id,
+                "debit_amount": 0.0,
+                "credit_amount": payment.amount,
+                "currency_id": payment.currency_id.id,
+                "notes": "Auto-created from reconciled mobile payment.",
+            }
+
+            if existing:
+                existing.write(vals)
+                ledger = existing
+            else:
+                ledger = Ledger.create(vals)
+
+            related_ledgers = Ledger.search([
+                ("sale_order_id", "=", payment.sale_order_id.id),
+            ])
+            related_ledgers.action_update_state_from_balance()
 
     def action_reject(self):
         self._ensure_can_reject()

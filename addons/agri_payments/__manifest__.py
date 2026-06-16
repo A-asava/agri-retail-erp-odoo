@@ -11,6 +11,7 @@
         "views/agri_payments_menus.xml",
         "views/agri_mobile_payment_views.xml",
         "views/agri_credit_ledger_views.xml",
+        "views/sale_order_payment_views.xml",
     ],
     "installable": True,
 }

@@ -135,3 +135,32 @@ Validation:
 
 Git:
 - Commit: 882a189 Professionalize agri inventory views and filters
+
+## Milestone 2C - Agri Inventory Security and Demo Data
+
+Status: Complete
+
+Scope:
+- Expanded agri_inventory access control for:
+  - Agri User
+  - Agri Field Agent
+  - Agri Duka Manager
+  - Agri Operations Manager
+  - Agri Administrator
+- Added inventory demo records:
+  - Stock policies for Kakamega and Bungoma demo dukas
+  - Low-stock observation
+  - Normal-stock observation
+  - Stockout observation
+  - Excess-stock observation
+- Used an existing consumable product fixture instead of creating product records directly in XML.
+- Avoided fragile product creation because this Odoo database has accounting/product schema constraints.
+- Prepared inventory for future product catalog hardening.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_inventory returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: a5e15d9 Polish agri inventory security and demo data

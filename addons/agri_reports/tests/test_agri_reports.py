@@ -83,3 +83,52 @@ class TestAgriReports(TransactionCase):
 
         self.assertEqual(action["type"], "ir.actions.client")
         self.assertEqual(action["tag"], "reload")
+
+    def test_operational_snapshot_drilldown_actions_return_window_actions(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+
+        snapshot = self.env["agri.operational.snapshot"].create({
+            "name": "Drilldown Snapshot",
+            "report_date": "2026-06-16",
+            "region_id": region.id,
+            "duka_id": duka.id,
+        })
+
+        actions = [
+            snapshot.action_view_farmers(),
+            snapshot.action_view_dukas(),
+            snapshot.action_view_stock_policies(),
+            snapshot.action_view_stock_observations(),
+            snapshot.action_view_sale_orders(),
+            snapshot.action_view_pos_orders(),
+            snapshot.action_view_mobile_payments(),
+            snapshot.action_view_credit_ledger(),
+        ]
+
+        for action in actions:
+            self.assertEqual(action["type"], "ir.actions.act_window")
+            self.assertIn("domain", action)
+            self.assertIn("res_model", action)
+
+    def test_operational_snapshot_stockout_action_filters_stockout_observations(self):
+        snapshot = self.env["agri.operational.snapshot"].create({
+            "name": "Stockout Snapshot",
+            "report_date": "2026-06-16",
+        })
+
+        action = snapshot.action_view_stockouts()
+
+        self.assertIn(("observed_qty", "<=", 0), action["domain"])
+        self.assertEqual(action["res_model"], "agri.duka.stock.observation")
+
+    def test_operational_snapshot_reconciled_payment_action_filters_reconciled_state(self):
+        snapshot = self.env["agri.operational.snapshot"].create({
+            "name": "Payment Snapshot",
+            "report_date": "2026-06-16",
+        })
+
+        action = snapshot.action_view_reconciled_mobile_payments()
+
+        self.assertIn(("state", "=", "reconciled"), action["domain"])
+        self.assertEqual(action["res_model"], "agri.mobile.payment")

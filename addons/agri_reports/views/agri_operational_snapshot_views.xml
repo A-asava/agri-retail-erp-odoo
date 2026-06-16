@@ -47,21 +47,31 @@
                                     <field name="farmer_count" readonly="1"/>
                                     <field name="active_farmer_count" readonly="1"/>
                                     <field name="blocked_farmer_count" readonly="1"/>
+                                    <button name="action_view_farmers" type="object" string="Open Farmers"/>
                                 </group>
                                 <group string="Dukas">
                                     <field name="duka_count" readonly="1"/>
                                     <field name="active_duka_count" readonly="1"/>
+                                    <button name="action_view_dukas" type="object" string="Open Dukas"/>
                                 </group>
                             </group>
                         </page>
 
                         <page string="Inventory">
                             <group>
-                                <field name="input_product_count" readonly="1"/>
-                                <field name="stock_policy_count" readonly="1"/>
-                                <field name="stock_observation_count" readonly="1"/>
-                                <field name="stockout_observation_count" readonly="1"/>
-                                <field name="reorder_observation_count" readonly="1"/>
+                                <group>
+                                    <field name="input_product_count" readonly="1"/>
+                                    <field name="stock_policy_count" readonly="1"/>
+                                    <field name="stock_observation_count" readonly="1"/>
+                                    <field name="stockout_observation_count" readonly="1"/>
+                                    <field name="reorder_observation_count" readonly="1"/>
+                                </group>
+                                <group>
+                                    <button name="action_view_stock_policies" type="object" string="Open Policies"/>
+                                    <button name="action_view_stock_observations" type="object" string="Open Observations"/>
+                                    <button name="action_view_stockouts" type="object" string="Open Stockouts"/>
+                                    <button name="action_view_reorders" type="object" string="Open Reorder Signals"/>
+                                </group>
                             </group>
                         </page>
 
@@ -70,6 +80,7 @@
                                 <group string="Sales Orders">
                                     <field name="sale_order_count" readonly="1"/>
                                     <field name="sale_amount_total" readonly="1"/>
+                                    <button name="action_view_sale_orders" type="object" string="Open Sales Orders"/>
                                 </group>
                                 <group string="POS">
                                     <field name="pos_order_count" readonly="1"/>
@@ -77,6 +88,8 @@
                                     <field name="pos_input_line_count" readonly="1"/>
                                     <field name="pos_input_qty_total" readonly="1"/>
                                     <field name="pos_input_amount_total" readonly="1"/>
+                                    <button name="action_view_pos_orders" type="object" string="Open POS Orders"/>
+                                    <button name="action_view_pos_input_lines" type="object" string="Open POS Input Lines"/>
                                 </group>
                             </group>
                         </page>
@@ -87,12 +100,15 @@
                                     <field name="mobile_payment_count" readonly="1"/>
                                     <field name="mobile_payment_amount_total" readonly="1"/>
                                     <field name="reconciled_mobile_payment_amount_total" readonly="1"/>
+                                    <button name="action_view_mobile_payments" type="object" string="Open Mobile Payments"/>
+                                    <button name="action_view_reconciled_mobile_payments" type="object" string="Open Reconciled Payments"/>
                                 </group>
                                 <group string="Credit Ledger">
                                     <field name="credit_ledger_count" readonly="1"/>
                                     <field name="credit_debit_total" readonly="1"/>
                                     <field name="credit_paid_total" readonly="1"/>
                                     <field name="credit_balance_total" readonly="1"/>
+                                    <button name="action_view_credit_ledger" type="object" string="Open Credit Ledger"/>
                                 </group>
                             </group>
                         </page>

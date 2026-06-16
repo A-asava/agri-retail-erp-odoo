@@ -73,6 +73,119 @@ class AgriOperationalSnapshot(models.Model):
             snapshot._assign_payment_metrics()
             snapshot._assign_credit_metrics()
 
+
+    def _action_open_records(self, name, model_name, domain, view_mode="list,form"):
+        return {
+            "type": "ir.actions.act_window",
+            "name": name,
+            "res_model": model_name,
+            "view_mode": view_mode,
+            "domain": domain,
+            "context": {"create": False},
+        }
+
+    def action_view_farmers(self):
+        self.ensure_one()
+        return self._action_open_records(
+            "Snapshot Farmers",
+            "agri.farmer",
+            self._scope_domain("agri.farmer"),
+        )
+
+    def action_view_dukas(self):
+        self.ensure_one()
+        return self._action_open_records(
+            "Snapshot Dukas",
+            "agri.duka",
+            self._scope_domain("agri.duka"),
+        )
+
+    def action_view_stock_policies(self):
+        self.ensure_one()
+        return self._action_open_records(
+            "Snapshot Stock Policies",
+            "agri.stock.policy",
+            self._scope_domain("agri.stock.policy"),
+        )
+
+    def action_view_stock_observations(self):
+        self.ensure_one()
+        return self._action_open_records(
+            "Snapshot Stock Observations",
+            "agri.duka.stock.observation",
+            self._scope_domain("agri.duka.stock.observation", date_field="create_date"),
+        )
+
+    def action_view_stockouts(self):
+        self.ensure_one()
+        return self._action_open_records(
+            "Snapshot Stockouts",
+            "agri.duka.stock.observation",
+            self._scope_domain("agri.duka.stock.observation", date_field="create_date")
+            + [("observed_qty", "<=", 0)],
+        )
+
+    def action_view_reorders(self):
+        self.ensure_one()
+        return self._action_open_records(
+            "Snapshot Reorder Signals",
+            "agri.duka.stock.observation",
+            self._scope_domain("agri.duka.stock.observation", date_field="create_date")
+            + [("suggested_reorder_qty", ">", 0)],
+        )
+
+    def action_view_sale_orders(self):
+        self.ensure_one()
+        return self._action_open_records(
+            "Snapshot Sales Orders",
+            "sale.order",
+            self._scope_domain("sale.order", date_field="date_order")
+            + [("state", "!=", "cancel")],
+        )
+
+    def action_view_pos_orders(self):
+        self.ensure_one()
+        return self._action_open_records(
+            "Snapshot POS Orders",
+            "pos.order",
+            self._scope_domain("pos.order", date_field="date_order")
+            + [("state", "!=", "cancel")],
+        )
+
+    def action_view_pos_input_lines(self):
+        self.ensure_one()
+        return self._action_open_records(
+            "Snapshot POS Input Lines",
+            "pos.order.line",
+            self._scope_domain("pos.order.line", date_field="create_date")
+            + [("agri_input_product_id", "!=", False)],
+        )
+
+    def action_view_mobile_payments(self):
+        self.ensure_one()
+        return self._action_open_records(
+            "Snapshot Mobile Payments",
+            "agri.mobile.payment",
+            self._scope_domain("agri.mobile.payment", date_field="payment_date"),
+        )
+
+    def action_view_reconciled_mobile_payments(self):
+        self.ensure_one()
+        return self._action_open_records(
+            "Snapshot Reconciled Mobile Payments",
+            "agri.mobile.payment",
+            self._scope_domain("agri.mobile.payment", date_field="payment_date")
+            + [("state", "=", "reconciled")],
+        )
+
+    def action_view_credit_ledger(self):
+        self.ensure_one()
+        return self._action_open_records(
+            "Snapshot Credit Ledger",
+            "agri.credit.ledger",
+            self._scope_domain("agri.credit.ledger", date_field="create_date"),
+        )
+
     def _date_domain(self, field_name):
         self.ensure_one()
 

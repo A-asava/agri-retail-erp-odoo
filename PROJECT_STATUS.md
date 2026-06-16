@@ -206,3 +206,23 @@ Validation:
 
 Git:
 - Commit: Connect agri input catalog to inventory workflows
+
+## Milestone 3C - Safe Odoo Product Sync for Agri Input Catalog
+
+Status: Complete
+
+Scope:
+- Added controlled Odoo product synchronization for agri input products.
+- Added logic to link an existing Odoo product by default_code when available.
+- Added schema-safety checks before creating new product.product records.
+- Prevented PostgreSQL NOT NULL crashes caused by product_template columns that exist in the database but are not loaded as ORM fields.
+- Added clean ValidationError handling when Odoo product creation is unsafe.
+- Added tests for existing-product linking, guarded product creation, and idempotent sync behavior.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_inventory returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: 64aae4e Add safe Odoo product sync for agri input catalog

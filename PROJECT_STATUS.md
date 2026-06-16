@@ -19,3 +19,68 @@ The project must show professional Odoo module development, not a copied framewo
 3. Add demo data.
 4. Add views and menus.
 5. Confirm install/update cycle through Docker.
+
+## Checkpoint 1 - Bootstrap Baseline Complete
+
+Date: 2026-06-16
+
+Status: Complete
+
+Environment:
+- Project path: /Users/macbookpro2019/projects/agri-retail-erp-odoo
+- Odoo version: 18.0 Docker image
+- PostgreSQL version: 15 Docker image
+- Database: agri_retail_erp
+- Odoo URL: http://localhost:8069
+- PostgreSQL host port: 6434
+- Odoo host port: 8069
+
+Validation:
+- Scaffold check passed.
+- Docker images pulled successfully.
+- PostgreSQL container is healthy.
+- Odoo container is running.
+- Database initialization completed.
+- Custom module update completed.
+- Test harness restricted to custom addon test tags.
+- Individual module tests passed:
+  - agri_core
+  - agri_inventory
+  - agri_sales
+  - agri_payments
+  - agri_pos
+  - agri_reports
+- Combined custom suite passed:
+  - agri_core, agri_inventory, agri_sales, agri_payments, agri_pos, agri_reports
+
+Known non-blocking warning:
+- Odoo logs show: "Warn: Can't find .pfb for face 'Courier'".
+- This is recorded for later PDF/reporting hardening and is not blocking module installation or test execution.
+
+Git:
+- Initial baseline commit created after passing tests.
+
+## Milestone 1C - Agri Core Security and Demo Data
+
+Status: Complete
+
+Scope:
+- Added Agri Retail ERP security category and role hierarchy.
+- Expanded agri_core access control for regions, dukas, field agents, farmer groups, and farmers.
+- Replaced placeholder demo records with Kenya-oriented rural retail demo data:
+  - Western operations zone
+  - Kakamega and Bungoma territories
+  - Dukas
+  - Field agents
+  - Farmer groups
+  - Farmers
+- Avoided direct res.partner demo creation because this Odoo database has accounting-related partner constraints that require additional fields during partner creation.
+- Partner linkage remains available through application actions and can be hardened later with controlled ORM methods.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_core returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Notes:
+- The recurring Courier PFB warning remains non-blocking.

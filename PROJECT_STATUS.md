@@ -404,3 +404,76 @@ Validation:
 
 Git:
 - Commit: 07df8b8 Add POS inventory and payment awareness
+
+## Milestone 7A - Operational Snapshot Reporting
+
+Status: Complete
+
+Scope:
+- Added `agri.operational.snapshot` reporting model.
+- Added daily operational snapshot filters by report date, region, and duka.
+- Added core metrics for farmers and dukas.
+- Added inventory metrics for input products, stock policies, stock observations, stockouts, and reorder signals.
+- Added sales order and POS sales amount metrics.
+- Added POS agri input line, quantity, and amount metrics.
+- Added mobile payment metrics, including reconciled payment totals.
+- Added credit ledger metrics for debit, paid, and balance totals.
+- Added operational snapshot list, form, and search views.
+- Added Reports menu entry for Operational Snapshots.
+- Added access control for operations managers and agri admins.
+- Expanded report tests for model registration, action availability, core counts, and refresh behavior.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_reports returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: e249a9a Add agri operational snapshot reporting
+
+## Milestone 7B - Operational Report Drilldowns
+
+Status: Complete
+
+Scope:
+- Added drill-down actions from operational snapshots to underlying records.
+- Added farmer and duka drill-downs.
+- Added stock policy, stock observation, stockout, and reorder signal drill-downs.
+- Added sales order and POS order drill-downs.
+- Added POS agri input line drill-downs.
+- Added mobile payment and reconciled mobile payment drill-downs.
+- Added credit ledger drill-downs.
+- Updated operational snapshot form with action buttons.
+- Expanded report tests for window action structure and filtered drill-down domains.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_reports returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: 2856439 Add agri operational report drilldowns
+
+## Milestone 7C - Operational Reporting UX Polish
+
+Status: Complete
+
+Scope:
+- Added report prepared-by tracking.
+- Added human-readable snapshot scope summary.
+- Added stock health status, credit health status, attention-required flag, and total commercial amount.
+- Added duka/region alignment safeguard for scoped snapshots.
+- Added onchange behavior to keep report scope consistent.
+- Added duplicate-for-today action for recurring daily operational review.
+- Improved operational snapshot list with health/status columns and visual decorations.
+- Improved snapshot form header and summary fields.
+- Added Today, Scoped by Region, Scoped by Duka, and Prepared By search/grouping options.
+- Expanded tests for scope validation, scope summary, duplicate action, and scoped health defaults.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_reports returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: f6232d9 Polish agri operational reporting UX

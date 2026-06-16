@@ -1,0 +1,162 @@
+<odoo>
+    <record id="view_agri_operational_snapshot_list" model="ir.ui.view">
+        <field name="name">agri.operational.snapshot.list</field>
+        <field name="model">agri.operational.snapshot</field>
+        <field name="arch" type="xml">
+            <list string="Operational Snapshots" decoration-danger="stock_health_status == 'critical'" decoration-warning="stock_health_status == 'watch'" decoration-muted="not attention_required">
+                <field name="report_date"/>
+                <field name="scope_summary"/>
+                <field name="region_id"/>
+                <field name="duka_id"/>
+                <field name="stock_health_status"/>
+                <field name="credit_health_status"/>
+                <field name="farmer_count"/>
+                <field name="active_duka_count"/>
+                <field name="stockout_observation_count"/>
+                <field name="reorder_observation_count"/>
+                <field name="sale_amount_total"/>
+                <field name="pos_amount_total"/>
+                <field name="mobile_payment_amount_total"/>
+                <field name="credit_balance_total"/>
+                <field name="total_commercial_amount"/>
+                <field name="prepared_by_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_agri_operational_snapshot_form" model="ir.ui.view">
+        <field name="name">agri.operational.snapshot.form</field>
+        <field name="model">agri.operational.snapshot</field>
+        <field name="arch" type="xml">
+            <form string="Operational Snapshot">
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh" class="btn-primary"/>
+                    <button name="action_duplicate_for_today" type="object" string="Duplicate for Today"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="report_date"/>
+                            <field name="region_id"/>
+                            <field name="duka_id"/>
+                            <field name="scope_summary" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="company_id" readonly="1"/>
+                            <field name="currency_id" readonly="1"/>
+                            <field name="prepared_by_id" readonly="1"/>
+                            <field name="stock_health_status" readonly="1"/>
+                            <field name="credit_health_status" readonly="1"/>
+                            <field name="attention_required" readonly="1"/>
+                            <field name="total_commercial_amount" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Core">
+                            <group>
+                                <group string="Farmers">
+                                    <field name="farmer_count" readonly="1"/>
+                                    <field name="active_farmer_count" readonly="1"/>
+                                    <field name="blocked_farmer_count" readonly="1"/>
+                                    <button name="action_view_farmers" type="object" string="Open Farmers"/>
+                                </group>
+                                <group string="Dukas">
+                                    <field name="duka_count" readonly="1"/>
+                                    <field name="active_duka_count" readonly="1"/>
+                                    <button name="action_view_dukas" type="object" string="Open Dukas"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Inventory">
+                            <group>
+                                <group>
+                                    <field name="input_product_count" readonly="1"/>
+                                    <field name="stock_policy_count" readonly="1"/>
+                                    <field name="stock_observation_count" readonly="1"/>
+                                    <field name="stockout_observation_count" readonly="1"/>
+                                    <field name="reorder_observation_count" readonly="1"/>
+                                </group>
+                                <group>
+                                    <button name="action_view_stock_policies" type="object" string="Open Policies"/>
+                                    <button name="action_view_stock_observations" type="object" string="Open Observations"/>
+                                    <button name="action_view_stockouts" type="object" string="Open Stockouts"/>
+                                    <button name="action_view_reorders" type="object" string="Open Reorder Signals"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Sales and POS">
+                            <group>
+                                <group string="Sales Orders">
+                                    <field name="sale_order_count" readonly="1"/>
+                                    <field name="sale_amount_total" readonly="1"/>
+                                    <button name="action_view_sale_orders" type="object" string="Open Sales Orders"/>
+                                </group>
+                                <group string="POS">
+                                    <field name="pos_order_count" readonly="1"/>
+                                    <field name="pos_amount_total" readonly="1"/>
+                                    <field name="pos_input_line_count" readonly="1"/>
+                                    <field name="pos_input_qty_total" readonly="1"/>
+                                    <field name="pos_input_amount_total" readonly="1"/>
+                                    <button name="action_view_pos_orders" type="object" string="Open POS Orders"/>
+                                    <button name="action_view_pos_input_lines" type="object" string="Open POS Input Lines"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Payments and Credit">
+                            <group>
+                                <group string="Mobile Payments">
+                                    <field name="mobile_payment_count" readonly="1"/>
+                                    <field name="mobile_payment_amount_total" readonly="1"/>
+                                    <field name="reconciled_mobile_payment_amount_total" readonly="1"/>
+                                    <button name="action_view_mobile_payments" type="object" string="Open Mobile Payments"/>
+                                    <button name="action_view_reconciled_mobile_payments" type="object" string="Open Reconciled Payments"/>
+                                </group>
+                                <group string="Credit Ledger">
+                                    <field name="credit_ledger_count" readonly="1"/>
+                                    <field name="credit_debit_total" readonly="1"/>
+                                    <field name="credit_paid_total" readonly="1"/>
+                                    <field name="credit_balance_total" readonly="1"/>
+                                    <button name="action_view_credit_ledger" type="object" string="Open Credit Ledger"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_agri_operational_snapshot_search" model="ir.ui.view">
+        <field name="name">agri.operational.snapshot.search</field>
+        <field name="model">agri.operational.snapshot</field>
+        <field name="arch" type="xml">
+            <search string="Operational Snapshots">
+                <field name="name"/>
+                <field name="report_date"/>
+                <field name="region_id"/>
+                <field name="duka_id"/>
+                <filter string="Today" name="today" domain="[('report_date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Scoped by Region" name="scoped_region" domain="[('region_id', '!=', False)]"/>
+                <filter string="Scoped by Duka" name="scoped_duka" domain="[('duka_id', '!=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Date" name="group_report_date" context="{'group_by': 'report_date'}"/>
+                    <filter string="Region" name="group_region" context="{'group_by': 'region_id'}"/>
+                    <filter string="Duka" name="group_duka" context="{'group_by': 'duka_id'}"/>
+                    <filter string="Prepared By" name="group_prepared_by" context="{'group_by': 'prepared_by_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_agri_operational_snapshot" model="ir.actions.act_window">
+        <field name="name">Operational Snapshots</field>
+        <field name="res_model">agri.operational.snapshot</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_name': 'Operational Snapshot', 'search_default_today': 1}</field>
+    </record>
+</odoo>

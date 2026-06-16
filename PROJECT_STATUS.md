@@ -430,3 +430,26 @@ Validation:
 
 Git:
 - Commit: e249a9a Add agri operational snapshot reporting
+
+## Milestone 7B - Operational Report Drilldowns
+
+Status: Complete
+
+Scope:
+- Added drill-down actions from operational snapshots to underlying records.
+- Added farmer and duka drill-downs.
+- Added stock policy, stock observation, stockout, and reorder signal drill-downs.
+- Added sales order and POS order drill-downs.
+- Added POS agri input line drill-downs.
+- Added mobile payment and reconciled mobile payment drill-downs.
+- Added credit ledger drill-downs.
+- Updated operational snapshot form with action buttons.
+- Expanded report tests for window action structure and filtered drill-down domains.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_reports returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: 2856439 Add agri operational report drilldowns

@@ -404,3 +404,29 @@ Validation:
 
 Git:
 - Commit: 07df8b8 Add POS inventory and payment awareness
+
+## Milestone 7A - Operational Snapshot Reporting
+
+Status: Complete
+
+Scope:
+- Added `agri.operational.snapshot` reporting model.
+- Added daily operational snapshot filters by report date, region, and duka.
+- Added core metrics for farmers and dukas.
+- Added inventory metrics for input products, stock policies, stock observations, stockouts, and reorder signals.
+- Added sales order and POS sales amount metrics.
+- Added POS agri input line, quantity, and amount metrics.
+- Added mobile payment metrics, including reconciled payment totals.
+- Added credit ledger metrics for debit, paid, and balance totals.
+- Added operational snapshot list, form, and search views.
+- Added Reports menu entry for Operational Snapshots.
+- Added access control for operations managers and agri admins.
+- Expanded report tests for model registration, action availability, core counts, and refresh behavior.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_reports returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: e249a9a Add agri operational snapshot reporting

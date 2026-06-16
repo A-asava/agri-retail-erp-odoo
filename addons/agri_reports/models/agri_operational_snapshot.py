@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class AgriOperationalSnapshot(models.Model):
@@ -24,6 +25,42 @@ class AgriOperationalSnapshot(models.Model):
 
     region_id = fields.Many2one("agri.region", string="Region")
     duka_id = fields.Many2one("agri.duka", string="Duka")
+    prepared_by_id = fields.Many2one(
+        "res.users",
+        string="Prepared By",
+        default=lambda self: self.env.user,
+        readonly=True,
+    )
+    scope_summary = fields.Char(
+        string="Scope",
+        compute="_compute_scope_summary",
+    )
+    stock_health_status = fields.Selection(
+        [
+            ("healthy", "Healthy"),
+            ("watch", "Watch"),
+            ("critical", "Critical"),
+        ],
+        string="Stock Health",
+        compute="_compute_health_status",
+    )
+    credit_health_status = fields.Selection(
+        [
+            ("clear", "Clear"),
+            ("open", "Open Balance"),
+        ],
+        string="Credit Health",
+        compute="_compute_health_status",
+    )
+    attention_required = fields.Boolean(
+        string="Attention Required",
+        compute="_compute_health_status",
+    )
+    total_commercial_amount = fields.Monetary(
+        string="Total Commercial Amount",
+        compute="_compute_health_status",
+        currency_field="currency_id",
+    )
 
     farmer_count = fields.Integer(compute="_compute_metrics")
     active_farmer_count = fields.Integer(compute="_compute_metrics")
@@ -55,6 +92,81 @@ class AgriOperationalSnapshot(models.Model):
     credit_debit_total = fields.Monetary(compute="_compute_metrics", currency_field="currency_id")
     credit_paid_total = fields.Monetary(compute="_compute_metrics", currency_field="currency_id")
     credit_balance_total = fields.Monetary(compute="_compute_metrics", currency_field="currency_id")
+
+    @api.depends("region_id", "duka_id")
+    def _compute_scope_summary(self):
+        for snapshot in self:
+            region_name = snapshot.region_id.display_name if snapshot.region_id else "All regions"
+            duka_name = snapshot.duka_id.display_name if snapshot.duka_id else "all dukas"
+            snapshot.scope_summary = f"{region_name} / {duka_name}"
+
+    @api.depends(
+        "stockout_observation_count",
+        "reorder_observation_count",
+        "credit_balance_total",
+        "sale_amount_total",
+        "pos_amount_total",
+        "mobile_payment_amount_total",
+    )
+    def _compute_health_status(self):
+        for snapshot in self:
+            if snapshot.stockout_observation_count:
+                snapshot.stock_health_status = "critical"
+            elif snapshot.reorder_observation_count:
+                snapshot.stock_health_status = "watch"
+            else:
+                snapshot.stock_health_status = "healthy"
+
+            snapshot.credit_health_status = "open" if snapshot.credit_balance_total else "clear"
+            snapshot.attention_required = bool(
+                snapshot.stockout_observation_count
+                or snapshot.reorder_observation_count
+                or snapshot.credit_balance_total
+            )
+            snapshot.total_commercial_amount = (
+                snapshot.sale_amount_total
+                + snapshot.pos_amount_total
+                + snapshot.mobile_payment_amount_total
+            )
+
+    @api.constrains("region_id", "duka_id")
+    def _check_duka_region_alignment(self):
+        for snapshot in self:
+            if (
+                snapshot.region_id
+                and snapshot.duka_id
+                and snapshot.duka_id.region_id
+                and snapshot.duka_id.region_id != snapshot.region_id
+            ):
+                raise ValidationError("The selected duka must belong to the selected report region.")
+
+    @api.onchange("region_id", "duka_id")
+    def _onchange_scope_alignment(self):
+        for snapshot in self:
+            if snapshot.duka_id and not snapshot.region_id:
+                snapshot.region_id = snapshot.duka_id.region_id
+            elif (
+                snapshot.region_id
+                and snapshot.duka_id
+                and snapshot.duka_id.region_id
+                and snapshot.duka_id.region_id != snapshot.region_id
+            ):
+                snapshot.duka_id = False
+
+    def action_duplicate_for_today(self):
+        self.ensure_one()
+        duplicate = self.copy({
+            "name": f"{self.name} - Today",
+            "report_date": fields.Date.context_today(self),
+        })
+        return {
+            "type": "ir.actions.act_window",
+            "name": "Today's Operational Snapshot",
+            "res_model": self._name,
+            "res_id": duplicate.id,
+            "view_mode": "form",
+            "target": "current",
+        }
 
     def action_refresh(self):
         self.invalidate_recordset()

@@ -1,5 +1,6 @@
 from uuid import uuid4
 
+from odoo.exceptions import ValidationError
 from odoo.tests.common import TransactionCase
 
 
@@ -132,3 +133,67 @@ class TestAgriReports(TransactionCase):
 
         self.assertIn(("state", "=", "reconciled"), action["domain"])
         self.assertEqual(action["res_model"], "agri.mobile.payment")
+
+
+    def test_operational_snapshot_rejects_duka_region_mismatch(self):
+        region_a = self._create_region()
+        region_b = self._create_region()
+        duka_b = self._create_duka(region_b)
+
+        with self.assertRaises(ValidationError):
+            self.env["agri.operational.snapshot"].create({
+                "name": "Mismatched Scope Snapshot",
+                "report_date": "2026-06-16",
+                "region_id": region_a.id,
+                "duka_id": duka_b.id,
+            })
+
+    def test_operational_snapshot_scope_summary_is_human_readable(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+
+        snapshot = self.env["agri.operational.snapshot"].create({
+            "name": "Scoped Snapshot",
+            "report_date": "2026-06-16",
+            "region_id": region.id,
+            "duka_id": duka.id,
+        })
+
+        self.assertIn(region.name, snapshot.scope_summary)
+        self.assertIn(duka.name, snapshot.scope_summary)
+
+    def test_operational_snapshot_duplicate_for_today_returns_form_action(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+
+        snapshot = self.env["agri.operational.snapshot"].create({
+            "name": "Duplicate Source Snapshot",
+            "report_date": "2026-06-16",
+            "region_id": region.id,
+            "duka_id": duka.id,
+        })
+
+        action = snapshot.action_duplicate_for_today()
+        duplicate = self.env["agri.operational.snapshot"].browse(action["res_id"])
+
+        self.assertEqual(action["type"], "ir.actions.act_window")
+        self.assertEqual(action["res_model"], "agri.operational.snapshot")
+        self.assertEqual(action["view_mode"], "form")
+        self.assertEqual(duplicate.region_id, region)
+        self.assertEqual(duplicate.duka_id, duka)
+        self.assertIn("Today", duplicate.name)
+
+    def test_operational_snapshot_health_defaults_are_clear(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+
+        snapshot = self.env["agri.operational.snapshot"].create({
+            "name": "Healthy Snapshot",
+            "report_date": "2026-06-16",
+            "region_id": region.id,
+            "duka_id": duka.id,
+        })
+
+        self.assertEqual(snapshot.stock_health_status, "healthy")
+        self.assertEqual(snapshot.credit_health_status, "clear")
+        self.assertFalse(snapshot.attention_required)

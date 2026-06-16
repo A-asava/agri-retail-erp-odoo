@@ -358,3 +358,25 @@ Validation:
 
 Git:
 - Commit: Connect agri sales to payments and credit ledger
+
+## Milestone 6B - POS Product Catalog Integration
+
+Status: Complete
+
+Scope:
+- Added POS order-line linkage to the agri input product catalog.
+- Added automatic mapping from linked Odoo products to agri input products on POS lines.
+- Added agri input product defaults for POS lines, including linked Odoo product and recommended retail price.
+- Added POS order agri input summary fields: input line count, input item quantity, and input total amount.
+- Added backend validation to prevent mismatched POS product and agri input product references.
+- Added validation requiring POS orders with agri input lines to be linked to a duka.
+- Updated POS order form with agri input summary fields.
+- Expanded POS tests for config, order context, order-line catalog mapping, defaults, and mismatch validation.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_pos returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: e7e2167 Connect agri input catalog to POS order lines

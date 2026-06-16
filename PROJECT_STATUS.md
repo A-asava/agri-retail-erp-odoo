@@ -226,3 +226,31 @@ Validation:
 
 Git:
 - Commit: 64aae4e Add safe Odoo product sync for agri input catalog
+
+## Milestone 4A - Agri Sales Order Header Workflow
+
+Status: Complete
+
+Scope:
+- Hardened agri sale order header fields.
+- Added agri region, farmer status, and farmer credit status visibility.
+- Added farmer/duka/field-agent operational alignment validation.
+- Added credit-sale validation for farmer credit status.
+- Added fulfillment lifecycle transitions:
+  - Awaiting Stock
+  - Ready for Pickup
+  - Collected
+  - Delivery Planned
+  - Delivered
+  - Cancelled
+- Added active duka and blocked farmer progression checks.
+- Added agri sales search filters and menu action.
+- Expanded agri sales tests.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_sales returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: 946a20b Harden agri sales order header workflow

@@ -1,0 +1,15 @@
+<odoo>
+    <record id="operational_snapshot_kakamega_demo" model="agri.operational.snapshot">
+        <field name="name">Kakamega Daily Operations Snapshot</field>
+        <field name="report_date" eval="time.strftime('%Y-%m-%d')"/>
+        <field name="region_id" ref="agri_core.region_kakamega_demo"/>
+        <field name="duka_id" ref="agri_core.duka_kakamega_demo"/>
+    </record>
+
+    <record id="operational_snapshot_bungoma_demo" model="agri.operational.snapshot">
+        <field name="name">Bungoma Daily Operations Snapshot</field>
+        <field name="report_date" eval="time.strftime('%Y-%m-%d')"/>
+        <field name="region_id" ref="agri_core.region_bungoma_demo"/>
+        <field name="duka_id" ref="agri_core.duka_bungoma_demo"/>
+    </record>
+</odoo>

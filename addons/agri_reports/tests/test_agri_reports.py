@@ -197,3 +197,19 @@ class TestAgriReports(TransactionCase):
         self.assertEqual(snapshot.stock_health_status, "healthy")
         self.assertEqual(snapshot.credit_health_status, "clear")
         self.assertFalse(snapshot.attention_required)
+
+
+    def test_operational_snapshot_demo_records_exist(self):
+        kakamega_snapshot = self.env.ref(
+            "agri_reports.operational_snapshot_kakamega_demo",
+            raise_if_not_found=False,
+        )
+        bungoma_snapshot = self.env.ref(
+            "agri_reports.operational_snapshot_bungoma_demo",
+            raise_if_not_found=False,
+        )
+
+        self.assertTrue(kakamega_snapshot)
+        self.assertTrue(bungoma_snapshot)
+        self.assertEqual(kakamega_snapshot.duka_id, self.env.ref("agri_core.duka_kakamega_demo"))
+        self.assertEqual(bungoma_snapshot.duka_id, self.env.ref("agri_core.duka_bungoma_demo"))

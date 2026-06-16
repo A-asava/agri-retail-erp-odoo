@@ -11,6 +11,7 @@
         "views/agri_operational_snapshot_views.xml",
         "views/agri_reports_menus.xml",
         "reports/farmer_purchase_history_report.xml",
+        "data/agri_reports_demo.xml",
     ],
     "installable": True,
 }

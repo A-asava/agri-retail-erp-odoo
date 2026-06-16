@@ -84,3 +84,83 @@ Validation:
 
 Notes:
 - The recurring Courier PFB warning remains non-blocking.
+
+## Milestone 2A - Agri Inventory Domain Logic and Tests
+
+Status: Complete
+
+Scope:
+- Hardened duka stock policy domain logic.
+- Added validation for negative quantities.
+- Added validation for max quantity below min quantity.
+- Added validation for reorder quantity above max quantity.
+- Added stock observation state computation:
+  - stockout
+  - low
+  - normal
+  - excess
+- Added reorder suggestion logic for low-stock and stockout observations.
+- Added latest observation tracking on stock policy.
+- Expanded agri_inventory tests.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_inventory returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: 9f85edd Harden agri inventory domain logic and tests
+
+## Milestone 2B - Agri Inventory Views and Filters
+
+Status: Complete
+
+Scope:
+- Professionalized stock policy list, form, and search views.
+- Professionalized stock observation list, form, and search views.
+- Added search filters for active/archived policies.
+- Added stock observation filters for:
+  - stockout
+  - low stock
+  - normal
+  - excess
+- Added grouping by region, duka, product, state, source, and observed user.
+- Exposed policy thresholds, latest observation metrics, reorder suggestions, and variance fields.
+- Avoided placeholder stat buttons or unimplemented actions.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_inventory returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: 882a189 Professionalize agri inventory views and filters
+
+## Milestone 2C - Agri Inventory Security and Demo Data
+
+Status: Complete
+
+Scope:
+- Expanded agri_inventory access control for:
+  - Agri User
+  - Agri Field Agent
+  - Agri Duka Manager
+  - Agri Operations Manager
+  - Agri Administrator
+- Added inventory demo records:
+  - Stock policies for Kakamega and Bungoma demo dukas
+  - Low-stock observation
+  - Normal-stock observation
+  - Stockout observation
+  - Excess-stock observation
+- Used an existing consumable product fixture instead of creating product records directly in XML.
+- Avoided fragile product creation because this Odoo database has accounting/product schema constraints.
+- Prepared inventory for future product catalog hardening.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_inventory returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: a5e15d9 Polish agri inventory security and demo data

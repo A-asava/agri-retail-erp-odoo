@@ -1,3 +1,7 @@
 <odoo>
-    <menuitem id="menu_agri_inventory" name="Inventory" parent="agri_core.menu_agri_root" sequence="20" groups="agri_core.group_agri_user"/>
+    <menuitem id="menu_agri_inventory"
+              name="Inventory"
+              parent="agri_core.menu_agri_root"
+              sequence="20"
+              groups="agri_core.group_agri_user"/>
 </odoo>

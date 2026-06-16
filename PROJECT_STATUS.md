@@ -185,3 +185,24 @@ Validation:
 
 Git:
 - Commit: 6daf289 Add agri input product catalog foundation
+
+## Milestone 3B - Connect Agri Input Catalog to Inventory Workflows
+
+Status: Complete
+
+Scope:
+- Connected stock policies to agri input products.
+- Connected stock observations to agri input products.
+- Kept Odoo product linkage optional for compatibility.
+- Added business product display fields for inventory screens.
+- Updated inventory demo data to use real agri input catalog items instead of the temporary POS Tips product.
+- Preserved backward compatibility with existing product.product-based policies and observations.
+- Fixed Odoo constraint trigger behavior by including duka_id in product-reference constraints.
+
+Validation:
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_inventory returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+- Commit: Connect agri input catalog to inventory workflows

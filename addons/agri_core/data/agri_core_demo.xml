@@ -1,26 +1,110 @@
 <odoo>
     <record id="region_kenya_west" model="agri.region">
-        <field name="name">Kenya West Demo Region</field>
+        <field name="name">Kenya Western Operations</field>
         <field name="code">KE-WEST</field>
+        <field name="region_type">zone</field>
+        <field name="notes">Demo operating zone for rural retail, farmer registration, field agents, and duka operations.</field>
     </record>
+
+    <record id="region_kakamega_demo" model="agri.region">
+        <field name="name">Kakamega Territory</field>
+        <field name="code">KE-KAK</field>
+        <field name="region_type">territory</field>
+        <field name="parent_id" ref="agri_core.region_kenya_west"/>
+    </record>
+
+    <record id="region_bungoma_demo" model="agri.region">
+        <field name="name">Bungoma Territory</field>
+        <field name="code">KE-BGM</field>
+        <field name="region_type">territory</field>
+        <field name="parent_id" ref="agri_core.region_kenya_west"/>
+    </record>
+
     <record id="duka_kakamega_demo" model="agri.duka">
         <field name="name">Kakamega Demo Duka</field>
         <field name="code">DUKA-KAK-001</field>
-        <field name="region_id" ref="agri_core.region_kenya_west"/>
+        <field name="region_id" ref="agri_core.region_kakamega_demo"/>
+        <field name="phone">+254700100001</field>
+        <field name="location_description">Near Kakamega town market</field>
+        <field name="latitude">0.2827</field>
+        <field name="longitude">34.7519</field>
+        <field name="status">active</field>
+        <field name="notes">Primary demo retail outlet for farmer orders, stock observations, POS sales, and mobile payment testing.</field>
     </record>
+
+    <record id="duka_bungoma_demo" model="agri.duka">
+        <field name="name">Bungoma Demo Duka</field>
+        <field name="code">DUKA-BGM-001</field>
+        <field name="region_id" ref="agri_core.region_bungoma_demo"/>
+        <field name="phone">+254700100002</field>
+        <field name="location_description">Bungoma rural distribution point</field>
+        <field name="latitude">0.5635</field>
+        <field name="longitude">34.5606</field>
+        <field name="status">active</field>
+    </record>
+
     <record id="agent_demo" model="agri.field.agent">
-        <field name="name">Demo Field Agent</field>
-        <field name="code">AGT-001</field>
-        <field name="region_id" ref="agri_core.region_kenya_west"/>
+        <field name="name">Grace Achieng</field>
+        <field name="code">AGT-KAK-001</field>
+        <field name="region_id" ref="agri_core.region_kakamega_demo"/>
         <field name="duka_id" ref="agri_core.duka_kakamega_demo"/>
+        <field name="phone">+254700200001</field>
+        <field name="status">active</field>
+        <field name="notes">Demo field agent assigned to Kakamega farmer registration and duka-linked order support.</field>
     </record>
+
+    <record id="agent_bungoma_demo" model="agri.field.agent">
+        <field name="name">Peter Wekesa</field>
+        <field name="code">AGT-BGM-001</field>
+        <field name="region_id" ref="agri_core.region_bungoma_demo"/>
+        <field name="duka_id" ref="agri_core.duka_bungoma_demo"/>
+        <field name="phone">+254700200002</field>
+        <field name="status">active</field>
+    </record>
+
+    <record id="farmer_group_kakamega_demo" model="agri.farmer.group">
+        <field name="name">Kakamega Maize Farmers Group</field>
+        <field name="code">GRP-KAK-MAIZE-001</field>
+        <field name="region_id" ref="agri_core.region_kakamega_demo"/>
+        <field name="field_agent_id" ref="agri_core.agent_demo"/>
+        <field name="notes">Demo farmer group for seasonal input planning and grouped sales tracking.</field>
+    </record>
+
+    <record id="farmer_group_bungoma_demo" model="agri.farmer.group">
+        <field name="name">Bungoma Dairy and Maize Group</field>
+        <field name="code">GRP-BGM-MIXED-001</field>
+        <field name="region_id" ref="agri_core.region_bungoma_demo"/>
+        <field name="field_agent_id" ref="agri_core.agent_bungoma_demo"/>
+    </record>
+
     <record id="farmer_demo" model="agri.farmer">
-        <field name="name">Demo Farmer</field>
-        <field name="farmer_code">FARM-001</field>
-        <field name="phone">0700000001</field>
-        <field name="region_id" ref="agri_core.region_kenya_west"/>
+        <field name="name">Mary Atieno</field>
+        <field name="farmer_code">FARM-KAK-001</field>
+        <field name="phone">+254700300001</field>
+        <field name="national_identifier">DEMO-NID-001</field>
+        <field name="region_id" ref="agri_core.region_kakamega_demo"/>
         <field name="preferred_duka_id" ref="agri_core.duka_kakamega_demo"/>
         <field name="field_agent_id" ref="agri_core.agent_demo"/>
+        <field name="farmer_group_id" ref="agri_core.farmer_group_kakamega_demo"/>
+        <field name="latitude">0.2801</field>
+        <field name="longitude">34.7504</field>
         <field name="status">active</field>
+        <field name="credit_status">eligible</field>
+        <field name="external_reference">OAF-DEMO-FARMER-001</field>
+        <field name="notes">Demo farmer used to validate registration, preferred duka linkage, sales, payment, and reporting workflows.</field>
+    </record>
+
+    <record id="farmer_bungoma_demo" model="agri.farmer">
+        <field name="name">John Barasa</field>
+        <field name="farmer_code">FARM-BGM-001</field>
+        <field name="phone">+254700300002</field>
+        <field name="national_identifier">DEMO-NID-002</field>
+        <field name="region_id" ref="agri_core.region_bungoma_demo"/>
+        <field name="preferred_duka_id" ref="agri_core.duka_bungoma_demo"/>
+        <field name="field_agent_id" ref="agri_core.agent_bungoma_demo"/>
+        <field name="farmer_group_id" ref="agri_core.farmer_group_bungoma_demo"/>
+        <field name="status">active</field>
+        <field name="credit_status">limited</field>
+        <field name="external_reference">OAF-DEMO-FARMER-002</field>
     </record>
 </odoo>

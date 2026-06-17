@@ -9,6 +9,7 @@
     "data": [
         "security/ir.model.access.csv",
         "data/agri_accounting_engine_demo.xml",
+        "data/agri_accounting_engine_cybrosys_runtime.xml",
         "views/agri_accounting_engine_candidate_views.xml",
         "views/agri_accounting_engine_evaluation_views.xml",
         "views/agri_accounting_adapter_profile_views.xml",

@@ -367,7 +367,7 @@ Implemented deliverables:
 - Evaluation matrix covering installation, licensing, security, posting workflow, reporting, and upgrade path.
 - Adoption guardrails: failed or unchecked candidates cannot be adopted.
 - Adapter profile model with bridge-only safe default.
-- Cybrosys shortlisted as a candidate only, not a core dependency.
+- Cybrosys later installed in Milestone 10J as the Community accounting UI/reporting layer, not as the agri posting adapter.
 - Tests for candidate records, evaluation adoption controls, and adapter profile safety.
 
 Out of scope:
@@ -429,7 +429,7 @@ Finish the accounting bridge by selecting the native Odoo `account.move` path as
 Decision:
 
 - Native account.move Bridge is selected for the main baseline.
-- Cybrosys Full Accounting Kit remains a shortlisted sandbox candidate.
+- Cybrosys Full Accounting Kit is installed as the Community accounting UI/reporting layer after Milestone 10J.
 - OCA accounting modules remain a future community accounting/reporting candidate.
 - The project does not hard-wire any external kit before isolated validation.
 

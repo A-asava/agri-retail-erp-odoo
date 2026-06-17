@@ -137,7 +137,7 @@ Selected native accounting-engine posting module.
 Covers:
 
 * Native account.move Bridge selected as the controlled accounting engine for the main baseline
-* Cybrosys and OCA retained as future sandbox candidates, not hard dependencies
+* Cybrosys installed as the Community accounting UI/reporting layer; native account.move remains the agri posting engine; OCA retained as a future evaluation candidate
 * guarded account.move creation from approved posting plans
 * partner-aware debit and credit line preparation
 * idempotent posting behavior once a move exists
@@ -340,6 +340,10 @@ addons/
   agri_accounting/
   agri_demo_access/
   agri_accounting_engine/
+  agri_accounting_posting/
+  agri_accounting_native_move/
+  agri_accounting_model_setup/
+  vendor/cybrosys/
 
 docs/
   00_project_charter.md
@@ -360,6 +364,11 @@ docs/
   15_milestone_10_implementation_plan.md
   16_demo_access_and_login_matrix.md
   17_accounting_engine_evaluation.md
+  18_native_accounting_posting_readiness.md
+  19_selected_native_account_move_engine.md
+  20_accounting_model_setup.md
+  21_pos_frontend_professionalization.md
+  22_reviewer_remediation_accounting_truth.md
 
 scripts/
   update_modules.sh
@@ -370,7 +379,7 @@ scripts/
 
 ## Status
 
-The project is in production-readiness hardening. Milestone 10F adds accounting engine evaluation and adapter readiness so Odoo Enterprise Accounting, OCA modules, Cybrosys Full Accounting Kit, and native account.move posting can be assessed without prematurely locking the business workflow to one engine.
+The project is in production-readiness hardening. Milestone 10J installs Cybrosys Full Accounting Kit as the Community accounting UI/reporting layer while preserving the native account.move bridge as the controlled posting engine for agri operational events.
 
 
 
@@ -389,7 +398,7 @@ Full validation now includes:
 
 ## Accounting engine evaluation
 
-Milestone 10F adds `agri_accounting_engine`, an explicit accounting-engine decision layer. The project does not blindly install Cybrosys, OCA, or any other accounting package into the core workflow. Instead, finance users can compare accounting engine candidates, record install/licensing/security/reporting/upgrade/posting results, and keep the adapter in bridge-only mode until an engine is adopted.
+Milestone 10F adds `agri_accounting_engine`, an explicit accounting-engine decision layer. Milestone 10J records the next step in that decision trail: Cybrosys is installed as the Community accounting UI/reporting layer, while native account.move remains the guarded agri posting engine. Finance users can still compare future candidates such as OCA or Enterprise Accounting without changing the core operational posting path.
 
 The safe default remains bridge events only. Formal `account.move` posting is still guarded until chart-of-accounts, journals, taxes, invoice policy, and the selected accounting engine pass tests.
 

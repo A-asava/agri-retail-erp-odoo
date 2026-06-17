@@ -201,11 +201,10 @@ The project now includes an accounting engine evaluation layer instead of blindl
 
 This is important because formal accounting affects invoices, receivables, journals, mobile-money reconciliation, taxes, reporting, auditability, and upgrade safety.
 
-The implementation demonstrates that Cybrosys Full Accounting Kit is treated as a serious candidate, but not adopted without install, licensing, security, reporting, upgrade, and workflow validation. The same evaluation path also supports Odoo Enterprise Accounting, OCA accounting modules, and a native account.move bridge.
+The implementation demonstrates that Cybrosys Full Accounting Kit was evaluated before runtime use. It is installed as the Community accounting UI/reporting layer, while native account.move remains the controlled agri posting engine. The same evaluation path also supports future review of Odoo Enterprise Accounting and OCA accounting modules.
 
 Interview framing:
 
-> I did not simply install a third-party accounting kit and call accounting done. I built a tested accounting bridge and then added an accounting-engine evaluation layer. That lets us compare Cybrosys, OCA, Enterprise Accounting, or native account.move posting objectively before turning bridge events into formal accounting entries.
 
 ## Accounting posting-readiness portfolio note
 
@@ -213,9 +212,9 @@ Milestone 10G demonstrates disciplined accounting design. Instead of posting jou
 
 ## Accounting Engine Selection Portfolio Note
 
-Native account.move Bridge selection demonstrates that the project does not blindly install third-party accounting kits. The system evaluates Cybrosys, OCA, Enterprise Accounting, and native account.move, then selects the native account.move path for the main baseline because it is controlled, testable, and already compatible with the Odoo accounting dependency.
+Native account.move Bridge selection demonstrates that the project separates accounting UI/reporting tools from posting authority. The system can run Cybrosys for Community accounting screens and reports, while the first-party agri workflow posts through a controlled, testable native account.move path.
 
-This is a strong interview point: external kits remain candidates, while the core agri workflow now has a validated bridge from operational events to real Odoo accounting moves.
+This is the public technical narrative: external accounting tools can extend the runtime, while the core agri workflow has a validated bridge from operational events to real Odoo accounting moves.
 
 ## Milestone 10I Portfolio Note
 

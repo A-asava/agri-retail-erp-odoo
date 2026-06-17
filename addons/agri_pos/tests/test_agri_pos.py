@@ -371,15 +371,30 @@ class TestAgriPos(TransactionCase):
         module_path = Path(get_module_path("agri_pos"))
         js_path = module_path / "static/src/js/agri_pos_frontend.js"
         xml_path = module_path / "static/src/xml/agri_pos_frontend.xml"
+        scss_path = module_path / "static/src/scss/agri_pos_frontend.scss"
 
         self.assertTrue(js_path.exists())
         self.assertTrue(xml_path.exists())
+        self.assertTrue(scss_path.exists())
 
         js_content = js_path.read_text()
         xml_content = xml_path.read_text()
+        scss_content = scss_path.read_text()
 
         self.assertIn("AGRI_POS_ORDER_FIELDS", js_content)
+        self.assertIn("AGRI_POS_ORDER_MODES", js_content)
+        self.assertIn("AGRI_POS_DEFAULT_CONTEXT", js_content)
         self.assertIn("buildAgriOrderContext", js_content)
+        self.assertIn("buildAgriOrderContextFromOrder", js_content)
+        self.assertIn("buildAgriOrderSummary", js_content)
+        self.assertIn("getAgriOrderWarnings", js_content)
+        self.assertIn("isAgriOrderContextComplete", js_content)
+        self.assertIn("serializeAgriOrderForBackend", js_content)
         self.assertIn("normalizeAgriMobileReference", js_content)
         self.assertIn("agri_pos.FarmerOrderContextBadge", xml_content)
+        self.assertIn("agri_pos.OrderContextPanel", xml_content)
+        self.assertIn("agri_pos.OrderReadinessWarnings", xml_content)
+        self.assertIn("agri_pos.PaymentModeSelectorHint", xml_content)
+        self.assertIn("agri-pos-panel", scss_content)
+        self.assertIn("agri-pos-warning-list", scss_content)
         self.assertNotIn("placeholder", js_content.lower())

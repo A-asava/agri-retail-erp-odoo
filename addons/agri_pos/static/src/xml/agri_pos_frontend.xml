@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="agri_pos.FarmerOrderContextBadge">
+        <div class="agri-pos-context-badge">
+            <span class="fw-bold">Agri Context</span>
+            <span t-if="props and props.farmerName">
+                Farmer: <t t-esc="props.farmerName"/>
+            </span>
+            <span t-if="props and props.dukaName">
+                Duka: <t t-esc="props.dukaName"/>
+            </span>
+            <span t-if="props and props.orderMode">
+                Mode: <t t-esc="props.orderMode"/>
+            </span>
+        </div>
+    </t>
+</templates>

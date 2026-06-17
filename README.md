@@ -10,18 +10,20 @@ The goal is to model a realistic rural retail workflow where farmers buy agricul
 
 Core -> Inventory -> Product Catalog -> Sales -> Payments and Credit -> POS -> Reports
 
-The implementation is designed as a portfolio-grade engineering project, with modular Odoo addons, business constraints, demo data, automated tests, and end-to-end acceptance coverage.
+The implementation is designed as a portfolio-grade engineering project, with modular Odoo addons, business constraints, demo data, automated tests, end-to-end acceptance coverage, and CI validation.
 
 ## Technology stack
 
-- Odoo 18.0
-- Python
-- PostgreSQL 15
-- Docker Compose
-- XML views and actions
-- Odoo ORM
-- Odoo test framework
-- Modular addon architecture
+* Odoo 18.0
+* Python
+* PostgreSQL 15
+* Docker Compose
+* XML views and actions
+* QWeb / OWL-ready frontend assets
+* Odoo ORM
+* Odoo test framework
+* Modular addon architecture
+* GitHub Actions CI
 
 ## Custom addons
 
@@ -31,13 +33,13 @@ Foundation module for rural operations.
 
 Covers:
 
-- regions
-- dukas
-- field agents
-- farmer groups
-- farmers
-- farmer status and credit status
-- region and duka alignment rules
+* regions
+* dukas
+* field agents
+* farmer groups
+* farmers
+* farmer status and credit status
+* region and duka alignment rules
 
 ### agri_inventory
 
@@ -45,13 +47,14 @@ Inventory and farm input module.
 
 Covers:
 
-- input categories
-- input products
-- duka stock policies
-- stock observations
-- low-stock, stockout, normal, and excess stock states
-- reorder suggestions
-- safe agri input product linkage strategy
+* input categories
+* input products
+* duka stock policies
+* stock observations
+* low-stock, stockout, normal, and excess stock states
+* reorder suggestions
+* safe agri input product linkage strategy
+* visible Odoo product sync status and sync guidance
 
 ### agri_sales
 
@@ -59,12 +62,12 @@ Sales workflow extension.
 
 Covers:
 
-- farmer-linked sales orders
-- duka-linked sales orders
-- cash, mobile money, credit, and mixed modes
-- agri input sales lines
-- inventory-aware confirmation checks
-- fulfillment state tracking
+* farmer-linked sales orders
+* duka-linked sales orders
+* cash, mobile money, credit, and mixed modes
+* agri input sales lines
+* inventory-aware confirmation checks
+* fulfillment state tracking
 
 ### agri_payments
 
@@ -72,12 +75,12 @@ Mobile money and credit ledger module.
 
 Covers:
 
-- mobile payment references
-- payment confirmation
-- payment reconciliation
-- credit ledger entries
-- repayment tracking
-- sale order payment status
+* mobile payment references
+* payment confirmation
+* payment reconciliation
+* credit ledger entries
+* repayment tracking
+* sale order payment status
 
 ### agri_pos
 
@@ -85,11 +88,13 @@ POS readiness module.
 
 Covers:
 
-- duka-aware POS configuration
-- farmer-aware POS orders
-- POS input product mapping
-- inventory availability checks for POS input lines
-- credit and mobile-money validation rules
+* duka-aware POS configuration
+* farmer-aware POS orders
+* POS input product mapping
+* inventory availability checks for POS input lines
+* credit and mobile-money validation rules
+* frontend contract helpers for agri POS order context
+* QWeb / OWL-ready agri POS context badge template
 
 ### agri_reports
 
@@ -97,13 +102,13 @@ Operational reporting module.
 
 Covers:
 
-- operational snapshots
-- farmer, duka, stock, sales, POS, payment, and credit metrics
-- stock health and credit health summaries
-- attention-required indicators
-- drill-down actions to source records
-- demo operational snapshots
-- end-to-end acceptance test
+* operational snapshots
+* farmer, duka, stock, sales, POS, payment, and credit metrics
+* stock health and credit health summaries
+* attention-required indicators
+* drill-down actions to source records
+* demo operational snapshots
+* end-to-end acceptance test
 
 ## Business workflow
 
@@ -124,104 +129,143 @@ A typical flow is:
 
 The project includes demo data for:
 
-- Kenya Western Operations
-- Kakamega Territory
-- Bungoma Territory
-- Kakamega Demo Duka
-- Bungoma Demo Duka
-- field agents
-- farmer groups
-- demo farmers
-- input categories
-- input products
-- stock policies
-- stock observations
-- operational snapshots
+* Kenya Western Operations
+* Kakamega Territory
+* Bungoma Territory
+* Kakamega Demo Duka
+* Bungoma Demo Duka
+* field agents
+* farmer groups
+* demo farmers
+* input categories
+* input products
+* stock policies
+* stock observations
+* operational snapshots
 
 See:
 
-    docs/07_demo_script.md
+```
+docs/07_demo_script.md
+```
 
 ## Validation
 
 Update all custom modules:
 
-    ./scripts/update_modules.sh
+```
+./scripts/update_modules.sh
+```
 
 Run one module test suite:
 
-    ./scripts/test_modules.sh agri_reports
+```
+./scripts/test_modules.sh agri_reports
+```
 
 Run the full custom suite:
 
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+```
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+```
 
 Expected result: all validation commands return exit code 0.
+
+## Continuous integration
+
+GitHub Actions validates the project in three layers:
+
+1. Scaffold check.
+2. Python syntax compilation.
+3. Docker-backed Odoo module update and full custom test suite.
+
+The CI Odoo job starts PostgreSQL, initializes an Odoo database, updates the custom modules, and runs:
+
+```
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+```
+
+This means CI validates behavior, not only file structure or Python syntax.
+
+CI also uploads Odoo logs as artifacts when the workflow runs, making failed module updates or test failures easier to inspect.
 
 ## Current validated baseline
 
 The current validated mainline includes:
 
-- core operations foundation
-- inventory hardening
-- agri input product catalog
-- inventory-aware sales workflow
-- mobile payments and credit ledger integration
-- POS backend/product/inventory/payment awareness
-- operational reports and drill-downs
-- end-to-end acceptance testing
-- demo script and reporting demo data
+* core operations foundation
+* inventory hardening
+* agri input product catalog
+* safe and visible Odoo product synchronization status
+* inventory-aware sales workflow
+* mobile payments and credit ledger integration
+* POS backend/product/inventory/payment awareness
+* POS frontend contract assets replacing placeholder static files
+* operational reports and drill-downs
+* end-to-end acceptance testing
+* demo script and reporting demo data
+* portfolio-ready README and case study documentation
 
 ## Engineering highlights
 
-- Domain-driven Odoo model design.
-- Cross-module business rule enforcement.
-- PostgreSQL-backed Odoo ORM workflows.
-- Modular security and menu structure.
-- Test-driven hardening by milestone.
-- End-to-end acceptance test covering the full business flow.
-- Controlled product synchronization strategy to avoid unsafe product-template writes.
-- Practical demo data and UI walkthrough.
+* Domain-driven Odoo model design.
+* Cross-module business rule enforcement.
+* PostgreSQL-backed Odoo ORM workflows.
+* Modular security and menu structure.
+* Test-driven hardening by milestone.
+* End-to-end acceptance test covering the full business flow.
+* Docker-backed GitHub Actions workflow for real Odoo module tests.
+* Controlled product synchronization strategy to avoid unsafe product-template writes.
+* Product sync readiness is surfaced directly in the input product model and UI.
+* POS placeholder assets replaced with frontend contract helpers and QWeb / OWL-ready template structure.
+* Practical demo data and UI walkthrough.
 
 ## Portfolio relevance
 
 This project demonstrates skills relevant to production ERP and field operations software:
 
-- Python/Odoo backend engineering
-- PostgreSQL data modeling
-- business workflow design
-- automated testing
-- ERP customization
-- debugging and module upgrade discipline
-- rural retail and field operations domain modeling
-- operational reporting and dashboard design
+* Python/Odoo backend engineering
+* PostgreSQL data modeling
+* business workflow design
+* automated testing
+* CI-backed module validation
+* ERP customization
+* debugging and module upgrade discipline
+* rural retail and field operations domain modeling
+* operational reporting and dashboard design
+* QWeb / OWL-ready frontend integration structure
 
 ## Repository structure
 
-    addons/
-      agri_core/
-      agri_inventory/
-      agri_sales/
-      agri_payments/
-      agri_pos/
-      agri_reports/
+```
+addons/
+  agri_core/
+  agri_inventory/
+  agri_sales/
+  agri_payments/
+  agri_pos/
+  agri_reports/
 
-    docs/
-      00_project_charter.md
-      01_source_implementation_plan.md
-      02_testing_strategy.md
-      03_domain_model.md
-      04_debugging_runbook.md
-      05_one_acre_alignment.md
-      06_security_and_access_control.md
-      07_demo_script.md
-      08_definition_of_done.md
-      09_portfolio_case_study_template.md
+docs/
+  00_project_charter.md
+  01_source_implementation_plan.md
+  02_testing_strategy.md
+  03_domain_model.md
+  04_debugging_runbook.md
+  05_one_acre_alignment.md
+  06_security_and_access_control.md
+  07_demo_script.md
+  08_definition_of_done.md
+  09_portfolio_case_study_template.md
 
-    scripts/
-      update_modules.sh
-      test_modules.sh
+scripts/
+  update_modules.sh
+  test_modules.sh
+  init_db.sh
+  scaffold_check.sh
+```
 
 ## Status
 
-The project is in demo-acceptance readiness hardening. The current milestone focuses on portfolio packaging, final validation, and merge readiness.
+The project is in external review remediation hardening. The current milestone addresses review feedback by strengthening CI, replacing POS placeholder frontend assets, and surfacing Odoo product synchronization readiness directly in the catalog workflow.
+

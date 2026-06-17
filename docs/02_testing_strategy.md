@@ -6,17 +6,17 @@ Tests are not decoration. They are the execution map for fast logic, debugging, 
 
 Each module must include tests that prove:
 
-- It installs.
-- Its core records can be created.
-- Its constraints reject invalid data.
-- Its business methods behave predictably.
-- Its integration with upstream Odoo models does not break basic workflows.
+* It installs.
+* Its core records can be created.
+* Its constraints reject invalid data.
+* Its business methods behave predictably.
+* Its integration with upstream Odoo models does not break basic workflows.
 
 ## Odoo test structure
 
-Each addon must include:
+Each addon must include this structure:
 
-```text
+```
 module_name/
   tests/
     __init__.py
@@ -33,10 +33,10 @@ Purpose: confirm model creation and minimal valid data.
 
 Examples:
 
-- Create region.
-- Create duka.
-- Create field agent.
-- Create farmer.
+* Create region.
+* Create duka.
+* Create field agent.
+* Create farmer.
 
 ### 2. Constraint tests
 
@@ -44,10 +44,10 @@ Purpose: confirm bad data is rejected.
 
 Examples:
 
-- Duplicate farmer code rejected.
-- Negative payment amount rejected.
-- Credit ledger cannot have both debit and credit negative.
-- Mobile payment reference must be unique per provider.
+* Duplicate farmer code rejected.
+* Negative payment amount rejected.
+* Credit ledger cannot have both debit and credit negative.
+* Mobile payment reference must be unique per provider.
 
 ### 3. Workflow tests
 
@@ -55,9 +55,9 @@ Purpose: confirm business transitions.
 
 Examples:
 
-- Farmer order moves from draft to confirmed.
-- Pickup status changes from awaiting pickup to collected.
-- Credit ledger status changes to overdue when due date passes.
+* Farmer order moves from draft to confirmed.
+* Pickup status changes from awaiting pickup to collected.
+* Credit ledger status changes to overdue when due date passes.
 
 ### 4. Integration tests
 
@@ -65,22 +65,80 @@ Purpose: confirm custom models work with Odoo standard models.
 
 Examples:
 
-- Sale order can link to farmer and duka.
-- POS order can link to farmer.
-- Stock policy can link to product and duka.
-- Payment record can link to sale order and partner.
+* Sale order can link to farmer and duka.
+* POS order can link to farmer.
+* Stock policy can link to product and duka.
+* Payment record can link to sale order and partner.
 
-## Test command
+### 5. End-to-end acceptance tests
 
-```bash
-./scripts/test_modules.sh
+Purpose: confirm that the full business flow works across modules.
+
+The acceptance test covers:
+
+* region creation
+* duka creation
+* farmer registration
+* input product creation
+* stock policy setup
+* stock observation
+* credit sale confirmation
+* credit ledger creation
+* mobile payment confirmation
+* payment reconciliation
+* POS inventory availability check
+* operational snapshot metric verification
+
+## Local test commands
+
+Update all custom modules:
+
+```
+./scripts/update_modules.sh
 ```
 
-Internally, this runs Odoo with:
+Run one module test suite:
 
-```bash
+```
+./scripts/test_modules.sh agri_reports
+```
+
+Run the full custom suite:
+
+```
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+```
+
+Internally, the test script runs Odoo with:
+
+```
 --test-enable --stop-after-init
 ```
+
+## Continuous integration
+
+GitHub Actions validates the project in three layers:
+
+1. Scaffold check.
+2. Python syntax compilation.
+3. Docker-backed Odoo module update and full custom test execution.
+
+The Odoo CI job runs the same command used locally:
+
+```
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+```
+
+The CI workflow also runs:
+
+```
+./scripts/init_db.sh
+./scripts/update_modules.sh
+```
+
+This means CI validates real Odoo module loading and behavior, not only file structure or Python syntax.
+
+Odoo logs are uploaded as CI artifacts so failed module updates or test failures can be inspected after a run.
 
 ## Debugging failed tests
 
@@ -91,18 +149,25 @@ Internally, this runs Odoo with:
 5. Check constraint exception type.
 6. Re-run with `--log-level=test`.
 7. Add a targeted test before patching uncertain logic.
+8. Inspect the generated log under `logs/`.
+9. In CI, download the uploaded Odoo log artifact.
 
 ## Test data policy
 
-- Demo data is for UI walkthroughs.
-- Test data is for deterministic assertions.
-- Never rely on demo data inside tests unless explicitly testing demo data installation.
+* Demo data is for UI walkthroughs.
+* Test data is for deterministic assertions.
+* Never rely on demo data inside tests unless explicitly testing demo data installation.
+* Cross-module acceptance tests may create realistic business records, but should still create their own data deterministically.
 
 ## Definition of test-complete per module
 
 A module is test-complete when:
 
-- Smoke tests pass.
-- At least one negative/constraint test exists.
-- At least one business method test exists if the module has business methods.
-- The test run is documented in `PROJECT_STATUS.md`.
+* Smoke tests pass.
+* At least one negative/constraint test exists.
+* At least one business method test exists if the module has business methods.
+* Integration points with upstream Odoo models are covered.
+* The module can pass in isolation through `./scripts/test_modules.sh <module_name>`.
+* The full custom suite can pass after the module is changed.
+* The test run is documented in `PROJECT_STATUS.md`.
+

@@ -84,6 +84,41 @@ class TestAgriInputCatalog(TransactionCase):
 
         self.assertFalse(product.product_id)
         self.assertFalse(product.has_odoo_product)
+        self.assertIn(product.product_sync_status, ["ready_to_create", "blocked"])
+
+    def test_product_sync_status_exposes_schema_readiness(self):
+        category = self._create_category()
+        agri_product = self._create_product(category)
+
+        missing_columns = agri_product._missing_unmapped_required_product_template_columns()
+
+        if missing_columns:
+            self.assertEqual(agri_product.product_sync_status, "blocked")
+            self.assertIn("Cannot safely create", agri_product.product_sync_message)
+            self.assertIn("product_template", agri_product.product_sync_message)
+        else:
+            self.assertEqual(agri_product.product_sync_status, "ready_to_create")
+            self.assertIn("Ready to create", agri_product.product_sync_message)
+
+    def test_product_sync_status_detects_existing_product_match(self):
+        category = self._create_category()
+        agri_product = self._create_product(category)
+        existing_product = self.env["product.product"].search([], limit=1)
+
+        self.assertTrue(existing_product, "Expected at least one existing Odoo product fixture.")
+        existing_product.default_code = agri_product.code
+
+        agri_product.invalidate_recordset(["product_sync_status", "product_sync_message"])
+
+        self.assertEqual(agri_product.product_sync_status, "ready_to_link")
+        self.assertIn("existing Odoo product", agri_product.product_sync_message)
+
+        agri_product.action_create_odoo_product()
+
+        self.assertEqual(agri_product.product_id, existing_product)
+        self.assertTrue(agri_product.has_odoo_product)
+        self.assertEqual(agri_product.product_sync_status, "linked")
+        self.assertIn("Linked to Odoo product", agri_product.product_sync_message)
 
     def test_action_create_odoo_product_links_existing_product(self):
         category = self._create_category()
@@ -97,6 +132,7 @@ class TestAgriInputCatalog(TransactionCase):
 
         self.assertEqual(agri_product.product_id, existing_product)
         self.assertTrue(agri_product.has_odoo_product)
+        self.assertEqual(agri_product.product_sync_status, "linked")
 
     def test_action_create_odoo_product_creates_when_schema_is_safe_or_blocks_cleanly(self):
         category = self._create_category()
@@ -109,15 +145,19 @@ class TestAgriInputCatalog(TransactionCase):
         missing_columns = agri_product._missing_unmapped_required_product_template_columns()
 
         if missing_columns:
+            self.assertEqual(agri_product.product_sync_status, "blocked")
             with self.assertRaises(ValidationError):
                 agri_product.action_create_odoo_product()
             self.assertFalse(agri_product.product_id)
             return
 
+        self.assertEqual(agri_product.product_sync_status, "ready_to_create")
+
         agri_product.action_create_odoo_product()
 
         self.assertTrue(agri_product.product_id)
         self.assertTrue(agri_product.has_odoo_product)
+        self.assertEqual(agri_product.product_sync_status, "linked")
         self.assertEqual(agri_product.product_id.default_code, agri_product.code)
         self.assertEqual(agri_product.product_id.name, agri_product.name)
         self.assertEqual(agri_product.product_id.list_price, agri_product.recommended_retail_price)
@@ -139,3 +179,4 @@ class TestAgriInputCatalog(TransactionCase):
 
         self.assertTrue(first_product)
         self.assertEqual(first_product, second_product)
+        self.assertEqual(agri_product.product_sync_status, "linked")

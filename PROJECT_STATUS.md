@@ -2,23 +2,30 @@
 
 ## Current phase
 
-Milestone 0: repository scaffold and implementation plan.
+Milestone 9A: external review remediation.
 
 ## Current decision
 
-We are starting with a custom Odoo addon suite and the official Odoo Docker image. We are not vendoring the whole Odoo Community source tree into the portfolio repository.
+The project has a validated demo-acceptance baseline on `main`. The current remediation branch addresses external review feedback by strengthening real CI validation, replacing POS placeholder frontend assets, and making Odoo product synchronization readiness more visible in the input catalog.
 
 ## Reason
 
-The project must show professional Odoo module development, not a copied framework tree. Keeping custom addons isolated makes the work reviewable, installable, testable, and suitable for a technical interview or portfolio walk-through.
+External review confirmed that the project is strong and purpose-built, but raised three practical improvement areas:
 
-## Next coding target
+* CI should run the real Docker-backed Odoo test suite, not only scaffold and syntax checks.
+* POS frontend assets should not remain as placeholder files.
+* Product-template/Odoo product integration should be surfaced more directly in the UI, not only explained as a limitation.
 
-1. Make `agri_core` install cleanly.
-2. Add transaction tests for farmer, duka, and field-agent constraints.
-3. Add demo data.
-4. Add views and menus.
-5. Confirm install/update cycle through Docker.
+## Current coding target
+
+1. Strengthen GitHub Actions CI.
+2. Replace POS placeholder static assets with real frontend contract assets.
+3. Add POS asset-contract tests.
+4. Surface agri input product sync status in the model and UI.
+5. Add product sync readiness tests.
+6. Update documentation to reflect real CI and remediation work.
+7. Run full module update and combined custom test suite.
+8. Commit Milestone 9A and merge after validation.
 
 ## Checkpoint 1 - Bootstrap Baseline Complete
 
@@ -27,511 +34,623 @@ Date: 2026-06-16
 Status: Complete
 
 Environment:
-- Project path: /Users/macbookpro2019/projects/agri-retail-erp-odoo
-- Odoo version: 18.0 Docker image
-- PostgreSQL version: 15 Docker image
-- Database: agri_retail_erp
-- Odoo URL: http://localhost:8069
-- PostgreSQL host port: 6434
-- Odoo host port: 8069
+
+* Project path: /Users/macbookpro2019/projects/agri-retail-erp-odoo
+* Odoo version: 18.0 Docker image
+* PostgreSQL version: 15 Docker image
+* Database: agri_retail_erp
+* Odoo URL: http://localhost:8069
+* PostgreSQL host port: 6434
+* Odoo host port: 8069
 
 Validation:
-- Scaffold check passed.
-- Docker images pulled successfully.
-- PostgreSQL container is healthy.
-- Odoo container is running.
-- Database initialization completed.
-- Custom module update completed.
-- Test harness restricted to custom addon test tags.
-- Individual module tests passed:
-  - agri_core
-  - agri_inventory
-  - agri_sales
-  - agri_payments
-  - agri_pos
-  - agri_reports
-- Combined custom suite passed:
-  - agri_core, agri_inventory, agri_sales, agri_payments, agri_pos, agri_reports
+
+* Scaffold check passed.
+* Docker images pulled successfully.
+* PostgreSQL container is healthy.
+* Odoo container is running.
+* Database initialization completed.
+* Custom module update completed.
+* Test harness restricted to custom addon test tags.
+* Individual module tests passed:
+
+  * agri_core
+  * agri_inventory
+  * agri_sales
+  * agri_payments
+  * agri_pos
+  * agri_reports
+* Combined custom suite passed:
+
+  * agri_core, agri_inventory, agri_sales, agri_payments, agri_pos, agri_reports
 
 Known non-blocking warning:
-- Odoo logs show: "Warn: Can't find .pfb for face 'Courier'".
-- This is recorded for later PDF/reporting hardening and is not blocking module installation or test execution.
+
+* Odoo logs show: "Warn: Can't find .pfb for face 'Courier'".
+* This is recorded for later PDF/reporting hardening and is not blocking module installation or test execution.
 
 Git:
-- Initial baseline commit created after passing tests.
+
+* Initial baseline commit created after passing tests.
 
 ## Milestone 1C - Agri Core Security and Demo Data
 
 Status: Complete
 
 Scope:
-- Added Agri Retail ERP security category and role hierarchy.
-- Expanded agri_core access control for regions, dukas, field agents, farmer groups, and farmers.
-- Replaced placeholder demo records with Kenya-oriented rural retail demo data:
-  - Western operations zone
-  - Kakamega and Bungoma territories
-  - Dukas
-  - Field agents
-  - Farmer groups
-  - Farmers
-- Avoided direct res.partner demo creation because this Odoo database has accounting-related partner constraints that require additional fields during partner creation.
-- Partner linkage remains available through application actions and can be hardened later with controlled ORM methods.
+
+* Added Agri Retail ERP security category and role hierarchy.
+* Expanded agri_core access control for regions, dukas, field agents, farmer groups, and farmers.
+* Replaced placeholder demo records with Kenya-oriented rural retail demo data:
+
+  * Western operations zone
+  * Kakamega and Bungoma territories
+  * Dukas
+  * Field agents
+  * Farmer groups
+  * Farmers
+* Avoided direct res.partner demo creation because this Odoo database has accounting-related partner constraints that require additional fields during partner creation.
+* Partner linkage remains available through application actions and can be hardened later with controlled ORM methods.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_core returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_core returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Notes:
-- The recurring Courier PFB warning remains non-blocking.
+
+* The recurring Courier PFB warning remains non-blocking.
 
 ## Milestone 2A - Agri Inventory Domain Logic and Tests
 
 Status: Complete
 
 Scope:
-- Hardened duka stock policy domain logic.
-- Added validation for negative quantities.
-- Added validation for max quantity below min quantity.
-- Added validation for reorder quantity above max quantity.
-- Added stock observation state computation:
-  - stockout
-  - low
-  - normal
-  - excess
-- Added reorder suggestion logic for low-stock and stockout observations.
-- Added latest observation tracking on stock policy.
-- Expanded agri_inventory tests.
+
+* Hardened duka stock policy domain logic.
+* Added validation for negative quantities.
+* Added validation for max quantity below min quantity.
+* Added validation for reorder quantity above max quantity.
+* Added stock observation state computation:
+
+  * stockout
+  * low
+  * normal
+  * excess
+* Added reorder suggestion logic for low-stock and stockout observations.
+* Added latest observation tracking on stock policy.
+* Expanded agri_inventory tests.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_inventory returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_inventory returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: 9f85edd Harden agri inventory domain logic and tests
+
+* Commit: 9f85edd Harden agri inventory domain logic and tests
 
 ## Milestone 2B - Agri Inventory Views and Filters
 
 Status: Complete
 
 Scope:
-- Professionalized stock policy list, form, and search views.
-- Professionalized stock observation list, form, and search views.
-- Added search filters for active/archived policies.
-- Added stock observation filters for:
-  - stockout
-  - low stock
-  - normal
-  - excess
-- Added grouping by region, duka, product, state, source, and observed user.
-- Exposed policy thresholds, latest observation metrics, reorder suggestions, and variance fields.
-- Avoided placeholder stat buttons or unimplemented actions.
+
+* Professionalized stock policy list, form, and search views.
+* Professionalized stock observation list, form, and search views.
+* Added search filters for active/archived policies.
+* Added stock observation filters for:
+
+  * stockout
+  * low stock
+  * normal
+  * excess
+* Added grouping by region, duka, product, state, source, and observed user.
+* Exposed policy thresholds, latest observation metrics, reorder suggestions, and variance fields.
+* Avoided placeholder stat buttons or unimplemented actions.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_inventory returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_inventory returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: 882a189 Professionalize agri inventory views and filters
+
+* Commit: 882a189 Professionalize agri inventory views and filters
 
 ## Milestone 2C - Agri Inventory Security and Demo Data
 
 Status: Complete
 
 Scope:
-- Expanded agri_inventory access control for:
-  - Agri User
-  - Agri Field Agent
-  - Agri Duka Manager
-  - Agri Operations Manager
-  - Agri Administrator
-- Added inventory demo records:
-  - Stock policies for Kakamega and Bungoma demo dukas
-  - Low-stock observation
-  - Normal-stock observation
-  - Stockout observation
-  - Excess-stock observation
-- Used an existing consumable product fixture instead of creating product records directly in XML.
-- Avoided fragile product creation because this Odoo database has accounting/product schema constraints.
-- Prepared inventory for future product catalog hardening.
+
+* Expanded agri_inventory access control for:
+
+  * Agri User
+  * Agri Field Agent
+  * Agri Duka Manager
+  * Agri Operations Manager
+  * Agri Administrator
+* Added inventory demo records:
+
+  * Stock policies for Kakamega and Bungoma demo dukas
+  * Low-stock observation
+  * Normal-stock observation
+  * Stockout observation
+  * Excess-stock observation
+* Used an existing consumable product fixture instead of creating product records directly in XML.
+* Avoided fragile product creation because this Odoo database has accounting/product schema constraints.
+* Prepared inventory for future product catalog hardening.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_inventory returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_inventory returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: a5e15d9 Polish agri inventory security and demo data
+
+* Commit: a5e15d9 Polish agri inventory security and demo data
 
 ## Milestone 3A - Farm Input Product Catalog Foundation
 
 Status: Complete
 
 Scope:
-- Added agri input category model.
-- Added agri input product model.
-- Added catalog views for input categories and input products.
-- Added catalog access control.
-- Added catalog demo records for seeds, fertilizers, and crop protection.
-- Added catalog tests for code normalization, package size validation, price validation, product count, and optional Odoo product linkage.
-- Kept Odoo product linkage optional to avoid fragile product/accounting schema constraints during early catalog hardening.
+
+* Added agri input category model.
+* Added agri input product model.
+* Added catalog views for input categories and input products.
+* Added catalog access control.
+* Added catalog demo records for seeds, fertilizers, and crop protection.
+* Added catalog tests for code normalization, package size validation, price validation, product count, and optional Odoo product linkage.
+* Kept Odoo product linkage optional to avoid fragile product/accounting schema constraints during early catalog hardening.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_inventory returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_inventory returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: 6daf289 Add agri input product catalog foundation
+
+* Commit: 6daf289 Add agri input product catalog foundation
 
 ## Milestone 3B - Connect Agri Input Catalog to Inventory Workflows
 
 Status: Complete
 
 Scope:
-- Connected stock policies to agri input products.
-- Connected stock observations to agri input products.
-- Kept Odoo product linkage optional for compatibility.
-- Added business product display fields for inventory screens.
-- Updated inventory demo data to use real agri input catalog items instead of the temporary POS Tips product.
-- Preserved backward compatibility with existing product.product-based policies and observations.
-- Fixed Odoo constraint trigger behavior by including duka_id in product-reference constraints.
+
+* Connected stock policies to agri input products.
+* Connected stock observations to agri input products.
+* Kept Odoo product linkage optional for compatibility.
+* Added business product display fields for inventory screens.
+* Updated inventory demo data to use real agri input catalog items instead of the temporary POS Tips product.
+* Preserved backward compatibility with existing product.product-based policies and observations.
+* Fixed Odoo constraint trigger behavior by including duka_id in product-reference constraints.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_inventory returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_inventory returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: Connect agri input catalog to inventory workflows
+
+* Commit: Connect agri input catalog to inventory workflows
 
 ## Milestone 3C - Safe Odoo Product Sync for Agri Input Catalog
 
 Status: Complete
 
 Scope:
-- Added controlled Odoo product synchronization for agri input products.
-- Added logic to link an existing Odoo product by default_code when available.
-- Added schema-safety checks before creating new product.product records.
-- Prevented PostgreSQL NOT NULL crashes caused by product_template columns that exist in the database but are not loaded as ORM fields.
-- Added clean ValidationError handling when Odoo product creation is unsafe.
-- Added tests for existing-product linking, guarded product creation, and idempotent sync behavior.
+
+* Added controlled Odoo product synchronization for agri input products.
+* Added logic to link an existing Odoo product by default_code when available.
+* Added schema-safety checks before creating new product.product records.
+* Prevented PostgreSQL NOT NULL crashes caused by product_template columns that exist in the database but are not loaded as ORM fields.
+* Added clean ValidationError handling when Odoo product creation is unsafe.
+* Added tests for existing-product linking, guarded product creation, and idempotent sync behavior.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_inventory returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_inventory returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: 64aae4e Add safe Odoo product sync for agri input catalog
+
+* Commit: 64aae4e Add safe Odoo product sync for agri input catalog
 
 ## Milestone 4A - Agri Sales Order Header Workflow
 
 Status: Complete
 
 Scope:
-- Hardened agri sale order header fields.
-- Added agri region, farmer status, and farmer credit status visibility.
-- Added farmer/duka/field-agent operational alignment validation.
-- Added credit-sale validation for farmer credit status.
-- Added fulfillment lifecycle transitions:
-  - Awaiting Stock
-  - Ready for Pickup
-  - Collected
-  - Delivery Planned
-  - Delivered
-  - Cancelled
-- Added active duka and blocked farmer progression checks.
-- Added agri sales search filters and menu action.
-- Expanded agri sales tests.
+
+* Hardened agri sale order header fields.
+* Added agri region, farmer status, and farmer credit status visibility.
+* Added farmer/duka/field-agent operational alignment validation.
+* Added credit-sale validation for farmer credit status.
+* Added fulfillment lifecycle transitions:
+
+  * Awaiting Stock
+  * Ready for Pickup
+  * Collected
+  * Delivery Planned
+  * Delivered
+  * Cancelled
+* Added active duka and blocked farmer progression checks.
+* Added agri sales search filters and menu action.
+* Expanded agri sales tests.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_sales returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_sales returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: 946a20b Harden agri sales order header workflow
+
+* Commit: 946a20b Harden agri sales order header workflow
 
 ## Milestone 4B - Agri Input Catalog to Sales Order Lines
 
 Status: Complete
 
 Scope:
-- Connected agri input products to sale order lines.
-- Added agri input product, category, input type, and Odoo-product-link visibility on sale order lines.
-- Auto-filled sale order line product, name, UoM, and unit price from the agri input catalog.
-- Added confirmation checks for unlinked and non-saleable agri input products.
-- Fixed sale.order.line creation by applying agri input defaults before Odoo writes required sale-line fields.
+
+* Connected agri input products to sale order lines.
+* Added agri input product, category, input type, and Odoo-product-link visibility on sale order lines.
+* Auto-filled sale order line product, name, UoM, and unit price from the agri input catalog.
+* Added confirmation checks for unlinked and non-saleable agri input products.
+* Fixed sale.order.line creation by applying agri input defaults before Odoo writes required sale-line fields.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_sales returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_sales returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: 057b0f5 Connect agri input catalog to sales order lines
 
-## Milestone 4B - Agri Input Catalog to Sales Order Lines
-
-Status: Complete
-
-Scope:
-- Connected agri input products to sale order lines.
-- Added agri input product, category, input type, and Odoo-product-link visibility on sale order lines.
-- Auto-filled sale order line product, name, UoM, and unit price from the agri input catalog.
-- Added confirmation checks for unlinked and non-saleable agri input products.
-- Fixed sale.order.line creation by applying agri input defaults before Odoo writes required sale-line fields.
-
-Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_sales returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
-
-Git:
-- Commit: 057b0f5 Connect agri input catalog to sales order lines
+* Commit: 057b0f5 Connect agri input catalog to sales order lines
 
 ## Milestone 4C - Inventory-Aware Agri Sales Confirmation
 
 Status: Complete
 
 Scope:
-- Added stock-policy requirement before confirming agri input sales.
-- Added latest stock-observation requirement before confirming agri input sales.
-- Blocked confirmation when duka stock is missing, stocked out, or below ordered quantity.
-- Allowed confirmation when latest observed stock is sufficient.
-- Connected visible sale order workflow to real duka inventory control.
-- Added tests for no policy, no observation, stockout, insufficient stock, and enough stock.
+
+* Added stock-policy requirement before confirming agri input sales.
+* Added latest stock-observation requirement before confirming agri input sales.
+* Blocked confirmation when duka stock is missing, stocked out, or below ordered quantity.
+* Allowed confirmation when latest observed stock is sufficient.
+* Connected visible sale order workflow to real duka inventory control.
+* Added tests for no policy, no observation, stockout, insufficient stock, and enough stock.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_sales returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_sales returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: a6c67fd Add inventory-aware agri sales confirmation checks
+
+* Commit: a6c67fd Add inventory-aware agri sales confirmation checks
 
 ## Milestone 5A - Payments and Credit Ledger Workflow Hardening
 
 Status: Complete
 
 Scope:
-- Hardened mobile payment reference tracking.
-- Added payment lifecycle states: draft, confirmed, reconciled, rejected.
-- Added confirmation, reconciliation, rejection, and reset actions.
-- Added farmer and sale-order alignment checks.
-- Normalized payment references.
-- Hardened credit ledger debit, credit, balance, and state behavior.
-- Added mobile-payment linkage to credit ledger.
-- Added credit ledger state transitions for open, partially paid, paid, overdue, and written off.
-- Professionalized payment and credit ledger views with headers, statusbars, filters, and grouped search.
-- Expanded payment and credit tests.
+
+* Hardened mobile payment reference tracking.
+* Added payment lifecycle states: draft, confirmed, reconciled, rejected.
+* Added confirmation, reconciliation, rejection, and reset actions.
+* Added farmer and sale-order alignment checks.
+* Normalized payment references.
+* Hardened credit ledger debit, credit, balance, and state behavior.
+* Added mobile-payment linkage to credit ledger.
+* Added credit ledger state transitions for open, partially paid, paid, overdue, and written off.
+* Professionalized payment and credit ledger views with headers, statusbars, filters, and grouped search.
+* Expanded payment and credit tests.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_payments returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_payments returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: f5d3050 Harden agri payments and credit ledger workflow
+
+* Commit: f5d3050 Harden agri payments and credit ledger workflow
 
 ## Milestone 5B - Sales, Mobile Payments, and Credit Ledger Integration
 
 Status: Complete
 
 Scope:
-- Added agri payment and credit summary fields to sale orders.
-- Added sale-order links to mobile payments and credit ledger entries.
-- Auto-created credit debit ledger entries for credit and mixed agri sale orders on confirmation.
-- Auto-created credit ledger repayment entries from reconciled mobile payments.
-- Updated sale-order agri mobile reference when payments are confirmed or reconciled.
-- Added sale-order payment status tracking: no amount, unpaid, partially paid, paid, and credit open.
-- Added sale-order payment view extension.
-- Added tests for credit sale ledger creation, cash-sale exclusion, reconciled-payment ledger credits, and payment-status tracking.
+
+* Added agri payment and credit summary fields to sale orders.
+* Added sale-order links to mobile payments and credit ledger entries.
+* Auto-created credit debit ledger entries for credit and mixed agri sale orders on confirmation.
+* Auto-created credit ledger repayment entries from reconciled mobile payments.
+* Updated sale-order agri mobile reference when payments are confirmed or reconciled.
+* Added sale-order payment status tracking: no amount, unpaid, partially paid, paid, and credit open.
+* Added sale-order payment view extension.
+* Added tests for credit sale ledger creation, cash-sale exclusion, reconciled-payment ledger credits, and payment-status tracking.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_payments returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_payments returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: Connect agri sales to payments and credit ledger
+
+* Commit: Connect agri sales to payments and credit ledger
+
+## Milestone 6A - POS Backend Context Hardening
+
+Status: Complete
+
+Scope:
+
+* Added duka-aware POS configuration.
+* Added region and duka status visibility on POS configuration.
+* Added controls for farmer context, mobile reference support, and active-duka requirement.
+* Added farmer and duka fields to POS orders.
+* Added POS order mode and mobile reference tracking.
+* Added POS farmer/duka region alignment validation.
+* Added mobile-money reference validation and normalization.
+* Added credit-mode validation for farmer linkage and credit-blocked farmers.
+* Expanded POS tests for configuration, duka status, farmer alignment, mobile reference, and credit rules.
+
+Validation:
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_pos returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+Git:
+
+* Commit: 498a882 Harden agri POS backend context
 
 ## Milestone 6B - POS Product Catalog Integration
 
 Status: Complete
 
 Scope:
-- Added POS order-line linkage to the agri input product catalog.
-- Added automatic mapping from linked Odoo products to agri input products on POS lines.
-- Added agri input product defaults for POS lines, including linked Odoo product and recommended retail price.
-- Added POS order agri input summary fields: input line count, input item quantity, and input total amount.
-- Added backend validation to prevent mismatched POS product and agri input product references.
-- Added validation requiring POS orders with agri input lines to be linked to a duka.
-- Updated POS order form with agri input summary fields.
-- Expanded POS tests for config, order context, order-line catalog mapping, defaults, and mismatch validation.
+
+* Added POS order-line linkage to the agri input product catalog.
+* Added automatic mapping from linked Odoo products to agri input products on POS lines.
+* Added agri input product defaults for POS lines, including linked Odoo product and recommended retail price.
+* Added POS order agri input summary fields: input line count, input item quantity, and input total amount.
+* Added backend validation to prevent mismatched POS product and agri input product references.
+* Added validation requiring POS orders with agri input lines to be linked to a duka.
+* Updated POS order form with agri input summary fields.
+* Expanded POS tests for config, order context, order-line catalog mapping, defaults, and mismatch validation.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_pos returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_pos returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: e7e2167 Connect agri input catalog to POS order lines
+
+* Commit: e7e2167 Connect agri input catalog to POS order lines
 
 ## Milestone 6C - POS Inventory and Payment Awareness
 
 Status: Complete
 
 Scope:
-- Added POS inventory checks for agri input product lines.
-- Required POS agri input lines to have linked dukas.
-- Required stock policy and latest stock observation before POS agri input sale.
-- Blocked POS sale when observed stock is zero or insufficient.
-- Added POS payment-mode awareness for cash, mobile money, credit, and mixed orders.
-- Required mobile reference for mobile-money and mixed POS orders.
-- Required farmer linkage for credit and mixed POS orders.
-- Blocked credit POS purchases for credit-blocked farmers.
-- Added POS order payment-mode helper flags.
-- Expanded POS tests for stock policy, stock observation, insufficient stock, available stock, mobile-reference rules, and credit rules.
+
+* Added POS inventory checks for agri input product lines.
+* Required POS agri input lines to have linked dukas.
+* Required stock policy and latest stock observation before POS agri input sale.
+* Blocked POS sale when observed stock is zero or insufficient.
+* Added POS payment-mode awareness for cash, mobile money, credit, and mixed orders.
+* Required mobile reference for mobile-money and mixed POS orders.
+* Required farmer linkage for credit and mixed POS orders.
+* Blocked credit POS purchases for credit-blocked farmers.
+* Added POS order payment-mode helper flags.
+* Expanded POS tests for stock policy, stock observation, insufficient stock, available stock, mobile-reference rules, and credit rules.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_pos returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_pos returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: 07df8b8 Add POS inventory and payment awareness
+
+* Commit: 07df8b8 Add POS inventory and payment awareness
 
 ## Milestone 7A - Operational Snapshot Reporting
 
 Status: Complete
 
 Scope:
-- Added `agri.operational.snapshot` reporting model.
-- Added daily operational snapshot filters by report date, region, and duka.
-- Added core metrics for farmers and dukas.
-- Added inventory metrics for input products, stock policies, stock observations, stockouts, and reorder signals.
-- Added sales order and POS sales amount metrics.
-- Added POS agri input line, quantity, and amount metrics.
-- Added mobile payment metrics, including reconciled payment totals.
-- Added credit ledger metrics for debit, paid, and balance totals.
-- Added operational snapshot list, form, and search views.
-- Added Reports menu entry for Operational Snapshots.
-- Added access control for operations managers and agri admins.
-- Expanded report tests for model registration, action availability, core counts, and refresh behavior.
+
+* Added `agri.operational.snapshot` reporting model.
+* Added daily operational snapshot filters by report date, region, and duka.
+* Added core metrics for farmers and dukas.
+* Added inventory metrics for input products, stock policies, stock observations, stockouts, and reorder signals.
+* Added sales order and POS sales amount metrics.
+* Added POS agri input line, quantity, and amount metrics.
+* Added mobile payment metrics, including reconciled payment totals.
+* Added credit ledger metrics for debit, paid, and balance totals.
+* Added operational snapshot list, form, and search views.
+* Added Reports menu entry for Operational Snapshots.
+* Added access control for operations managers and agri admins.
+* Expanded report tests for model registration, action availability, core counts, and refresh behavior.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_reports returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_reports returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: e249a9a Add agri operational snapshot reporting
+
+* Commit: e249a9a Add agri operational snapshot reporting
 
 ## Milestone 7B - Operational Report Drilldowns
 
 Status: Complete
 
 Scope:
-- Added drill-down actions from operational snapshots to underlying records.
-- Added farmer and duka drill-downs.
-- Added stock policy, stock observation, stockout, and reorder signal drill-downs.
-- Added sales order and POS order drill-downs.
-- Added POS agri input line drill-downs.
-- Added mobile payment and reconciled mobile payment drill-downs.
-- Added credit ledger drill-downs.
-- Updated operational snapshot form with action buttons.
-- Expanded report tests for window action structure and filtered drill-down domains.
+
+* Added drill-down actions from operational snapshots to underlying records.
+* Added farmer and duka drill-downs.
+* Added stock policy, stock observation, stockout, and reorder signal drill-downs.
+* Added sales order and POS order drill-downs.
+* Added POS agri input line drill-downs.
+* Added mobile payment and reconciled mobile payment drill-downs.
+* Added credit ledger drill-downs.
+* Updated operational snapshot form with action buttons.
+* Expanded report tests for window action structure and filtered drill-down domains.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_reports returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_reports returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: 2856439 Add agri operational report drilldowns
+
+* Commit: 2856439 Add agri operational report drilldowns
 
 ## Milestone 7C - Operational Reporting UX Polish
 
 Status: Complete
 
 Scope:
-- Added report prepared-by tracking.
-- Added human-readable snapshot scope summary.
-- Added stock health status, credit health status, attention-required flag, and total commercial amount.
-- Added duka/region alignment safeguard for scoped snapshots.
-- Added onchange behavior to keep report scope consistent.
-- Added duplicate-for-today action for recurring daily operational review.
-- Improved operational snapshot list with health/status columns and visual decorations.
-- Improved snapshot form header and summary fields.
-- Added Today, Scoped by Region, Scoped by Duka, and Prepared By search/grouping options.
-- Expanded tests for scope validation, scope summary, duplicate action, and scoped health defaults.
+
+* Added report prepared-by tracking.
+* Added human-readable snapshot scope summary.
+* Added stock health status, credit health status, attention-required flag, and total commercial amount.
+* Added duka/region alignment safeguard for scoped snapshots.
+* Added onchange behavior to keep report scope consistent.
+* Added duplicate-for-today action for recurring daily operational review.
+* Improved operational snapshot list with health/status columns and visual decorations.
+* Improved snapshot form header and summary fields.
+* Added Today, Scoped by Region, Scoped by Duka, and Prepared By search/grouping options.
+* Expanded tests for scope validation, scope summary, duplicate action, and scoped health defaults.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_reports returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_reports returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: f6232d9 Polish agri operational reporting UX
+
+* Commit: f6232d9 Polish agri operational reporting UX
 
 ## Milestone 8A - End-to-End Acceptance Test
 
 Status: Complete
 
 Scope:
-- Added a cross-module end-to-end acceptance test under `agri_reports`.
-- Validated the complete rural retail workflow from region, duka, farmer, input product, stock policy, and stock observation through credit sale confirmation.
-- Verified credit ledger creation from confirmed credit sales.
-- Verified mobile payment confirmation and reconciliation.
-- Verified credit balance clearance after reconciled payment.
-- Verified POS agri input inventory availability against duka stock.
-- Verified operational snapshot metrics for farmers, dukas, stock, sales, payments, credit balance, and health status.
-- Registered the new acceptance test in the reports test suite.
+
+* Added a cross-module end-to-end acceptance test under `agri_reports`.
+* Validated the complete rural retail workflow from region, duka, farmer, input product, stock policy, and stock observation through credit sale confirmation.
+* Verified credit ledger creation from confirmed credit sales.
+* Verified mobile payment confirmation and reconciliation.
+* Verified credit balance clearance after reconciled payment.
+* Verified POS agri input inventory availability against duka stock.
+* Verified operational snapshot metrics for farmers, dukas, stock, sales, payments, credit balance, and health status.
+* Registered the new acceptance test in the reports test suite.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_reports returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_reports returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: bb48e18 Add agri end-to-end acceptance test
+
+* Commit: bb48e18 Add agri end-to-end acceptance test
 
 ## Milestone 8B - Demo Data and Demo Script Polish
 
 Status: Complete
 
 Scope:
-- Added reporting demo data for Kakamega and Bungoma operational snapshots.
-- Registered `agri_reports/data/agri_reports_demo.xml` in the reports manifest.
-- Added tests confirming the reporting demo snapshot records exist and are linked to the expected demo dukas.
-- Replaced the demo script with a stronger live walkthrough covering core, inventory, sales, payments, POS readiness, reporting, and acceptance testing.
-- Documented current demo limitation around avoiding risky product-template XML fixtures.
+
+* Added reporting demo data for Kakamega and Bungoma operational snapshots.
+* Registered `agri_reports/data/agri_reports_demo.xml` in the reports manifest.
+* Added tests confirming the reporting demo snapshot records exist and are linked to the expected demo dukas.
+* Replaced the demo script with a stronger live walkthrough covering core, inventory, sales, payments, POS readiness, reporting, and acceptance testing.
+* Documented current demo limitation around avoiding risky product-template XML fixtures.
 
 Validation:
-- ./scripts/update_modules.sh returned 0.
-- ./scripts/test_modules.sh agri_reports returned 0.
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_reports returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Commit: 20b358c Add agri reports demo data and demo script
+
+* Commit: 20b358c Add agri reports demo data and demo script
 
 ## Milestone 8C - Portfolio Packaging and README Polish
 
 Status: Complete
 
 Scope:
-- Replaced the project README with a portfolio-ready overview.
-- Documented project purpose, technology stack, custom addons, business workflow, demo data, validation commands, engineering highlights, and repository structure.
-- Replaced the portfolio case-study template with a structured case study covering problem, solution, architecture, milestones, testing strategy, demo narrative, and interview talking points.
-- Preserved the existing validated technical baseline while improving presentation readiness.
+
+* Replaced the project README with a portfolio-ready overview.
+* Documented project purpose, technology stack, custom addons, business workflow, demo data, validation commands, engineering highlights, and repository structure.
+* Replaced the portfolio case-study template with a structured case study covering problem, solution, architecture, milestones, testing strategy, demo narrative, and interview talking points.
+* Preserved the existing validated technical baseline while improving presentation readiness.
 
 Validation:
-- Documentation-only change. No business logic changed.
-- Full validation should still be run before committing.
+
+* Documentation-only change. No business logic changed.
+* ./scripts/update_modules.sh returned 0.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
 
 Git:
-- Pending commit after validation.
+
+* Commit: 72f4037 Polish agri ERP portfolio packaging
+
+## Milestone 9A - External Review Remediation
+
+Status: Complete
+
+Scope:
+
+* Strengthened GitHub Actions CI to run a real Docker-backed Odoo module update and full custom test suite.
+* Replaced POS placeholder static assets with frontend contract helpers and a QWeb/OWL-ready context badge template.
+* Added POS tests confirming agri POS frontend assets are real and define the agri order context contract.
+* Surfaced agri input product synchronization status directly on the agri input product model.
+* Exposed Odoo product sync status and sync messages in the input product UI.
+* Added a safe Sync Odoo Product action button to the input product form.
+* Added tests for product sync readiness, schema-blocked state, existing-product linking, and linked status.
+* Updated README and testing strategy documentation to reflect real CI behavior.
+
+Validation:
+
+* python3 -m compileall addons returned 0.
+* python3 -m compileall addons/agri_pos returned 0.
+* ./scripts/test_modules.sh agri_pos returned 0.
+* python3 -m compileall addons/agri_inventory returned 0.
+* ./scripts/test_modules.sh agri_inventory returned 0.
+* ./scripts/update_modules.sh returned 0 after correcting the input product view.
+* ./scripts/update_modules.sh returned 0 after final validation.
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports returned 0.
+* docs/02_testing_strategy.md was restored after an incomplete paste and now documents CI and acceptance testing.
+
+Git:
+
+* Pending commit after final validation.
+

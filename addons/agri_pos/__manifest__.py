@@ -13,8 +13,8 @@
     ],
     "assets": {
         "point_of_sale._assets_pos": [
-            "agri_pos/static/src/js/agri_pos_placeholder.js",
-            "agri_pos/static/src/xml/agri_pos_placeholder.xml",
+            "agri_pos/static/src/js/agri_pos_frontend.js",
+            "agri_pos/static/src/xml/agri_pos_frontend.xml",
         ]
     },
     "installable": True,

@@ -17,7 +17,10 @@ services:
       - "6434:5432"
 
   odoo:
-    image: odoo:18.0
+    build:
+      context: .
+      dockerfile: docker/odoo/Dockerfile
+    image: agri-retail-erp-odoo:18.0-local
     container_name: agri_retail_erp_odoo
     depends_on:
       db:

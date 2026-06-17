@@ -1,6 +1,8 @@
+from pathlib import Path
 from uuid import uuid4
 
 from odoo.exceptions import ValidationError
+from odoo.modules.module import get_module_path
 from odoo.tests.common import TransactionCase
 
 
@@ -364,3 +366,20 @@ class TestAgriPos(TransactionCase):
         })
 
         line._ensure_agri_input_inventory_available(duka)
+
+    def test_pos_frontend_assets_define_agri_order_context_contract(self):
+        module_path = Path(get_module_path("agri_pos"))
+        js_path = module_path / "static/src/js/agri_pos_frontend.js"
+        xml_path = module_path / "static/src/xml/agri_pos_frontend.xml"
+
+        self.assertTrue(js_path.exists())
+        self.assertTrue(xml_path.exists())
+
+        js_content = js_path.read_text()
+        xml_content = xml_path.read_text()
+
+        self.assertIn("AGRI_POS_ORDER_FIELDS", js_content)
+        self.assertIn("buildAgriOrderContext", js_content)
+        self.assertIn("normalizeAgriMobileReference", js_content)
+        self.assertIn("agri_pos.FarmerOrderContextBadge", xml_content)
+        self.assertNotIn("placeholder", js_content.lower())

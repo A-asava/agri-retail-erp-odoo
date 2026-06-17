@@ -22,6 +22,20 @@ class AgriInputProduct(models.Model):
         help="Optional link to an official Odoo product. Created only when the Odoo product schema is safe for ORM creation.",
     )
     has_odoo_product = fields.Boolean(compute="_compute_has_odoo_product", store=True)
+    product_sync_status = fields.Selection(
+        [
+            ("linked", "Linked"),
+            ("ready_to_link", "Ready to Link Existing Product"),
+            ("ready_to_create", "Ready to Create Odoo Product"),
+            ("blocked", "Blocked by Product Schema"),
+        ],
+        string="Odoo Product Sync Status",
+        compute="_compute_product_sync_status",
+    )
+    product_sync_message = fields.Text(
+        string="Odoo Product Sync Message",
+        compute="_compute_product_sync_status",
+    )
 
     default_uom_id = fields.Many2one(
         "uom.uom",
@@ -84,6 +98,38 @@ class AgriInputProduct(models.Model):
     def _compute_has_odoo_product(self):
         for rec in self:
             rec.has_odoo_product = bool(rec.product_id)
+
+    @api.depends("product_id", "code")
+    def _compute_product_sync_status(self):
+        Product = self.env["product.product"]
+        missing_columns = self._missing_unmapped_required_product_template_columns()
+
+        for rec in self:
+            if rec.product_id:
+                rec.product_sync_status = "linked"
+                rec.product_sync_message = "Linked to Odoo product: %s" % rec.product_id.display_name
+                continue
+
+            existing = Product.search([("default_code", "=", rec.code)], limit=1) if rec.code else False
+            if existing:
+                rec.product_sync_status = "ready_to_link"
+                rec.product_sync_message = (
+                    "An existing Odoo product with this code is available and can be linked: %s"
+                    % existing.display_name
+                )
+                continue
+
+            if missing_columns:
+                rec.product_sync_status = "blocked"
+                rec.product_sync_message = (
+                    "Cannot safely create an Odoo product because product_template has required "
+                    "database columns that are not loaded as ORM fields: %s."
+                    % ", ".join(missing_columns)
+                )
+                continue
+
+            rec.product_sync_status = "ready_to_create"
+            rec.product_sync_message = "Ready to create a linked Odoo product through the ORM."
 
     @api.constrains("code")
     def _check_code(self):

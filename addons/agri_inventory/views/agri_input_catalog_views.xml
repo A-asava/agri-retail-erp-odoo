@@ -121,6 +121,7 @@
                 <field name="sale_ok"/>
                 <field name="inventory_tracking"/>
                 <field name="has_odoo_product"/>
+                <field name="product_sync_status"/>
                 <field name="active"/>
             </list>
         </field>
@@ -131,6 +132,11 @@
         <field name="model">agri.input.product</field>
         <field name="arch" type="xml">
             <form string="Input Product">
+                <header>
+                    <button name="action_create_odoo_product" type="object" string="Sync Odoo Product" class="btn-primary"/>
+                    <button name="action_archive_product" type="object" string="Archive"/>
+                    <button name="action_reactivate_product" type="object" string="Reactivate"/>
+                </header>
                 <sheet>
                     <group>
                         <group string="Catalog Identity">
@@ -144,6 +150,8 @@
                         <group string="Odoo Product Link">
                             <field name="product_id"/>
                             <field name="has_odoo_product" readonly="1"/>
+                            <field name="product_sync_status" readonly="1"/>
+                            <field name="product_sync_message" readonly="1"/>
                         </group>
                     </group>
 

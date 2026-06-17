@@ -2,28 +2,28 @@
 
 ## Current phase
 
-Milestone 10D: accounting integration foundation.
+Milestone 10E: demo access and login matrix foundation.
 
 ## Current decision
 
-The project now has a validated persona-workspace baseline on `main`. The next production-readiness step is to move mobile-money handling beyond manual reference tracking by adding provider configuration and gateway-event staging while still avoiding untested live external API calls.
+The project now has a validated accounting foundation on `main`. The next readiness gap is demo access: the system needs a documented login matrix and a safe way to create local demo users without fragile XML-created `res.users` records.
 
 ## Reason
 
-Live M-Pesa and Airtel Money integrations require provider credentials, public callback URLs, webhook controllers, idempotency controls, retry handling, provider logs, and reconciliation workflows. Before adding real HTTP calls, the ERP needs safe internal provider and callback-event models that can normalize, stage, match, and process gateway events without duplicating payments.
+Persona workspaces already exist, but scoped workspace domains only become fully demonstrable when local users are linked to duka, region, and field-agent records. Because Odoo user creation can create or link `res.partner` records, demo accounts must be created through controlled ORM logic rather than blind XML fixtures.
 
 ## Current coding target
 
-1. Add payment provider configuration records.
-2. Add gateway event staging records.
-3. Extend mobile payments with provider configuration, gateway event, source, and idempotency metadata.
-4. Add gateway event processing and existing-payment matching.
-5. Add sandbox provider demo records for M-Pesa and Airtel Money.
-6. Add provider and gateway-event views and menus.
-7. Add tests for provider readiness, gateway processing, matching, and normalization.
-8. Update README, mobile-money plan, implementation roadmap, and project status.
-9. Run module update and combined custom test suite.
-10. Commit and merge the milestone after validation.
+1. Add a demo access addon.
+2. Add a demo user profile model.
+3. Register demo login profiles for all major personas.
+4. Map profiles to workspace personas and security groups.
+5. Add controlled ORM user creation/update action.
+6. Link scoped users to demo dukas, regions, or field-agent records where applicable.
+7. Add admin menu for demo profile review.
+8. Add tests for profile registration, group mapping, admin implied groups, and local demo user creation.
+9. Update README, role documentation, testing strategy, and Milestone 10 roadmap.
+10. Run module update and combined custom test suite before merge.
 
 ## Checkpoint 1 - Bootstrap Baseline Complete
 
@@ -785,7 +785,45 @@ Validation Required After Applying Drop-In Zip:
 - python3 -m compileall addons
 - ./scripts/update_modules.sh
 - ./scripts/test_modules.sh agri_accounting
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access
 
 Git:
 - Pending local validation and commit.
+
+
+## Milestone 10E - Demo Access and Login Matrix Foundation
+
+Status: Ready for local validation after applying the drop-in package.
+
+Scope:
+- Added new `agri_demo_access` addon.
+- Added `agri.demo.user.profile` model for demo login profiles.
+- Registered nine demo profiles:
+  - Agri Administrator
+  - Western Operations Manager
+  - Kakamega Duka Manager
+  - Bungoma Duka Manager
+  - Kakamega Field Agent
+  - Inventory Officer
+  - Finance Officer
+  - Kakamega POS Cashier
+  - Reporting User
+- Added controlled Create or Update Demo User action.
+- Added optional operational scope linkage for regions, dukas, and field agents.
+- Added partner-default safety handling for accounting-related partner fields.
+- Added Workspace Administration menu for Demo User Profiles.
+- Updated Agri Administrator implied groups so the admin role covers the broader functional profile.
+- Added tests for demo profiles, group mapping, admin group inheritance, and local user provisioning.
+- Updated README, user-role documentation, testing strategy, and Milestone 10 plan.
+
+Design Decision:
+- Demo users are not automatically created as XML `res.users` records.
+- Reason: Odoo users can create or link partners, and this project has already encountered accounting-related partner schema constraints.
+- The safer approach is a profile registry plus an administrator-triggered ORM action.
+
+Validation required:
+- bash scripts/scaffold_check.sh
+- python3 -m compileall addons
+- ./scripts/update_modules.sh
+- ./scripts/test_modules.sh agri_demo_access
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_demo_access

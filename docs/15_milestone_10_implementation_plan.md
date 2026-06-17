@@ -212,7 +212,7 @@ Run after each implementation sub-milestone:
 
     python3 -m compileall addons
     ./scripts/update_modules.sh
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_demo_access
 
 Run targeted tests when a specific module changes:
 
@@ -276,7 +276,7 @@ Validation required:
 - `python3 -m compileall addons`
 - `./scripts/update_modules.sh`
 - `./scripts/test_modules.sh agri_payments`
-- `./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting`
+- `./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_demo_access`
 
 Out of scope:
 
@@ -318,4 +318,37 @@ Validation commands:
     python3 -m compileall addons
     ./scripts/update_modules.sh
     ./scripts/test_modules.sh agri_accounting
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_demo_access
+
+
+## Milestone 10E - Demo access and login matrix foundation
+
+Goal:
+
+Convert the proposed demo user list into a safe, tested demo-access implementation.
+
+Implemented deliverables:
+
+- New `agri_demo_access` addon.
+- `agri.demo.user.profile` model.
+- Nine demo login profiles.
+- Mapping from profiles to workspace personas and security groups.
+- Controlled local demo user creation/update action.
+- Scope linkage to demo regions, dukas, and field agents.
+- Admin UI under Workspace Administration.
+- Tests for profile registration, group mapping, admin inheritance, and user provisioning.
+
+Out of scope:
+
+- Production identity management.
+- SSO.
+- Strict global record rules.
+- Automatic demo users in production.
+
+Validation commands:
+
+    bash scripts/scaffold_check.sh
+    python3 -m compileall addons
+    ./scripts/update_modules.sh
+    ./scripts/test_modules.sh agri_demo_access
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_demo_access

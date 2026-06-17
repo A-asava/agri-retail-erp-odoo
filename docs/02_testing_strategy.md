@@ -106,7 +106,7 @@ Run one module test suite:
 Run the full custom suite:
 
 ```
-./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_demo_access
 ```
 
 Internally, the test script runs Odoo with:
@@ -126,7 +126,7 @@ GitHub Actions validates the project in three layers:
 The Odoo CI job runs the same command used locally:
 
 ```
-./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_demo_access
 ```
 
 The CI workflow also runs:
@@ -171,3 +171,13 @@ A module is test-complete when:
 * The full custom suite can pass after the module is changed.
 * The test run is documented in `PROJECT_STATUS.md`.
 
+
+
+## Milestone 10E demo access tests
+
+The custom suite now includes `agri_demo_access`. Targeted tests validate the demo login profile registry, group mapping, admin group inheritance, and controlled local user provisioning.
+
+Run:
+
+    ./scripts/test_modules.sh agri_demo_access
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_demo_access

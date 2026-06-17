@@ -95,7 +95,7 @@ The project includes targeted module tests and a combined custom suite.
 
 Run all custom tests:
 
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access
 
 Run reporting and acceptance tests:
 
@@ -177,7 +177,7 @@ Before presenting:
 
     git status --short
     ./scripts/update_modules.sh
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access
 
 Expected result:
 
@@ -189,3 +189,8 @@ Expected result:
 ## Accounting foundation talking point
 
 The accounting work is intentionally staged. The project does not immediately create posted journal entries because formal accounting needs chart-of-accounts and journal configuration. Instead, Milestone 10D adds accounting bridge events, linking sale orders and reconciled mobile payments to finance-review records with idempotency protection. This shows production-style caution: operational records are connected to accounting workflows without unsafe or premature statutory postings.
+
+
+## Milestone 10E portfolio note - demo access readiness
+
+The project now includes a formal demo login matrix through `agri_demo_access`. This helps reviewers see who uses the system and how each role maps to a workspace. It also demonstrates disciplined engineering: demo users are not blindly seeded with XML. They are prepared through a controlled ORM action because Odoo users depend on partner records and partner/accounting constraints can vary by database.

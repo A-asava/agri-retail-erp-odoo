@@ -203,7 +203,7 @@ Run one module test suite:
 Run the full custom suite:
 
 ```
-./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access
 ```
 
 Expected result: all validation commands return exit code 0.
@@ -219,7 +219,7 @@ GitHub Actions validates the project in three layers:
 The CI Odoo job starts PostgreSQL, initializes an Odoo database, updates the custom modules, and runs:
 
 ```
-./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access
 ```
 
 This means CI validates behavior, not only file structure or Python syntax.
@@ -319,3 +319,16 @@ scripts/
 
 The project is in production-readiness hardening. Milestone 10D adds an accounting foundation through accounting readiness profiles and bridge events that prepare sale orders and reconciled mobile payments for future formal Odoo postings.
 
+
+
+## Demo access and login matrix
+
+Milestone 10E adds `agri_demo_access`, a demo access foundation for local interview/demo readiness.
+
+The module registers demo user profiles for administrator, operations, duka manager, field agent, inventory, finance, POS cashier, and reporting personas. It deliberately avoids automatic XML-created `res.users` records. Instead, an administrator can review the profile matrix and use a controlled Create or Update Demo User action to prepare local demo accounts.
+
+This design keeps the project honest: it proves the role and login plan while avoiding fragile production-style identity assumptions or partner/accounting schema side effects.
+
+Full validation now includes:
+
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_demo_access

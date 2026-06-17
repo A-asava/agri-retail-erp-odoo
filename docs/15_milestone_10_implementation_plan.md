@@ -1,0 +1,226 @@
+# Milestone 10 Implementation Plan
+
+## Purpose
+
+Milestone 10 moves the project from validated review-remediation baseline into production-readiness hardening.
+
+This milestone exists because the project now has a strong core, but the next professional questions are clear:
+
+- Who are the actual users?
+- What does each user see?
+- How does money become formal accounting?
+- How will M-Pesa and Airtel Money connect?
+- How will the Odoo frontend/POS experience become polished?
+
+## Milestone 10 theme
+
+Production-readiness foundation.
+
+## Current baseline before Milestone 10
+
+The current baseline includes:
+
+- Validated custom Odoo module suite.
+- End-to-end acceptance test.
+- CI-backed module update and test suite.
+- Payment and credit operational workflow.
+- POS backend awareness.
+- Reporting snapshots and drill-downs.
+- Product sync safety and visibility.
+
+## Milestone 10A - Planning and documentation pack
+
+Status:
+
+- Ready for implementation.
+
+Scope:
+
+- Add production-readiness gap analysis.
+- Add user roles and persona views plan.
+- Add mobile-money integration plan.
+- Add accounting integration plan.
+- Add Odoo frontend/OWL/POS plan.
+- Update README documentation list.
+- Update project status.
+
+Deliverables:
+
+- `docs/10_production_readiness_gap_analysis.md`
+- `docs/11_user_roles_and_persona_views.md`
+- `docs/12_mobile_money_integration_plan.md`
+- `docs/13_accounting_integration_plan.md`
+- `docs/14_odoo_frontend_owl_pos_plan.md`
+- `docs/15_milestone_10_implementation_plan.md`
+
+Validation:
+
+- Documentation review.
+- No code behavior change.
+- Optional compile check remains safe.
+
+## Milestone 10B - Demo users, roles, and scoped views
+
+Goal:
+
+Create a realistic user layer for demonstrations and future production hardening.
+
+Deliverables:
+
+- Demo user data file.
+- Role/group assignment data.
+- Role-specific menu actions.
+- Duka manager workspace.
+- Field agent workspace.
+- Finance officer workspace.
+- Inventory officer workspace.
+- Operations manager workspace.
+- Record-rule plan implementation.
+- Tests for access and visibility.
+
+Acceptance criteria:
+
+- Demo users can log in.
+- Each role sees relevant menus.
+- Restricted users cannot access unrelated records.
+- Combined custom suite passes.
+
+## Milestone 10C - Accounting integration foundation
+
+Goal:
+
+Connect operational finance to formal Odoo accounting in a controlled way.
+
+Deliverables:
+
+- Accounting policy document finalized.
+- Journals for cash, M-Pesa, Airtel, credit receivables.
+- Account mapping approach.
+- Sale-to-invoice or sale-to-account-move workflow.
+- Mobile payment posting workflow.
+- Credit ledger to receivable linkage.
+- Tests for supported payment modes.
+
+Acceptance criteria:
+
+- Cash, mobile, credit, and mixed sales have documented accounting behavior.
+- Reconciled mobile payments can create accounting records.
+- Duplicate posting is blocked.
+- Accounting records link back to operational records.
+
+## Milestone 10D - Mobile-money provider abstraction
+
+Goal:
+
+Prepare the system for M-Pesa and Airtel Money integration without hardcoding provider behavior into business logic.
+
+Deliverables:
+
+- Payment provider model.
+- Provider transaction log model.
+- Callback event model.
+- Manual provider adapter for tests.
+- M-Pesa sandbox adapter plan or first implementation.
+- Airtel Money sandbox adapter plan or first implementation.
+- Callback controller skeleton.
+- Idempotency handling.
+- Tests for callbacks and duplicate events.
+
+Acceptance criteria:
+
+- Provider integration has a stable internal interface.
+- Duplicate callbacks cannot create duplicate payment effects.
+- Failed provider events are visible for finance review.
+
+## Milestone 10E - POS/OWL frontend professionalization
+
+Goal:
+
+Move from POS backend awareness and frontend contract assets to a practical cashier-facing POS experience.
+
+Deliverables:
+
+- POS context badge component.
+- Farmer selector plan or first implementation.
+- Duka context guard.
+- Mobile reference capture widget.
+- Stock warning widget.
+- Credit warning widget.
+- POS walkthrough in demo script.
+- Asset and backend/frontend contract tests.
+
+Acceptance criteria:
+
+- Cashier can see farmer, duka, and payment context.
+- Mobile reference requirements are visible.
+- Stock and credit warnings are visible.
+- Backend remains final authority for validation.
+
+## Milestone 10F - Production deployment and monitoring plan
+
+Goal:
+
+Document what is required to run the project outside the developer laptop.
+
+Deliverables:
+
+- Deployment guide.
+- Environment/secrets policy.
+- Backup and restore guide.
+- SSL/reverse proxy plan.
+- Log retention plan.
+- Monitoring checklist.
+- Production readiness checklist.
+
+Acceptance criteria:
+
+- A reviewer can understand what remains before production.
+- No secrets are committed.
+- Operational risks are documented.
+
+## Recommended branch strategy
+
+Use one branch per sub-milestone:
+
+- `milestone-10a-production-readiness-docs`
+- `milestone-10b-users-roles-views`
+- `milestone-10c-accounting-foundation`
+- `milestone-10d-mobile-money-provider-layer`
+- `milestone-10e-pos-owl-frontend`
+- `milestone-10f-production-deployment-plan`
+
+## Validation commands
+
+Run after each implementation sub-milestone:
+
+    python3 -m compileall addons
+    ./scripts/update_modules.sh
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+
+Run targeted tests when a specific module changes:
+
+    ./scripts/test_modules.sh agri_core
+    ./scripts/test_modules.sh agri_inventory
+    ./scripts/test_modules.sh agri_sales
+    ./scripts/test_modules.sh agri_payments
+    ./scripts/test_modules.sh agri_pos
+    ./scripts/test_modules.sh agri_reports
+
+## Interview defense for this milestone
+
+If asked why the project does not yet have full M-Pesa, Airtel, accounting, and OWL frontend, answer:
+
+The project already has a validated operational ERP foundation. I intentionally built and tested the core business workflow before integrating external payment APIs, formal accounting postings, and custom POS frontend work. Milestone 10 is the productionization phase: users and views first, then accounting, then provider integration, then frontend professionalization. That sequence reduces risk because each later integration connects to stable internal models.
+
+## Definition of done for Milestone 10
+
+Milestone 10 is complete when:
+
+- Demo users and role-specific workflows are implemented.
+- Record rules are tested.
+- Accounting integration foundation is working and tested.
+- Mobile-money provider abstraction exists.
+- POS frontend has practical cashier-facing agri context.
+- Production deployment requirements are documented.
+- Full custom suite passes.
+- README and PROJECT_STATUS reflect the new baseline.

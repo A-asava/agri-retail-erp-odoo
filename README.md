@@ -206,6 +206,19 @@ The current validated mainline includes:
 * demo script and reporting demo data
 * portfolio-ready README and case study documentation
 
+## Production-readiness roadmap
+
+The validated v0.9.0 baseline is intentionally honest about what remains before production use. The next implementation roadmap is documented in:
+
+- `docs/10_production_readiness_gap_analysis.md`
+- `docs/11_user_roles_and_persona_views.md`
+- `docs/12_mobile_money_integration_plan.md`
+- `docs/13_accounting_integration_plan.md`
+- `docs/14_odoo_frontend_owl_pos_plan.md`
+- `docs/15_milestone_10_implementation_plan.md`
+
+These documents capture the next professional hardening areas: role-based users and scoped views, formal accounting integration, live M-Pesa/Airtel Money provider architecture, deeper Odoo OWL/POS frontend work, and production deployment readiness.
+
 ## Engineering highlights
 
 * Domain-driven Odoo model design.
@@ -257,6 +270,12 @@ docs/
   07_demo_script.md
   08_definition_of_done.md
   09_portfolio_case_study_template.md
+  10_production_readiness_gap_analysis.md
+  11_user_roles_and_persona_views.md
+  12_mobile_money_integration_plan.md
+  13_accounting_integration_plan.md
+  14_odoo_frontend_owl_pos_plan.md
+  15_milestone_10_implementation_plan.md
 
 scripts/
   update_modules.sh
@@ -267,5 +286,5 @@ scripts/
 
 ## Status
 
-The project is in external review remediation hardening. The current milestone addresses review feedback by strengthening CI, replacing POS placeholder frontend assets, and surfacing Odoo product synchronization readiness directly in the catalog workflow.
+The project has completed the v0.9.0 review-remediation baseline and is entering Milestone 10 production-readiness planning. The next work focuses on role-based users and scoped views, accounting integration, mobile-money provider architecture, Odoo OWL/POS frontend professionalization, and production deployment readiness.
 

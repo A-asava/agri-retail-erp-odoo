@@ -2,30 +2,32 @@
 
 ## Current phase
 
-Milestone 9A: external review remediation.
+Milestone 10A: production readiness planning and implementation roadmap.
 
 ## Current decision
 
-The project has a validated demo-acceptance baseline on `main`. The current remediation branch addresses external review feedback by strengthening real CI validation, replacing POS placeholder frontend assets, and making Odoo product synchronization readiness more visible in the input catalog.
+The project has a validated v0.9.0 review-remediation baseline on `main`. The next phase is production-readiness hardening: users and scoped views, formal accounting integration, mobile-money provider architecture, Odoo OWL/POS frontend professionalization, and production deployment readiness.
 
 ## Reason
 
-External review confirmed that the project is strong and purpose-built, but raised three practical improvement areas:
+External review remediation is complete. The next professional questions are now clear and should be handled deliberately:
 
-* CI should run the real Docker-backed Odoo test suite, not only scaffold and syntax checks.
-* POS frontend assets should not remain as placeholder files.
-* Product-template/Odoo product integration should be surfaced more directly in the UI, not only explained as a limitation.
+* Who are the real Odoo login users, and what should each role see?
+* How should operational payments and credit become formal accounting records?
+* How should M-Pesa and Airtel Money connect without destabilizing payment logic?
+* How should the POS and Odoo frontend move from backend-aware views to a polished user experience?
+* What remains before production deployment?
 
 ## Current coding target
 
-1. Strengthen GitHub Actions CI.
-2. Replace POS placeholder static assets with real frontend contract assets.
-3. Add POS asset-contract tests.
-4. Surface agri input product sync status in the model and UI.
-5. Add product sync readiness tests.
-6. Update documentation to reflect real CI and remediation work.
-7. Run full module update and combined custom test suite.
-8. Commit Milestone 9A and merge after validation.
+1. Add production-readiness gap analysis.
+2. Add user roles and persona-specific views plan.
+3. Add mobile-money integration plan for M-Pesa and Airtel Money provider architecture.
+4. Add accounting integration plan for journals, receivables, invoices/account moves, and OCA evaluation.
+5. Add Odoo frontend, OWL, and POS professionalization plan.
+6. Add Milestone 10 implementation plan.
+7. Update README documentation index and status.
+8. Validate documentation package and commit Milestone 10A.
 
 ## Checkpoint 1 - Bootstrap Baseline Complete
 
@@ -652,5 +654,29 @@ Validation:
 
 Git:
 
-* Pending commit after final validation.
+* Commit: 4d689fe Address review feedback on CI POS and product sync
+* Merge: c96b012 Merge review remediation milestone
 
+## Milestone 10A - Production Readiness Planning Pack
+
+Status: Ready for Validation
+
+Scope:
+
+* Added production-readiness gap analysis for live mobile money, role-based users, OWL/POS frontend work, accounting, deployment, security, and observability.
+* Added user roles and persona-specific views plan covering administrators, operations managers, duka managers, field agents, inventory officers, finance officers, POS cashiers, and reporting users.
+* Added mobile-money integration plan for a provider abstraction layer, M-Pesa and Airtel Money adapters, callback handling, idempotency, transaction logs, and reconciliation dashboards.
+* Added accounting integration plan distinguishing operational finance from formal accounting and defining a staged path toward journals, invoices/account moves, receivables, mobile-payment postings, and OCA accounting evaluation.
+* Added Odoo frontend, OWL, and POS professionalization plan for role workspaces, cashier context, farmer selection, duka guard, mobile-reference capture, stock warnings, and credit warnings.
+* Added Milestone 10 implementation plan with sub-milestones for users/views, accounting, mobile money, POS/OWL frontend, and production deployment.
+* Updated README documentation index and status to reflect the v0.9.0 baseline and the Milestone 10 roadmap.
+
+Validation Required:
+
+* python3 -m compileall addons
+* ./scripts/update_modules.sh
+* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+
+Git:
+
+* Pending commit after validation.

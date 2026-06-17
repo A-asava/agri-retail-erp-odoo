@@ -25,7 +25,7 @@ class TestAgriAccountingEngine(TransactionCase):
         self.assertIn("sandbox", (evaluation.next_step or "").lower())
 
     def test_evaluation_rejects_adoption_when_items_are_not_checked(self):
-        candidate = self.env.ref("agri_accounting_engine.agri_accounting_engine_native_account_move")
+        candidate = self.env.ref("agri_accounting_engine.agri_accounting_engine_oca")
         evaluation = self.env["agri.accounting.engine.evaluation"].create({
             "candidate_id": candidate.id,
             "company_id": self.env.company.id,
@@ -60,7 +60,7 @@ class TestAgriAccountingEngine(TransactionCase):
         self.assertGreaterEqual(evaluation.readiness_score, 10)
 
     def test_evaluation_blocks_shortlist_when_any_item_failed(self):
-        candidate = self.env.ref("agri_accounting_engine.agri_accounting_engine_native_account_move")
+        candidate = self.env.ref("agri_accounting_engine.agri_accounting_engine_oca")
         evaluation = self.env["agri.accounting.engine.evaluation"].create({
             "candidate_id": candidate.id,
             "company_id": self.env.company.id,

@@ -1,0 +1,36 @@
+<odoo>
+    <record id="action_agri_accounting_native_ready_plans" model="ir.actions.act_window">
+        <field name="name">Native Move Ready Plans</field>
+        <field name="res_model">agri.accounting.posting.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'ready_for_posting'), ('account_move_id', '=', False)]</field>
+        <field name="context">{'search_default_ready': 1}</field>
+    </record>
+
+    <record id="action_agri_accounting_native_posted_plans" model="ir.actions.act_window">
+        <field name="name">Native Posted Plans</field>
+        <field name="res_model">agri.accounting.posting.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'posted'), ('account_move_id', '!=', False)]</field>
+    </record>
+
+    <menuitem id="menu_agri_accounting_native_move"
+              name="Native account.move Posting"
+              parent="agri_accounting_posting.menu_agri_accounting_posting"
+              sequence="30"
+              groups="agri_core.group_agri_finance_officer,agri_core.group_agri_operations_manager,agri_core.group_agri_admin"/>
+
+    <menuitem id="menu_agri_accounting_native_ready_plans"
+              name="Ready Plans"
+              parent="menu_agri_accounting_native_move"
+              action="action_agri_accounting_native_ready_plans"
+              sequence="10"
+              groups="agri_core.group_agri_finance_officer,agri_core.group_agri_operations_manager,agri_core.group_agri_admin"/>
+
+    <menuitem id="menu_agri_accounting_native_posted_plans"
+              name="Posted Plans"
+              parent="menu_agri_accounting_native_move"
+              action="action_agri_accounting_native_posted_plans"
+              sequence="20"
+              groups="agri_core.group_agri_finance_officer,agri_core.group_agri_operations_manager,agri_core.group_agri_admin"/>
+</odoo>

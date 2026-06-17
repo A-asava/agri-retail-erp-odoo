@@ -2,24 +2,24 @@
 
 ## Current phase
 
-Milestone 10F: accounting engine evaluation and adapter readiness.
+Milestone 10H: selected native account.move accounting engine and controlled posting bridge.
 
 ## Current decision
 
-The project now evaluates accounting engines explicitly instead of hard-wiring the agri workflow to Cybrosys, OCA, Enterprise Accounting, or native account.move posting before validation.
+The project has selected the Native account.move Bridge as the correct engine for the main accounting baseline. Cybrosys Full Accounting Kit and OCA accounting modules remain evaluated candidates for future sandbox testing, but they are not hard dependencies in the production-style baseline.
 
 ## Reason
 
-Formal accounting is high-impact and high-risk. A serious ERP implementation must validate licensing, install safety, security, reporting, upgrade path, and posting behavior before choosing an accounting engine.
+The safest professional sequence is to finish the internal accounting bridge first, use Odoo's native account.move engine for controlled formal posting, and only then evaluate external accounting kits in isolated branches. This avoids locking the agri workflow to a third-party dependency before licensing, upgrade, security, and workflow behavior are proven.
 
 ## Current coding target
 
-1. Add an accounting engine evaluation addon.
-2. Register candidate engines: Odoo Enterprise, OCA, Cybrosys Full Accounting Kit, and native account.move bridge.
-3. Add evaluation matrix fields for install, licensing, security, reporting, upgrade, and posting workflow checks.
-4. Add adapter profiles that keep formal posting guarded.
-5. Add demo records and tests.
-6. Update README, accounting plan, testing strategy, portfolio notes, and Milestone 10 roadmap.
+1. Add a native account.move posting adapter addon.
+2. Mark Native account.move Bridge as the selected accounting engine for the baseline.
+3. Keep formal posting guarded by rule, adapter, company, account, and journal checks.
+4. Allow approved posting plans to create real account.move records.
+5. Preserve idempotency and link moves back to posting plans and bridge events.
+6. Update accounting documentation before moving to POS frontend professionalization.
 
 ## Checkpoint 1 - Bootstrap Baseline Complete
 
@@ -886,3 +886,24 @@ Validation required:
 - ./scripts/update_modules.sh
 - ./scripts/test_modules.sh agri_accounting_posting
 - ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting
+## Milestone 10H - Selected Native account.move Accounting Engine
+
+Status: In Progress
+
+Scope:
+
+* Add `agri_accounting_native_move`.
+* Select Native account.move Bridge as the baseline accounting engine.
+* Keep Cybrosys Full Accounting Kit and OCA accounting modules as sandbox candidates only.
+* Add guarded posting from approved posting plans to real `account.move` records.
+* Link generated account moves back to posting plans and accounting bridge events.
+* Add tests for guarded default behavior, blocked posting, successful posting, and idempotency.
+
+Validation target:
+
+* `bash scripts/scaffold_check.sh`
+* `python3 -m compileall addons`
+* `./scripts/update_modules.sh`
+* `./scripts/test_modules.sh agri_accounting_native_move`
+* `./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move`
+

@@ -1,0 +1,26 @@
+<odoo noupdate="1">
+    <record id="agri_accounting_engine_eval_native_selected" model="agri.accounting.engine.evaluation">
+        <field name="candidate_id" ref="agri_accounting_engine.agri_accounting_engine_native_account_move"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="evaluation_stage">adopted</field>
+        <field name="installation_result">pass</field>
+        <field name="license_result">pass</field>
+        <field name="security_result">pass</field>
+        <field name="posting_workflow_result">pass</field>
+        <field name="reporting_result">warning</field>
+        <field name="upgrade_result">pass</field>
+        <field name="decision_summary">Native account.move Bridge selected as the controlled internal accounting engine for this portfolio baseline. Cybrosys and OCA remain external candidates for future sandbox evaluation.</field>
+        <field name="next_step">Map real journals and accounts, then enable guarded posting rules only after finance review.</field>
+    </record>
+
+    <record id="agri_accounting_adapter_native_selected" model="agri.accounting.adapter.profile">
+        <field name="name">Native account.move Bridge - Selected Engine</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="candidate_id" ref="agri_accounting_engine.agri_accounting_engine_native_account_move"/>
+        <field name="evaluation_id" ref="agri_accounting_native_move.agri_accounting_engine_eval_native_selected"/>
+        <field name="accounting_config_id" ref="agri_accounting.agri_accounting_config_demo"/>
+        <field name="posting_mode">formal_account_move</field>
+        <field name="allow_formal_posting">0</field>
+        <field name="notes">Selected engine profile. Formal posting remains blocked until live journals/accounts are mapped and the guardrail is enabled.</field>
+    </record>
+</odoo>

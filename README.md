@@ -8,7 +8,7 @@ This project demonstrates how Odoo can be extended into a domain-specific platfo
 
 The goal is to model a realistic rural retail workflow where farmers buy agricultural inputs through local dukas and field teams. The system connects operational records across the full chain:
 
-Core -> Inventory -> Product Catalog -> Sales -> Payments and Credit -> Payment Gateway Foundation -> POS -> Reports -> Workspaces -> Accounting Engine Evaluation -> Posting Readiness
+Core -> Inventory -> Product Catalog -> Sales -> Payments and Credit -> Payment Gateway Foundation -> POS -> Reports -> Workspaces -> Accounting Engine Evaluation -> Posting Readiness -> Native account.move Posting
 
 The implementation is designed as a portfolio-grade engineering project, with modular Odoo addons, business constraints, demo data, automated tests, end-to-end acceptance coverage, CI validation, and persona-specific workspace navigation.
 
@@ -128,6 +128,21 @@ Covers:
 * dry-run account.move value generation without creating statutory entries yet
 * finance review queues for blocked and ready posting plans
 * formal posting guardrails before future account.move creation
+
+
+### agri_accounting_native_move
+
+Selected native accounting-engine posting module.
+
+Covers:
+
+* Native account.move Bridge selected as the controlled accounting engine for the main baseline
+* Cybrosys and OCA retained as future sandbox candidates, not hard dependencies
+* guarded account.move creation from approved posting plans
+* partner-aware debit and credit line preparation
+* idempotent posting behavior once a move exists
+* links from posting plan and accounting bridge event to the created account move
+* finance review menus for ready and posted native plans
 
 ### agri_pos
 

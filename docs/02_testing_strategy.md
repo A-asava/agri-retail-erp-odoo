@@ -212,3 +212,16 @@ Required coverage:
 - posting-plan creation is idempotent;
 - auto-posting cannot be enabled without complete mappings;
 - no `account.move` is created by this milestone.
+
+## Milestone 10H Native Move Posting Tests
+
+The `agri_accounting_native_move` addon must be validated on its own and inside the full custom suite.
+
+Required commands:
+
+```bash
+./scripts/test_modules.sh agri_accounting_native_move
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move
+```
+
+The tests must prove that native posting is guarded by default, blocked when mappings are incomplete, creates a posted `account.move` only when the adapter and rule are ready, and does not create duplicate moves.

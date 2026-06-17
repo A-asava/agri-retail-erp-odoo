@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Milestone 10C: mobile money provider and gateway-event foundation.
+Milestone 10D: accounting integration foundation.
 
 ## Current decision
 
@@ -724,7 +724,7 @@ Git:
 
 ## Milestone 10C - Mobile Money Provider and Gateway-Event Foundation
 
-Status: Ready for local validation
+Status: Complete
 
 Scope:
 - Added `agri.payment.provider.config` for M-Pesa, Airtel Money, bank, and other provider configurations.
@@ -746,11 +746,46 @@ Design Decision:
 - Reason: production API calls require credentials, public callback URLs, controller routing, provider approval, secret storage, retry handling, and reconciliation monitoring.
 - This milestone adds the safe internal integration foundation first, so future HTTP adapters can plug into tested provider/event/payment models.
 
+Validation:
+- python3 -m compileall addons returned 0.
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_payments returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces returned 0.
+
+Git:
+- Commit: 265eae6 Add mobile money provider gateway foundation
+- Merge commit: b4b5104 Merge mobile money gateway foundation milestone
+
+## Milestone 10D - Accounting Integration Foundation
+
+Status: Ready for local validation
+
+Scope:
+- Added new `agri_accounting` addon.
+- Added `agri.accounting.config` for company-level accounting readiness profiles.
+- Added fields for credit receivable, agri revenue, cash, M-Pesa, Airtel Money, and credit journal mapping.
+- Added computed readiness state and readiness message so incomplete accounting setup is visible before posting.
+- Added `agri.accounting.event` as a safe bridge event model between operational records and future formal Odoo accounting entries.
+- Added sale-order accounting bridge event creation for invoice-candidate tracking.
+- Added reconciled mobile-payment accounting bridge event creation for payment-reconciliation tracking.
+- Added idempotency keys to prevent duplicate bridge events from repeated actions.
+- Added accounting configuration and bridge-event menus under the Agri Retail ERP menu.
+- Added demo accounting readiness profile without fragile chart-of-accounts assumptions.
+- Added tests for configuration readiness, demo config availability, sale-order bridge event idempotency, reconciled-payment bridge events, and draft-payment blocking.
+- Updated scripts and CI module lists to include `agri_accounting`.
+- Updated README and accounting/milestone documentation.
+
+Design Decision:
+- Formal `account.move` posting remains intentionally deferred.
+- Reason: production accounting requires confirmed chart-of-accounts mapping, tax policy, journal setup, invoicing policy, and review of OCA accounting modules before writing posted journal entries.
+- This milestone creates safe accounting bridge events first, so sale/payment effects are visible and testable without prematurely creating statutory accounting records.
+
 Validation Required After Applying Drop-In Zip:
+- bash scripts/scaffold_check.sh
 - python3 -m compileall addons
 - ./scripts/update_modules.sh
-- ./scripts/test_modules.sh agri_payments
-- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
+- ./scripts/test_modules.sh agri_accounting
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting
 
 Git:
 - Pending local validation and commit.

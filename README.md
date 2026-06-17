@@ -85,6 +85,21 @@ Covers:
 * repayment tracking
 * sale order payment status
 
+
+### agri_accounting
+
+Accounting foundation module.
+
+Covers:
+
+* accounting readiness configuration
+* credit receivable and revenue account mapping placeholders
+* cash, M-Pesa, Airtel Money, and credit journal mapping placeholders
+* accounting bridge events for sale orders
+* accounting bridge events for reconciled mobile payments
+* idempotency protection for repeated bridge-event creation
+* finance review queues before formal posting
+
 ### agri_pos
 
 POS readiness module.
@@ -188,7 +203,7 @@ Run one module test suite:
 Run the full custom suite:
 
 ```
-./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting
 ```
 
 Expected result: all validation commands return exit code 0.
@@ -204,7 +219,7 @@ GitHub Actions validates the project in three layers:
 The CI Odoo job starts PostgreSQL, initializes an Odoo database, updates the custom modules, and runs:
 
 ```
-./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting
 ```
 
 This means CI validates behavior, not only file structure or Python syntax.
@@ -241,6 +256,7 @@ The current validated mainline includes:
 * End-to-end acceptance test covering the full business flow.
 * Docker-backed GitHub Actions workflow for real Odoo module tests.
 * Mobile-money gateway-event staging with provider configuration and idempotency safeguards.
+* Accounting readiness profiles and bridge events for invoice/payment posting preparation.
 * Controlled product synchronization strategy to avoid unsafe product-template writes.
 * Product sync readiness is surfaced directly in the input product model and UI.
 * POS placeholder assets replaced with frontend contract helpers and QWeb / OWL-ready template structure.
@@ -272,6 +288,7 @@ addons/
   agri_pos/
   agri_reports/
   agri_workspaces/
+  agri_accounting/
 
 docs/
   00_project_charter.md
@@ -300,5 +317,5 @@ scripts/
 
 ## Status
 
-The project is in production-readiness hardening. Milestone 10A adds persona-specific workspace navigation and a workspace persona registry on top of the validated Odoo ERP baseline.
+The project is in production-readiness hardening. Milestone 10D adds an accounting foundation through accounting readiness profiles and bridge events that prepare sale orders and reconciled mobile payments for future formal Odoo postings.
 

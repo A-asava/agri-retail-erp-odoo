@@ -1,0 +1,21 @@
+<odoo>
+    <menuitem id="menu_agri_accounting"
+              name="Accounting Foundation"
+              parent="agri_core.menu_agri_root"
+              sequence="55"
+              groups="agri_core.group_agri_finance_officer,agri_core.group_agri_operations_manager,agri_core.group_agri_admin"/>
+
+    <menuitem id="menu_agri_accounting_events"
+              name="Bridge Events"
+              parent="menu_agri_accounting"
+              action="action_agri_accounting_event"
+              sequence="10"
+              groups="agri_core.group_agri_finance_officer,agri_core.group_agri_operations_manager,agri_core.group_agri_admin"/>
+
+    <menuitem id="menu_agri_accounting_config"
+              name="Configuration"
+              parent="menu_agri_accounting"
+              action="action_agri_accounting_config"
+              sequence="20"
+              groups="agri_core.group_agri_finance_officer,agri_core.group_agri_operations_manager,agri_core.group_agri_admin"/>
+</odoo>

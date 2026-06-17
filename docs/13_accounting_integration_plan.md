@@ -222,3 +222,31 @@ Accounting integration is complete when:
 - Tests prove all supported payment modes.
 - Reports can distinguish operational balance and accounting balance.
 - Documentation explains the accounting workflow clearly.
+
+
+## Milestone 10D implementation update - Accounting bridge foundation
+
+Milestone 10D introduces an internal accounting foundation without prematurely creating posted journal entries.
+
+Implemented components:
+
+- `agri.accounting.config` for company-level accounting readiness profiles.
+- `agri.accounting.event` for bridge events between operational records and formal accounting.
+- Sale-order bridge events for invoice-candidate tracking.
+- Reconciled mobile-payment bridge events for payment-reconciliation tracking.
+- Idempotency keys to prevent duplicate bridge events.
+- A demo accounting readiness profile that does not assume a chart of accounts is already configured.
+- Tests for config readiness, demo config availability, sale bridge events, payment bridge events, and draft-payment blocking.
+
+Current accounting status:
+
+- Operational finance is already represented through sale orders, mobile payments, and credit ledger entries.
+- Milestone 10D now adds a controlled bridge layer toward formal accounting.
+- Actual `account.move` posting remains deferred until chart-of-accounts, journals, tax treatment, and posting rules are explicitly configured.
+
+Next accounting milestone:
+
+- Add accounting configuration wizard or setup checklist.
+- Map real journals and accounts.
+- Decide whether to use native Odoo invoices, OCA accounting addons, or a controlled account-move generation workflow.
+- Add tests for invoice/account-move creation after accounting mapping is complete.

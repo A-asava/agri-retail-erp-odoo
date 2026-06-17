@@ -1,0 +1,8 @@
+<odoo>
+    <data noupdate="1">
+        <record id="agri_accounting_config_demo" model="agri.accounting.config">
+            <field name="name">Demo Accounting Readiness Profile</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+    </data>
+</odoo>

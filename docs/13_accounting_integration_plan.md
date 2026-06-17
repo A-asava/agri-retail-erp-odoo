@@ -290,3 +290,17 @@ Key additions:
 - Blocked-state visibility when mappings are incomplete.
 
 Formal posting remains deferred until chart-of-accounts, taxes, journals, adapter profile, and accounting-engine adoption are approved.
+
+## Selected Engine Decision - Native account.move Bridge
+
+The main baseline now uses Native account.move Bridge as the selected accounting engine. This decision keeps the system aligned with Odoo's native accounting objects while preserving the option to test Cybrosys Full Accounting Kit or OCA accounting modules later in isolated branches.
+
+The bridge sequence is:
+
+```text
+agri.accounting.event -> agri.accounting.posting.plan -> account.move
+```
+
+Formal posting is guarded. A plan must be ready, mapped, linked to the selected native adapter, and explicitly enabled through the posting rule before an account move can be created.
+
+Cybrosys remains a candidate, not a dependency. It should only be installed after a sandbox branch proves install safety, licensing suitability, upgrade path, and workflow compatibility.

@@ -132,3 +132,7 @@ python3 -m compileall addons
 ./scripts/test_modules.sh agri_accounting_posting
 ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting
 ```
+
+## Handoff to Milestone 10H
+
+Milestone 10H completes the bridge by selecting the Native account.move Bridge as the main baseline engine and adding guarded real account.move creation from approved posting plans. The dry-run values created in this milestone become the reviewable blueprint for the real move posted in the next layer.

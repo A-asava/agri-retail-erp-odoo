@@ -210,3 +210,9 @@ Interview framing:
 ## Accounting posting-readiness portfolio note
 
 Milestone 10G demonstrates disciplined accounting design. Instead of posting journal entries prematurely, the project creates a posting-rule and posting-plan layer that exposes journals, debit accounts, credit accounts, providers, amounts, and dry-run move values. This allows reviewers to see that formal posting has been designed carefully while protecting the system from unapproved statutory ledger changes.
+
+## Accounting Engine Selection Portfolio Note
+
+Native account.move Bridge selection demonstrates that the project does not blindly install third-party accounting kits. The system evaluates Cybrosys, OCA, Enterprise Accounting, and native account.move, then selects the native account.move path for the main baseline because it is controlled, testable, and already compatible with the Odoo accounting dependency.
+
+This is a strong interview point: external kits remain candidates, while the core agri workflow now has a validated bridge from operational events to real Odoo accounting moves.

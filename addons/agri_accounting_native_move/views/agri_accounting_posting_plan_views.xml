@@ -1,0 +1,39 @@
+<odoo>
+    <record id="view_agri_accounting_posting_plan_form_native_move" model="ir.ui.view">
+        <field name="name">agri.accounting.posting.plan.form.native.move</field>
+        <field name="model">agri.accounting.posting.plan</field>
+        <field name="inherit_id" ref="agri_accounting_posting.view_agri_accounting_posting_plan_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_generate_dry_run_values']" position="after">
+                <button name="action_post_native_account_move"
+                        type="object"
+                        string="Post Native Move"
+                        class="btn-primary"
+                        invisible="state != 'ready_for_posting' or account_move_id"/>
+                <button name="action_open_native_account_move"
+                        type="object"
+                        string="Open Accounting Move"
+                        invisible="not account_move_id"/>
+            </xpath>
+            <xpath expr="//group[@string='Amounts']" position="inside">
+                <field name="native_posting_ready" readonly="1"/>
+            </xpath>
+            <xpath expr="//page[@string='Processing Message']" position="after">
+                <page string="Native Posting">
+                    <field name="native_posting_message" nolabel="1" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_agri_accounting_posting_plan_list_native_move" model="ir.ui.view">
+        <field name="name">agri.accounting.posting.plan.list.native.move</field>
+        <field name="model">agri.accounting.posting.plan</field>
+        <field name="inherit_id" ref="agri_accounting_posting.view_agri_accounting_posting_plan_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='account_move_id']" position="after">
+                <field name="native_posting_ready" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

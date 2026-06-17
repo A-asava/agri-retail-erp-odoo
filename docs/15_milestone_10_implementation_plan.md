@@ -419,3 +419,46 @@ Validation commands:
     ./scripts/update_modules.sh
     ./scripts/test_modules.sh agri_accounting_posting
     ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting
+
+## Milestone 10H - Selected Native account.move Accounting Engine
+
+Goal:
+
+Finish the accounting bridge by selecting the native Odoo `account.move` path as the main baseline engine and adding guarded real move creation from approved posting plans.
+
+Decision:
+
+- Native account.move Bridge is selected for the main baseline.
+- Cybrosys Full Accounting Kit remains a shortlisted sandbox candidate.
+- OCA accounting modules remain a future community accounting/reporting candidate.
+- The project does not hard-wire any external kit before isolated validation.
+
+Implemented deliverables:
+
+- New `agri_accounting_native_move` addon.
+- Selected native engine evaluation record.
+- Guarded formal adapter profile.
+- `action_post_native_account_move()` on posting plans.
+- Company, account, journal, adapter, rule, amount, and idempotency guardrails.
+- Linking from posting plan and bridge event to the created account move.
+- Tests for blocked posting, successful posting, and duplicate prevention.
+
+Out of scope:
+
+- Cybrosys installation.
+- OCA installation.
+- Tax-specific invoice generation.
+- Automated global posting.
+- Statutory financial reports.
+
+Validation commands:
+
+    bash scripts/scaffold_check.sh
+    python3 -m compileall addons
+    ./scripts/update_modules.sh
+    ./scripts/test_modules.sh agri_accounting_native_move
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move
+
+Next milestone:
+
+After 10H is merged, move to POS frontend professionalization.

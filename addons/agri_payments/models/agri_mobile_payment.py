@@ -20,6 +20,29 @@ class AgriMobilePayment(models.Model):
         tracking=True,
     )
     reference = fields.Char(required=True, tracking=True, index=True)
+    provider_config_id = fields.Many2one(
+        "agri.payment.provider.config",
+        string="Provider Configuration",
+        ondelete="set null",
+        tracking=True,
+    )
+    gateway_event_id = fields.Many2one(
+        "agri.payment.gateway.event",
+        string="Gateway Event",
+        ondelete="set null",
+        readonly=True,
+    )
+    source = fields.Selection(
+        [
+            ("manual", "Manual Entry"),
+            ("gateway", "Gateway Callback"),
+            ("import", "Statement Import"),
+        ],
+        required=True,
+        default="manual",
+        tracking=True,
+    )
+    idempotency_key = fields.Char(index=True, readonly=True)
     farmer_id = fields.Many2one("agri.farmer", required=True, ondelete="restrict", tracking=True)
     sale_order_id = fields.Many2one("sale.order", string="Sale Order", ondelete="set null", tracking=True)
     sale_order_state = fields.Selection(related="sale_order_id.state", store=True, readonly=True)
@@ -61,6 +84,11 @@ class AgriMobilePayment(models.Model):
             "unique(provider, reference)",
             "Mobile payment reference must be unique per provider.",
         ),
+        (
+            "agri_mobile_payment_idempotency_unique",
+            "unique(idempotency_key)",
+            "Mobile payment idempotency key must be unique.",
+        ),
     ]
 
     @api.model_create_multi
@@ -97,6 +125,8 @@ class AgriMobilePayment(models.Model):
     def _normalize_vals(self, vals):
         if vals.get("reference"):
             vals["reference"] = vals["reference"].strip().upper()
+        if vals.get("idempotency_key"):
+            vals["idempotency_key"] = vals["idempotency_key"].strip().upper()
         return vals
 
     @api.model
@@ -149,6 +179,12 @@ class AgriMobilePayment(models.Model):
             order_farmer = payment.sale_order_id.agri_farmer_id
             if order_farmer and payment.farmer_id and order_farmer != payment.farmer_id:
                 raise ValidationError("The mobile payment farmer must match the farmer on the sale order.")
+
+    @api.constrains("provider", "provider_config_id")
+    def _check_provider_config_alignment(self):
+        for payment in self:
+            if payment.provider_config_id and payment.provider_config_id.provider != payment.provider:
+                raise ValidationError("The provider configuration must match the mobile payment provider.")
 
     def _ensure_can_confirm(self):
         for payment in self:

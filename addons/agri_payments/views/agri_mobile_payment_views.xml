@@ -6,6 +6,8 @@
             <list>
                 <field name="payment_date"/>
                 <field name="provider"/>
+                <field name="source"/>
+                <field name="provider_config_id" optional="hide"/>
                 <field name="reference"/>
                 <field name="farmer_id"/>
                 <field name="sale_order_id"/>
@@ -33,7 +35,11 @@
                         <group string="Payment">
                             <field name="payment_date"/>
                             <field name="provider"/>
+                            <field name="source"/>
+                            <field name="provider_config_id"/>
+                            <field name="gateway_event_id" readonly="1"/>
                             <field name="reference"/>
+                            <field name="idempotency_key" readonly="1"/>
                             <field name="amount"/>
                             <field name="currency_id"/>
                         </group>
@@ -67,6 +73,8 @@
                 <field name="farmer_id"/>
                 <field name="sale_order_id"/>
                 <field name="provider"/>
+                <field name="source"/>
+                <field name="provider_config_id"/>
                 <field name="state"/>
                 <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
                 <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
@@ -74,6 +82,8 @@
                 <filter string="Rejected" name="rejected" domain="[('state', '=', 'rejected')]"/>
                 <group expand="0" string="Group By">
                     <filter string="Provider" name="group_provider" context="{'group_by': 'provider'}"/>
+                    <filter string="Source" name="group_source" context="{'group_by': 'source'}"/>
+                    <filter string="Provider Configuration" name="group_provider_config" context="{'group_by': 'provider_config_id'}"/>
                     <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
                     <filter string="Farmer" name="group_farmer" context="{'group_by': 'farmer_id'}"/>
                     <filter string="Sale Order" name="group_sale_order" context="{'group_by': 'sale_order_id'}"/>

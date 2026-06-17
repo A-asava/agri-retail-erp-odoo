@@ -1,0 +1,27 @@
+<odoo>
+    <record id="agri_payment_provider_mpesa_sandbox" model="agri.payment.provider.config">
+        <field name="name">M-Pesa Sandbox Provider</field>
+        <field name="code">MPESA-SANDBOX</field>
+        <field name="provider">mpesa</field>
+        <field name="environment">sandbox</field>
+        <field name="merchant_identifier">174379</field>
+        <field name="callback_url">https://example.com/agri/payment/mpesa/callback</field>
+        <field name="validation_url">https://example.com/agri/payment/mpesa/validate</field>
+        <field name="confirmation_url">https://example.com/agri/payment/mpesa/confirm</field>
+        <field name="consumer_key_reference">env:MPESA_CONSUMER_KEY</field>
+        <field name="consumer_secret_reference">env:MPESA_CONSUMER_SECRET</field>
+        <field name="notes">Sandbox placeholder configuration. Raw secrets must be provided through environment variables or a secret manager, not XML data.</field>
+    </record>
+
+    <record id="agri_payment_provider_airtel_sandbox" model="agri.payment.provider.config">
+        <field name="name">Airtel Money Sandbox Provider</field>
+        <field name="code">AIRTEL-SANDBOX</field>
+        <field name="provider">airtel</field>
+        <field name="environment">sandbox</field>
+        <field name="merchant_identifier">AIRTEL-DEMO-MERCHANT</field>
+        <field name="callback_url">https://example.com/agri/payment/airtel/callback</field>
+        <field name="consumer_key_reference">env:AIRTEL_CLIENT_ID</field>
+        <field name="consumer_secret_reference">env:AIRTEL_CLIENT_SECRET</field>
+        <field name="notes">Sandbox placeholder configuration for future Airtel Money callback integration.</field>
+    </record>
+</odoo>

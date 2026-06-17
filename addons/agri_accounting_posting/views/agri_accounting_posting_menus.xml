@@ -1,0 +1,21 @@
+<odoo>
+    <menuitem id="menu_agri_accounting_posting"
+              name="Posting Readiness"
+              parent="agri_accounting.menu_agri_accounting"
+              sequence="40"
+              groups="agri_core.group_agri_finance_officer,agri_core.group_agri_operations_manager,agri_core.group_agri_admin"/>
+
+    <menuitem id="menu_agri_accounting_posting_rules"
+              name="Posting Rules"
+              parent="menu_agri_accounting_posting"
+              action="action_agri_accounting_posting_rule"
+              sequence="10"
+              groups="agri_core.group_agri_finance_officer,agri_core.group_agri_operations_manager,agri_core.group_agri_admin"/>
+
+    <menuitem id="menu_agri_accounting_posting_plans"
+              name="Posting Plans"
+              parent="menu_agri_accounting_posting"
+              action="action_agri_accounting_posting_plan"
+              sequence="20"
+              groups="agri_core.group_agri_finance_officer,agri_core.group_agri_operations_manager,agri_core.group_agri_admin"/>
+</odoo>

@@ -857,3 +857,32 @@ Validation required:
 - ./scripts/update_modules.sh
 - ./scripts/test_modules.sh agri_accounting_engine
 - ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine
+
+## Milestone 10G - Native Accounting Posting Readiness
+
+Status: Ready for local validation after applying the drop-in package.
+
+Scope:
+- Added new `agri_accounting_posting` addon.
+- Added `agri.accounting.posting.rule` for event-specific accounting mappings.
+- Added provider-aware posting rules for M-Pesa, Airtel Money, bank, and other payment events.
+- Added target journal, debit account, and credit account readiness checks.
+- Added `agri.accounting.posting.plan` as an idempotent dry-run plan generated from accounting bridge events.
+- Extended `agri.accounting.event` with posting-plan counts, posting-plan state, and Prepare Posting Plan action.
+- Added default mapping-required rules without assuming a chart of accounts.
+- Added menus under Accounting Foundation > Posting Readiness.
+- Added tests for demo rules, blocked plan creation, idempotent plan creation, rule safety, and auto-post guardrails.
+- Updated scripts and CI module lists to include `agri_accounting_posting`.
+- Updated README and accounting documentation.
+
+Design Decision:
+- This milestone still does not create or post `account.move` records.
+- Reason: formal accounting posting must only happen after chart-of-accounts, journals, taxes, selected engine, and approval workflow are configured.
+- The posting-plan layer makes the future move values visible and testable without prematurely affecting statutory ledgers.
+
+Validation required:
+- bash scripts/scaffold_check.sh
+- python3 -m compileall addons
+- ./scripts/update_modules.sh
+- ./scripts/test_modules.sh agri_accounting_posting
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting

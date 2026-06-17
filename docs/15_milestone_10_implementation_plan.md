@@ -385,3 +385,37 @@ Validation commands:
     ./scripts/update_modules.sh
     ./scripts/test_modules.sh agri_accounting_engine
     ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine
+
+## Milestone 10G - Native Accounting Posting Readiness
+
+Goal:
+
+Define posting rules and dry-run posting plans before creating formal account moves.
+
+Implemented deliverables:
+
+- New `agri_accounting_posting` addon.
+- `agri.accounting.posting.rule` model.
+- `agri.accounting.posting.plan` model.
+- Accounting-event posting-plan extension.
+- Default mapping-required rules for sale, M-Pesa, Airtel Money, and credit receivable signals.
+- Idempotent posting-plan generation.
+- Dry-run `account.move` value generation.
+- Finance review menus.
+- Tests for rule readiness, blocked plan generation, idempotency, and auto-post guardrails.
+
+Out of scope:
+
+- Actual `account.move` creation.
+- Invoice generation.
+- Tax posting.
+- Final accounting engine adoption.
+- Cybrosys/OCA installation.
+
+Validation commands:
+
+    bash scripts/scaffold_check.sh
+    python3 -m compileall addons
+    ./scripts/update_modules.sh
+    ./scripts/test_modules.sh agri_accounting_posting
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting

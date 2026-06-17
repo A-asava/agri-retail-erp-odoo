@@ -202,3 +202,13 @@ Required coverage:
 - Candidates with unchecked items cannot be adopted.
 - Only evaluated candidates can become adapter candidates for formal posting.
 - Bridge-only adapter profile remains the safe default.
+
+## Milestone 10G posting-readiness tests
+
+`agri_accounting_posting` adds tests for the accounting posting-readiness layer:
+
+- demo posting rules are installed but blocked until mapped;
+- bridge events can generate posting plans;
+- posting-plan creation is idempotent;
+- auto-posting cannot be enabled without complete mappings;
+- no `account.move` is created by this milestone.

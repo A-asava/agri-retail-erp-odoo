@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_agri_demo_user_profile_admin,agri.demo.user.profile admin,model_agri_demo_user_profile,agri_core.group_agri_admin,1,1,1,1
+access_agri_demo_user_profile_operations,agri.demo.user.profile operations,model_agri_demo_user_profile,agri_core.group_agri_operations_manager,1,0,0,0
+access_agri_demo_user_profile_reporting,agri.demo.user.profile reporting,model_agri_demo_user_profile,agri_core.group_agri_reporting_user,1,0,0,0

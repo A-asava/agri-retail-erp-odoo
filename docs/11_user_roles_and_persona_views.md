@@ -256,3 +256,12 @@ The next logical milestone is one of:
 2. Accounting integration foundation.
 3. Mobile money provider abstraction.
 4. POS/OWL cashier frontend professionalization.
+
+
+## Milestone 10E update - demo access profiles
+
+The proposed demo users have now been implemented as `agri.demo.user.profile` records in the `agri_demo_access` addon.
+
+The system still avoids automatic XML-created `res.users` records. Instead, administrators can create or update local demo users through a controlled ORM action from Workspace Administration. This preserves safety around partner/accounting schema constraints while allowing real local login accounts to be prepared for demos.
+
+The profile matrix now covers administrator, operations, duka manager, field agent, inventory, finance, POS cashier, and reporting personas. Scoped profiles can link users to demo dukas or field-agent records so the existing workspace domains become meaningful under real logins.

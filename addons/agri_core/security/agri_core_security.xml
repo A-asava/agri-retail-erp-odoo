@@ -52,14 +52,22 @@
         <field name="category_id" ref="agri_core.module_category_agri_retail"/>
         <field name="implied_ids" eval="[
             (4, ref('agri_core.group_agri_field_agent')),
-            (4, ref('agri_core.group_agri_duka_manager'))
+            (4, ref('agri_core.group_agri_duka_manager')),
+            (4, ref('agri_core.group_agri_inventory_officer')),
+            (4, ref('agri_core.group_agri_reporting_user'))
         ]"/>
     </record>
 
     <record id="group_agri_admin" model="res.groups">
         <field name="name">Agri Administrator</field>
         <field name="category_id" ref="agri_core.module_category_agri_retail"/>
-        <field name="implied_ids" eval="[(4, ref('agri_core.group_agri_operations_manager'))]"/>
+        <field name="implied_ids" eval="[
+            (4, ref('agri_core.group_agri_operations_manager')),
+            (4, ref('agri_core.group_agri_inventory_officer')),
+            (4, ref('agri_core.group_agri_finance_officer')),
+            (4, ref('agri_core.group_agri_pos_cashier')),
+            (4, ref('agri_core.group_agri_reporting_user'))
+        ]"/>
     </record>
 
     <record id="rule_agri_region_user_read_all" model="ir.rule">

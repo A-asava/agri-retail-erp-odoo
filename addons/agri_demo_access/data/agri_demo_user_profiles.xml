@@ -1,0 +1,122 @@
+<odoo>
+    <record id="profile_admin" model="agri.demo.user.profile">
+        <field name="name">Agri Administrator</field>
+        <field name="login">admin.agri@example.com</field>
+        <field name="role_code">ADMIN</field>
+        <field name="sequence">10</field>
+        <field name="persona_id" ref="agri_workspaces.persona_agri_admin"/>
+        <field name="primary_group_id" ref="agri_core.group_agri_admin"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('agri_core.group_agri_admin'), ref('agri_core.group_agri_operations_manager'), ref('agri_core.group_agri_inventory_officer'), ref('agri_core.group_agri_finance_officer'), ref('agri_core.group_agri_pos_cashier'), ref('agri_core.group_agri_reporting_user')])]"/>
+        <field name="region_id" ref="agri_core.region_kenya_west"/>
+        <field name="workspace_summary">Full Agri Retail ERP administration and setup.</field>
+        <field name="scope_summary">All demo regions, dukas, sales, payments, accounting bridge events, and reports.</field>
+        <field name="provisioning_notes">Local demo account only. Use the Create or Update Demo User button after installing the module.</field>
+    </record>
+
+    <record id="profile_operations_western" model="agri.demo.user.profile">
+        <field name="name">Western Operations Manager</field>
+        <field name="login">operations.western@example.com</field>
+        <field name="role_code">OPS-WEST</field>
+        <field name="sequence">20</field>
+        <field name="persona_id" ref="agri_workspaces.persona_operations_manager"/>
+        <field name="primary_group_id" ref="agri_core.group_agri_operations_manager"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('agri_core.group_agri_operations_manager'), ref('agri_core.group_agri_inventory_officer'), ref('agri_core.group_agri_reporting_user')])]"/>
+        <field name="region_id" ref="agri_core.region_kenya_west"/>
+        <field name="workspace_summary">Regional oversight workspace for operations and reporting.</field>
+        <field name="scope_summary">Western operations zone with Kakamega and Bungoma demo territories.</field>
+    </record>
+
+    <record id="profile_duka_kakamega" model="agri.demo.user.profile">
+        <field name="name">Kakamega Duka Manager</field>
+        <field name="login">duka.kakamega@example.com</field>
+        <field name="role_code">DUKA-KAK</field>
+        <field name="sequence">30</field>
+        <field name="persona_id" ref="agri_workspaces.persona_duka_manager"/>
+        <field name="primary_group_id" ref="agri_core.group_agri_duka_manager"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('agri_core.group_agri_duka_manager')])]"/>
+        <field name="region_id" ref="agri_core.region_kakamega_demo"/>
+        <field name="duka_id" ref="agri_core.duka_kakamega_demo"/>
+        <field name="workspace_summary">Duka Manager Workspace for local stock, farmers, sales, and POS orders.</field>
+        <field name="scope_summary">Kakamega Demo Duka.</field>
+    </record>
+
+    <record id="profile_duka_bungoma" model="agri.demo.user.profile">
+        <field name="name">Bungoma Duka Manager</field>
+        <field name="login">duka.bungoma@example.com</field>
+        <field name="role_code">DUKA-BGM</field>
+        <field name="sequence">35</field>
+        <field name="persona_id" ref="agri_workspaces.persona_duka_manager"/>
+        <field name="primary_group_id" ref="agri_core.group_agri_duka_manager"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('agri_core.group_agri_duka_manager')])]"/>
+        <field name="region_id" ref="agri_core.region_bungoma_demo"/>
+        <field name="duka_id" ref="agri_core.duka_bungoma_demo"/>
+        <field name="workspace_summary">Duka Manager Workspace for the Bungoma demo branch.</field>
+        <field name="scope_summary">Bungoma Demo Duka.</field>
+    </record>
+
+    <record id="profile_agent_kakamega" model="agri.demo.user.profile">
+        <field name="name">Kakamega Field Agent</field>
+        <field name="login">agent.kakamega@example.com</field>
+        <field name="role_code">AGENT-KAK</field>
+        <field name="sequence">40</field>
+        <field name="persona_id" ref="agri_workspaces.persona_field_agent"/>
+        <field name="primary_group_id" ref="agri_core.group_agri_field_agent"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('agri_core.group_agri_field_agent')])]"/>
+        <field name="region_id" ref="agri_core.region_kakamega_demo"/>
+        <field name="duka_id" ref="agri_core.duka_kakamega_demo"/>
+        <field name="field_agent_id" ref="agri_core.agent_demo"/>
+        <field name="workspace_summary">Field Agent Workspace for assigned farmers and farmer groups.</field>
+        <field name="scope_summary">Kakamega territory field-agent assignment.</field>
+    </record>
+
+    <record id="profile_inventory" model="agri.demo.user.profile">
+        <field name="name">Inventory Officer</field>
+        <field name="login">inventory.agri@example.com</field>
+        <field name="role_code">INVENTORY</field>
+        <field name="sequence">50</field>
+        <field name="persona_id" ref="agri_workspaces.persona_inventory_officer"/>
+        <field name="primary_group_id" ref="agri_core.group_agri_inventory_officer"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('agri_core.group_agri_inventory_officer')])]"/>
+        <field name="workspace_summary">Inventory Officer Workspace for stock policies, observations, stockouts, and input catalog.</field>
+        <field name="scope_summary">All demo inventory records.</field>
+    </record>
+
+    <record id="profile_finance" model="agri.demo.user.profile">
+        <field name="name">Finance Officer</field>
+        <field name="login">finance.agri@example.com</field>
+        <field name="role_code">FINANCE</field>
+        <field name="sequence">60</field>
+        <field name="persona_id" ref="agri_workspaces.persona_finance_officer"/>
+        <field name="primary_group_id" ref="agri_core.group_agri_finance_officer"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('agri_core.group_agri_finance_officer')])]"/>
+        <field name="workspace_summary">Finance Workspace for mobile payments, credit, provider events, and accounting bridge review.</field>
+        <field name="scope_summary">Payments, credit ledger, mobile gateway events, and accounting bridge events.</field>
+    </record>
+
+    <record id="profile_cashier_kakamega" model="agri.demo.user.profile">
+        <field name="name">Kakamega POS Cashier</field>
+        <field name="login">cashier.kakamega@example.com</field>
+        <field name="role_code">CASHIER-KAK</field>
+        <field name="sequence">70</field>
+        <field name="persona_id" ref="agri_workspaces.persona_pos_cashier"/>
+        <field name="primary_group_id" ref="agri_core.group_agri_pos_cashier"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('agri_core.group_agri_pos_cashier')])]"/>
+        <field name="region_id" ref="agri_core.region_kakamega_demo"/>
+        <field name="duka_id" ref="agri_core.duka_kakamega_demo"/>
+        <field name="workspace_summary">POS cashier profile for agri-aware duka transactions.</field>
+        <field name="scope_summary">Kakamega Demo Duka POS flow.</field>
+        <field name="provisioning_notes">Assign any additional standard Odoo POS permissions manually if required by the local POS configuration.</field>
+    </record>
+
+    <record id="profile_reporting" model="agri.demo.user.profile">
+        <field name="name">Reporting User</field>
+        <field name="login">reports.agri@example.com</field>
+        <field name="role_code">REPORTING</field>
+        <field name="sequence">80</field>
+        <field name="persona_id" ref="agri_workspaces.persona_reporting_user"/>
+        <field name="primary_group_id" ref="agri_core.group_agri_reporting_user"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('agri_core.group_agri_reporting_user')])]"/>
+        <field name="workspace_summary">Reporting Workspace for operational snapshots and readonly review.</field>
+        <field name="scope_summary">Operational snapshots, farmer register, and credit ledger review.</field>
+    </record>
+</odoo>

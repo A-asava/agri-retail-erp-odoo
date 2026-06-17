@@ -1,17 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates id="template" xml:space="preserve">
     <t t-name="agri_pos.FarmerOrderContextBadge">
-        <div class="agri-pos-context-badge">
-            <span class="fw-bold">Agri Context</span>
-            <span t-if="props and props.farmerName">
+        <div class="agri-pos-context-badge" t-att-class="props and props.warningCount ? 'agri-pos-context-badge--warning' : ''">
+            <span class="agri-pos-context-badge__title">Agri POS</span>
+            <span t-if="props and props.farmerName" class="agri-pos-context-badge__item">
                 Farmer: <t t-esc="props.farmerName"/>
             </span>
-            <span t-if="props and props.dukaName">
+            <span t-if="props and props.dukaName" class="agri-pos-context-badge__item">
                 Duka: <t t-esc="props.dukaName"/>
             </span>
-            <span t-if="props and props.orderMode">
-                Mode: <t t-esc="props.orderMode"/>
+            <span t-if="props and props.orderModeLabel" class="agri-pos-context-badge__item">
+                Mode: <t t-esc="props.orderModeLabel"/>
             </span>
+            <span t-if="props and props.warningCount" class="agri-pos-context-badge__warning">
+                <t t-esc="props.warningCount"/> warning(s)
+            </span>
+        </div>
+    </t>
+
+    <t t-name="agri_pos.OrderContextPanel">
+        <section class="agri-pos-panel">
+            <div class="agri-pos-panel__header">
+                <div>
+                    <div class="agri-pos-panel__eyebrow">Agri retail context</div>
+                    <h3 class="agri-pos-panel__title">Farmer, duka, and payment readiness</h3>
+                </div>
+                <span t-if="props and props.summary" class="agri-pos-pill">
+                    <t t-esc="props.summary.orderModeLabel"/>
+                </span>
+            </div>
+
+            <div t-if="props and props.summary" class="agri-pos-grid">
+                <div class="agri-pos-metric">
+                    <span class="agri-pos-metric__label">Farmer</span>
+                    <strong class="agri-pos-metric__value"><t t-esc="props.summary.farmerName"/></strong>
+                    <small class="agri-pos-metric__hint">Credit: <t t-esc="props.summary.farmerCreditStatus"/></small>
+                </div>
+                <div class="agri-pos-metric">
+                    <span class="agri-pos-metric__label">Duka</span>
+                    <strong class="agri-pos-metric__value"><t t-esc="props.summary.dukaName"/></strong>
+                    <small class="agri-pos-metric__hint">Operational selling context</small>
+                </div>
+                <div class="agri-pos-metric">
+                    <span class="agri-pos-metric__label">Input lines</span>
+                    <strong class="agri-pos-metric__value"><t t-esc="props.summary.inputLineCount"/></strong>
+                    <small class="agri-pos-metric__hint">Qty: <t t-esc="props.summary.inputQuantity"/></small>
+                </div>
+                <div class="agri-pos-metric">
+                    <span class="agri-pos-metric__label">Input amount</span>
+                    <strong class="agri-pos-metric__value">
+                        <t t-esc="props.summary.currencySymbol"/><t t-esc="props.summary.inputAmount"/>
+                    </strong>
+                    <small class="agri-pos-metric__hint">Mobile ref: <t t-esc="props.summary.mobileReference"/></small>
+                </div>
+            </div>
+        </section>
+    </t>
+
+    <t t-name="agri_pos.OrderReadinessWarnings">
+        <div t-if="props and props.warnings and props.warnings.length" class="agri-pos-warning-list">
+            <div class="agri-pos-warning-list__title">Resolve before payment validation</div>
+            <ul>
+                <li t-foreach="props.warnings" t-as="warning" t-key="warning">
+                    <t t-esc="warning"/>
+                </li>
+            </ul>
+        </div>
+    </t>
+
+    <t t-name="agri_pos.PaymentModeSelectorHint">
+        <div class="agri-pos-payment-hint">
+            <span class="agri-pos-payment-hint__label">Supported modes</span>
+            <span>Cash</span>
+            <span>Mobile Money</span>
+            <span>Credit</span>
+            <span>Mixed</span>
         </div>
     </t>
 </templates>

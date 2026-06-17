@@ -923,3 +923,25 @@ python3 -m compileall addons
 ./scripts/test_modules.sh agri_accounting_model_setup
 ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move,agri_accounting_model_setup
 ```
+
+## Milestone 11A - POS Frontend Professionalization
+
+Status: Drop-in prepared
+
+Scope:
+
+* Professionalized the agri POS frontend contract helpers.
+* Added structured order-mode metadata for cash, mobile money, credit, and mixed payments.
+* Added helper functions for order-context summary, warning generation, context completion, and backend serialization.
+* Expanded QWeb / OWL-ready templates for context badge, order summary panel, readiness warnings, and payment-mode hints.
+* Added dedicated POS SCSS styling for context badges, summary panels, warnings, and responsive layout.
+* Kept backend accounting, mobile money gateway, credit ledger, and native account.move posting behavior unchanged.
+
+Validation target:
+
+* bash scripts/scaffold_check.sh
+* python3 -m compileall addons/agri_pos
+* ./scripts/update_modules.sh
+* ./scripts/test_modules.sh agri_pos
+* combined custom suite
+

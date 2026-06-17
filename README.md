@@ -146,7 +146,7 @@ Covers:
 
 ### agri_pos
 
-POS readiness module.
+POS readiness and frontend-context module.
 
 Covers:
 
@@ -156,7 +156,11 @@ Covers:
 * inventory availability checks for POS input lines
 * credit and mobile-money validation rules
 * frontend contract helpers for agri POS order context
-* QWeb / OWL-ready agri POS context badge template
+* structured cash, mobile money, credit, and mixed payment mode metadata
+* order-context summary and readiness-warning helpers
+* backend serialization helpers aligned with POS order ingestion
+* QWeb / OWL-ready agri POS context badge, order panel, warning, and payment hint templates
+* responsive SCSS styling for the agri POS operator experience
 
 
 ### agri_workspaces

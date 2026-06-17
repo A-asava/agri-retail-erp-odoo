@@ -194,3 +194,15 @@ The accounting work is intentionally staged. The project does not immediately cr
 ## Milestone 10E portfolio note - demo access readiness
 
 The project now includes a formal demo login matrix through `agri_demo_access`. This helps reviewers see who uses the system and how each role maps to a workspace. It also demonstrates disciplined engineering: demo users are not blindly seeded with XML. They are prepared through a controlled ORM action because Odoo users depend on partner records and partner/accounting constraints can vary by database.
+
+## Milestone 10F portfolio note - Accounting engine selection discipline
+
+The project now includes an accounting engine evaluation layer instead of blindly depending on one accounting kit.
+
+This is important because formal accounting affects invoices, receivables, journals, mobile-money reconciliation, taxes, reporting, auditability, and upgrade safety.
+
+The implementation demonstrates that Cybrosys Full Accounting Kit is treated as a serious candidate, but not adopted without install, licensing, security, reporting, upgrade, and workflow validation. The same evaluation path also supports Odoo Enterprise Accounting, OCA accounting modules, and a native account.move bridge.
+
+Interview framing:
+
+> I did not simply install a third-party accounting kit and call accounting done. I built a tested accounting bridge and then added an accounting-engine evaluation layer. That lets us compare Cybrosys, OCA, Enterprise Accounting, or native account.move posting objectively before turning bridge events into formal accounting entries.

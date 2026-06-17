@@ -250,3 +250,26 @@ Next accounting milestone:
 - Map real journals and accounts.
 - Decide whether to use native Odoo invoices, OCA accounting addons, or a controlled account-move generation workflow.
 - Add tests for invoice/account-move creation after accounting mapping is complete.
+
+## Milestone 10F update - Accounting engine evaluation
+
+The accounting integration path now includes an explicit engine-evaluation layer.
+
+The following engines are candidates:
+
+- Odoo Enterprise Accounting.
+- OCA accounting modules.
+- Cybrosys Full Accounting Kit.
+- Native `account.move` bridge.
+
+The project will not make Cybrosys, OCA, or any other external module a hard dependency until it passes install, licensing, security, posting workflow, reporting, and upgrade checks.
+
+The safe default remains bridge events only. Formal posting is guarded by adapter profiles and future tests.
+
+Validation commands:
+
+    bash scripts/scaffold_check.sh
+    python3 -m compileall addons
+    ./scripts/update_modules.sh
+    ./scripts/test_modules.sh agri_accounting_engine
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine

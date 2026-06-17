@@ -1,0 +1,93 @@
+<odoo>
+    <record id="view_agri_accounting_engine_candidate_list" model="ir.ui.view">
+        <field name="name">agri.accounting.engine.candidate.list</field>
+        <field name="model">agri.accounting.engine.candidate</field>
+        <field name="arch" type="xml">
+            <list string="Accounting Engine Candidates">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="engine_key"/>
+                <field name="engine_category"/>
+                <field name="install_strategy"/>
+                <field name="community_edition_fit"/>
+                <field name="license_review_state"/>
+                <field name="risk_level"/>
+                <field name="evaluation_count"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_agri_accounting_engine_candidate_form" model="ir.ui.view">
+        <field name="name">agri.accounting.engine.candidate.form</field>
+        <field name="model">agri.accounting.engine.candidate</field>
+        <field name="arch" type="xml">
+            <form string="Accounting Engine Candidate">
+                <header>
+                    <button name="action_open_evaluations" type="object" string="Evaluations" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_evaluations" type="object" class="oe_stat_button" icon="fa-check-square-o">
+                            <field name="evaluation_count" widget="statinfo" string="Evaluations"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group string="Candidate">
+                            <field name="name"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Classification">
+                            <field name="engine_key"/>
+                            <field name="engine_category"/>
+                            <field name="install_strategy"/>
+                        </group>
+                    </group>
+                    <group string="Risk and Fit">
+                        <field name="community_edition_fit"/>
+                        <field name="license_review_state"/>
+                        <field name="risk_level"/>
+                    </group>
+                    <notebook>
+                        <page string="Evaluation Policy">
+                            <field name="evaluation_policy" nolabel="1"/>
+                        </page>
+                        <page string="Dependency Notes">
+                            <field name="dependency_notes" nolabel="1"/>
+                        </page>
+                        <page string="Accounting Scope">
+                            <field name="accounting_scope" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_agri_accounting_engine_candidate_search" model="ir.ui.view">
+        <field name="name">agri.accounting.engine.candidate.search</field>
+        <field name="model">agri.accounting.engine.candidate</field>
+        <field name="arch" type="xml">
+            <search string="Search Accounting Engine Candidates">
+                <field name="name"/>
+                <field name="engine_key"/>
+                <field name="engine_category"/>
+                <filter string="Community Fit" name="community_fit" domain="[('community_edition_fit', 'in', ['strong', 'possible'])]"/>
+                <filter string="Needs License Review" name="license_review" domain="[('license_review_state', 'in', ['not_reviewed', 'review_required'])]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Category" name="group_category" context="{'group_by': 'engine_category'}"/>
+                    <filter string="Install Strategy" name="group_strategy" context="{'group_by': 'install_strategy'}"/>
+                    <filter string="Risk" name="group_risk" context="{'group_by': 'risk_level'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_agri_accounting_engine_candidate" model="ir.actions.act_window">
+        <field name="name">Accounting Engine Candidates</field>
+        <field name="res_model">agri.accounting.engine.candidate</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_agri_accounting_engine_candidate_search"/>
+    </record>
+</odoo>

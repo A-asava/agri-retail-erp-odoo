@@ -2,28 +2,24 @@
 
 ## Current phase
 
-Milestone 10E: demo access and login matrix foundation.
+Milestone 10F: accounting engine evaluation and adapter readiness.
 
 ## Current decision
 
-The project now has a validated accounting foundation on `main`. The next readiness gap is demo access: the system needs a documented login matrix and a safe way to create local demo users without fragile XML-created `res.users` records.
+The project now evaluates accounting engines explicitly instead of hard-wiring the agri workflow to Cybrosys, OCA, Enterprise Accounting, or native account.move posting before validation.
 
 ## Reason
 
-Persona workspaces already exist, but scoped workspace domains only become fully demonstrable when local users are linked to duka, region, and field-agent records. Because Odoo user creation can create or link `res.partner` records, demo accounts must be created through controlled ORM logic rather than blind XML fixtures.
+Formal accounting is high-impact and high-risk. A serious ERP implementation must validate licensing, install safety, security, reporting, upgrade path, and posting behavior before choosing an accounting engine.
 
 ## Current coding target
 
-1. Add a demo access addon.
-2. Add a demo user profile model.
-3. Register demo login profiles for all major personas.
-4. Map profiles to workspace personas and security groups.
-5. Add controlled ORM user creation/update action.
-6. Link scoped users to demo dukas, regions, or field-agent records where applicable.
-7. Add admin menu for demo profile review.
-8. Add tests for profile registration, group mapping, admin implied groups, and local demo user creation.
-9. Update README, role documentation, testing strategy, and Milestone 10 roadmap.
-10. Run module update and combined custom test suite before merge.
+1. Add an accounting engine evaluation addon.
+2. Register candidate engines: Odoo Enterprise, OCA, Cybrosys Full Accounting Kit, and native account.move bridge.
+3. Add evaluation matrix fields for install, licensing, security, reporting, upgrade, and posting workflow checks.
+4. Add adapter profiles that keep formal posting guarded.
+5. Add demo records and tests.
+6. Update README, accounting plan, testing strategy, portfolio notes, and Milestone 10 roadmap.
 
 ## Checkpoint 1 - Bootstrap Baseline Complete
 
@@ -827,3 +823,37 @@ Validation required:
 - ./scripts/update_modules.sh
 - ./scripts/test_modules.sh agri_demo_access
 - ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_demo_access
+
+
+## Milestone 10F - Accounting Engine Evaluation and Adapter Readiness
+
+Status: Ready for local validation after applying the drop-in package.
+
+Scope:
+- Added new `agri_accounting_engine` addon.
+- Added `agri.accounting.engine.candidate` for accounting engine options.
+- Registered four candidate paths:
+  - Odoo Enterprise Accounting
+  - OCA Accounting Modules
+  - Cybrosys Full Accounting Kit
+  - Native account.move Bridge
+- Added `agri.accounting.engine.evaluation` for install, licensing, security, reporting, upgrade, and posting workflow checks.
+- Added adoption guardrails so a failed or unchecked engine cannot be adopted.
+- Added `agri.accounting.adapter.profile` to keep the safe bridge-only default until an engine is adopted.
+- Added a shortlisted Cybrosys evaluation record without making Cybrosys a hard dependency.
+- Added menus under Accounting Foundation > Engine Evaluation.
+- Added tests for candidate records, Cybrosys shortlist status, adoption guardrails, and bridge-only adapter safety.
+- Updated scripts and CI module lists to include `agri_accounting_engine`.
+- Updated README and accounting documentation.
+
+Design Decision:
+- Cybrosys Full Accounting Kit is treated as a serious candidate, not the default dependency.
+- Reason: a third-party accounting module must pass install, licensing, security, reporting, upgrade, and workflow tests before it becomes the accounting engine.
+- The bridge-event architecture remains stable regardless of the final accounting engine.
+
+Validation required:
+- bash scripts/scaffold_check.sh
+- python3 -m compileall addons
+- ./scripts/update_modules.sh
+- ./scripts/test_modules.sh agri_accounting_engine
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine

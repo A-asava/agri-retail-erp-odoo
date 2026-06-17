@@ -181,3 +181,24 @@ Run:
 
     ./scripts/test_modules.sh agri_demo_access
     ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_demo_access
+
+## Milestone 10F testing update
+
+Accounting engine selection is now tested through `agri_accounting_engine`.
+
+Targeted validation:
+
+    ./scripts/test_modules.sh agri_accounting_engine
+
+Full custom suite:
+
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine
+
+Required coverage:
+
+- Accounting engine candidate records exist.
+- Cybrosys remains a shortlisted candidate, not a hard dependency.
+- Candidates with failed checks cannot be shortlisted or adopted.
+- Candidates with unchecked items cannot be adopted.
+- Only evaluated candidates can become adapter candidates for formal posting.
+- Bridge-only adapter profile remains the safe default.

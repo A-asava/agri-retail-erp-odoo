@@ -1,0 +1,94 @@
+<odoo>
+    <record id="view_agri_accounting_engine_evaluation_list" model="ir.ui.view">
+        <field name="name">agri.accounting.engine.evaluation.list</field>
+        <field name="model">agri.accounting.engine.evaluation</field>
+        <field name="arch" type="xml">
+            <list string="Accounting Engine Evaluations">
+                <field name="name"/>
+                <field name="candidate_id"/>
+                <field name="company_id"/>
+                <field name="evaluation_stage"/>
+                <field name="decision_state"/>
+                <field name="readiness_score"/>
+                <field name="installation_result" optional="show"/>
+                <field name="license_result" optional="show"/>
+                <field name="security_result" optional="show"/>
+                <field name="posting_workflow_result" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_agri_accounting_engine_evaluation_form" model="ir.ui.view">
+        <field name="name">agri.accounting.engine.evaluation.form</field>
+        <field name="model">agri.accounting.engine.evaluation</field>
+        <field name="arch" type="xml">
+            <form string="Accounting Engine Evaluation">
+                <header>
+                    <button name="action_mark_shortlisted" type="object" string="Shortlist" class="btn-primary"/>
+                    <button name="action_mark_sandbox_install" type="object" string="Sandbox Install"/>
+                    <button name="action_mark_workflow_testing" type="object" string="Workflow Testing"/>
+                    <button name="action_mark_adopted" type="object" string="Adopt Engine" class="btn-success"/>
+                    <button name="action_mark_rejected" type="object" string="Reject" class="btn-secondary"/>
+                    <field name="evaluation_stage" widget="statusbar" statusbar_visible="not_started,shortlisted,sandbox_install,workflow_testing,adopted,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Evaluation">
+                            <field name="candidate_id"/>
+                            <field name="company_id"/>
+                            <field name="decision_state" readonly="1"/>
+                            <field name="readiness_score" readonly="1"/>
+                        </group>
+                        <group string="Results">
+                            <field name="installation_result"/>
+                            <field name="license_result"/>
+                            <field name="security_result"/>
+                            <field name="posting_workflow_result"/>
+                            <field name="reporting_result"/>
+                            <field name="upgrade_result"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Decision Summary">
+                            <field name="decision_summary" nolabel="1"/>
+                        </page>
+                        <page string="Blockers">
+                            <field name="blocker_notes" nolabel="1"/>
+                        </page>
+                        <page string="Next Step">
+                            <field name="next_step" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_agri_accounting_engine_evaluation_search" model="ir.ui.view">
+        <field name="name">agri.accounting.engine.evaluation.search</field>
+        <field name="model">agri.accounting.engine.evaluation</field>
+        <field name="arch" type="xml">
+            <search string="Search Accounting Engine Evaluations">
+                <field name="candidate_id"/>
+                <field name="company_id"/>
+                <field name="evaluation_stage"/>
+                <filter string="Shortlisted" name="shortlisted" domain="[('evaluation_stage', '=', 'shortlisted')]"/>
+                <filter string="Adopted" name="adopted" domain="[('evaluation_stage', '=', 'adopted')]"/>
+                <filter string="Rejected" name="rejected" domain="[('evaluation_stage', '=', 'rejected')]"/>
+                <filter string="Failed Item" name="failed_item" domain="['|','|','|','|','|',('installation_result','=','fail'),('license_result','=','fail'),('security_result','=','fail'),('posting_workflow_result','=','fail'),('reporting_result','=','fail'),('upgrade_result','=','fail')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Candidate" name="group_candidate" context="{'group_by': 'candidate_id'}"/>
+                    <filter string="Stage" name="group_stage" context="{'group_by': 'evaluation_stage'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_agri_accounting_engine_evaluation" model="ir.actions.act_window">
+        <field name="name">Accounting Engine Evaluations</field>
+        <field name="res_model">agri.accounting.engine.evaluation</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_agri_accounting_engine_evaluation_search"/>
+    </record>
+</odoo>

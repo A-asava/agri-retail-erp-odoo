@@ -1,0 +1,37 @@
+<odoo>
+    <record id="posting_rule_sale_invoice_candidate" model="agri.accounting.posting.rule">
+        <field name="name">Sale Invoice Candidate - Mapping Required</field>
+        <field name="event_type">sale_invoice_candidate</field>
+        <field name="payment_provider_filter">any</field>
+        <field name="sequence">10</field>
+        <field name="debit_label">Farmer receivable</field>
+        <field name="credit_label">Agri input sales revenue</field>
+    </record>
+
+    <record id="posting_rule_mobile_mpesa" model="agri.accounting.posting.rule">
+        <field name="name">M-Pesa Reconciliation - Mapping Required</field>
+        <field name="event_type">mobile_payment_reconciliation</field>
+        <field name="payment_provider_filter">mpesa</field>
+        <field name="sequence">20</field>
+        <field name="debit_label">M-Pesa clearing account</field>
+        <field name="credit_label">Farmer receivable settlement</field>
+    </record>
+
+    <record id="posting_rule_mobile_airtel" model="agri.accounting.posting.rule">
+        <field name="name">Airtel Money Reconciliation - Mapping Required</field>
+        <field name="event_type">mobile_payment_reconciliation</field>
+        <field name="payment_provider_filter">airtel</field>
+        <field name="sequence">30</field>
+        <field name="debit_label">Airtel Money clearing account</field>
+        <field name="credit_label">Farmer receivable settlement</field>
+    </record>
+
+    <record id="posting_rule_credit_receivable" model="agri.accounting.posting.rule">
+        <field name="name">Credit Receivable Signal - Mapping Required</field>
+        <field name="event_type">credit_receivable_signal</field>
+        <field name="payment_provider_filter">any</field>
+        <field name="sequence">40</field>
+        <field name="debit_label">Farmer credit receivable</field>
+        <field name="credit_label">Agri credit control</field>
+    </record>
+</odoo>

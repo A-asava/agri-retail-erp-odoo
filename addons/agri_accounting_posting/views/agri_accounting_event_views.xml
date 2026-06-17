@@ -1,0 +1,33 @@
+<odoo>
+    <record id="view_agri_accounting_event_form_posting_extension" model="ir.ui.view">
+        <field name="name">agri.accounting.event.form.posting.extension</field>
+        <field name="model">agri.accounting.event</field>
+        <field name="inherit_id" ref="agri_accounting.view_agri_accounting_event_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_evaluate_readiness']" position="after">
+                <button name="action_prepare_posting_plan" type="object" string="Prepare Posting Plan" class="btn-secondary"/>
+            </xpath>
+            <xpath expr="//group[@string='Accounting Status']" position="inside">
+                <field name="agri_posting_plan_state" readonly="1"/>
+                <field name="agri_posting_plan_count" readonly="1"/>
+            </xpath>
+            <xpath expr="//group[@string='Notes']" position="after">
+                <notebook>
+                    <page string="Posting Plans">
+                        <field name="agri_posting_plan_ids" readonly="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="state"/>
+                                <field name="rule_id"/>
+                                <field name="amount"/>
+                                <field name="journal_id"/>
+                                <field name="debit_account_id"/>
+                                <field name="credit_account_id"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>

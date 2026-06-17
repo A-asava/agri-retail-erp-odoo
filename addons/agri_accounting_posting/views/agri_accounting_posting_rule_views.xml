@@ -1,0 +1,85 @@
+<odoo>
+    <record id="view_agri_accounting_posting_rule_list" model="ir.ui.view">
+        <field name="name">agri.accounting.posting.rule.list</field>
+        <field name="model">agri.accounting.posting.rule</field>
+        <field name="arch" type="xml">
+            <list string="Accounting Posting Rules" decoration-danger="readiness_state == 'missing_mapping'" decoration-success="readiness_state == 'ready_for_dry_run'">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="event_type"/>
+                <field name="payment_provider_filter"/>
+                <field name="journal_id" optional="show"/>
+                <field name="debit_account_id" optional="show"/>
+                <field name="credit_account_id" optional="show"/>
+                <field name="adapter_profile_id" optional="show"/>
+                <field name="readiness_state"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_agri_accounting_posting_rule_form" model="ir.ui.view">
+        <field name="name">agri.accounting.posting.rule.form</field>
+        <field name="model">agri.accounting.posting.rule</field>
+        <field name="arch" type="xml">
+            <form string="Accounting Posting Rule">
+                <sheet>
+                    <group>
+                        <group string="Rule">
+                            <field name="name"/>
+                            <field name="active"/>
+                            <field name="sequence"/>
+                            <field name="company_id"/>
+                            <field name="event_type"/>
+                            <field name="payment_provider_filter"/>
+                        </group>
+                        <group string="Readiness">
+                            <field name="readiness_state" readonly="1"/>
+                            <field name="allow_auto_post"/>
+                            <field name="adapter_profile_id"/>
+                            <field name="engine_candidate_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Posting Mapping">
+                        <field name="journal_id"/>
+                        <field name="debit_account_id"/>
+                        <field name="credit_account_id"/>
+                        <field name="debit_label"/>
+                        <field name="credit_label"/>
+                    </group>
+                    <group string="Readiness Message">
+                        <field name="readiness_message" nolabel="1" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_agri_accounting_posting_rule_search" model="ir.ui.view">
+        <field name="name">agri.accounting.posting.rule.search</field>
+        <field name="model">agri.accounting.posting.rule</field>
+        <field name="arch" type="xml">
+            <search string="Search Posting Rules">
+                <field name="name"/>
+                <field name="event_type"/>
+                <field name="readiness_state"/>
+                <filter string="Missing Mapping" name="missing_mapping" domain="[('readiness_state', '=', 'missing_mapping')]"/>
+                <filter string="Ready for Dry Run" name="ready_for_dry_run" domain="[('readiness_state', '=', 'ready_for_dry_run')]"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Event Type" name="group_event_type" context="{'group_by': 'event_type'}"/>
+                    <filter string="Provider" name="group_provider" context="{'group_by': 'payment_provider_filter'}"/>
+                    <filter string="Readiness" name="group_readiness" context="{'group_by': 'readiness_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_agri_accounting_posting_rule" model="ir.actions.act_window">
+        <field name="name">Posting Rules</field>
+        <field name="res_model">agri.accounting.posting.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_agri_accounting_posting_rule_search"/>
+        <field name="context">{'search_default_missing_mapping': 1}</field>
+    </record>
+</odoo>

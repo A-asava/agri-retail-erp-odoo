@@ -206,3 +206,7 @@ The implementation demonstrates that Cybrosys Full Accounting Kit is treated as 
 Interview framing:
 
 > I did not simply install a third-party accounting kit and call accounting done. I built a tested accounting bridge and then added an accounting-engine evaluation layer. That lets us compare Cybrosys, OCA, Enterprise Accounting, or native account.move posting objectively before turning bridge events into formal accounting entries.
+
+## Accounting posting-readiness portfolio note
+
+Milestone 10G demonstrates disciplined accounting design. Instead of posting journal entries prematurely, the project creates a posting-rule and posting-plan layer that exposes journals, debit accounts, credit accounts, providers, amounts, and dry-run move values. This allows reviewers to see that formal posting has been designed carefully while protecting the system from unapproved statutory ledger changes.

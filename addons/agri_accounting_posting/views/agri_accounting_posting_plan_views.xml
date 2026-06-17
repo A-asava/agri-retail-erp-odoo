@@ -1,0 +1,102 @@
+<odoo>
+    <record id="view_agri_accounting_posting_plan_list" model="ir.ui.view">
+        <field name="name">agri.accounting.posting.plan.list</field>
+        <field name="model">agri.accounting.posting.plan</field>
+        <field name="arch" type="xml">
+            <list string="Accounting Posting Plans" decoration-danger="state == 'blocked'" decoration-success="state == 'ready_for_posting'">
+                <field name="name"/>
+                <field name="event_type"/>
+                <field name="state"/>
+                <field name="amount"/>
+                <field name="currency_id" optional="hide"/>
+                <field name="rule_id" optional="show"/>
+                <field name="journal_id" optional="show"/>
+                <field name="debit_account_id" optional="show"/>
+                <field name="credit_account_id" optional="show"/>
+                <field name="account_move_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_agri_accounting_posting_plan_form" model="ir.ui.view">
+        <field name="name">agri.accounting.posting.plan.form</field>
+        <field name="model">agri.accounting.posting.plan</field>
+        <field name="arch" type="xml">
+            <form string="Accounting Posting Plan">
+                <header>
+                    <button name="action_evaluate_plan" type="object" string="Evaluate Plan" class="btn-primary"/>
+                    <button name="action_generate_dry_run_values" type="object" string="Generate Dry Run"/>
+                    <button name="action_cancel" type="object" string="Cancel"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,blocked,ready_for_posting,posted,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Plan">
+                            <field name="name" readonly="1"/>
+                            <field name="event_id"/>
+                            <field name="rule_id"/>
+                            <field name="company_id" readonly="1"/>
+                            <field name="event_type" readonly="1"/>
+                            <field name="idempotency_key" readonly="1"/>
+                        </group>
+                        <group string="Amounts">
+                            <field name="amount"/>
+                            <field name="currency_id"/>
+                            <field name="account_move_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Mapping">
+                        <field name="journal_id"/>
+                        <field name="debit_account_id"/>
+                        <field name="credit_account_id"/>
+                    </group>
+                    <notebook>
+                        <page string="Source">
+                            <group>
+                                <field name="sale_order_id" readonly="1"/>
+                                <field name="mobile_payment_id" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Processing Message">
+                            <field name="processing_message" nolabel="1"/>
+                        </page>
+                        <page string="Dry Run Move Values">
+                            <field name="dry_run_move_values" nolabel="1" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_agri_accounting_posting_plan_search" model="ir.ui.view">
+        <field name="name">agri.accounting.posting.plan.search</field>
+        <field name="model">agri.accounting.posting.plan</field>
+        <field name="arch" type="xml">
+            <search string="Search Posting Plans">
+                <field name="name"/>
+                <field name="event_id"/>
+                <field name="event_type"/>
+                <field name="state"/>
+                <filter string="Blocked" name="blocked" domain="[('state', '=', 'blocked')]"/>
+                <filter string="Ready" name="ready" domain="[('state', '=', 'ready_for_posting')]"/>
+                <filter string="Sale Plans" name="sale_plans" domain="[('event_type', '=', 'sale_invoice_candidate')]"/>
+                <filter string="Mobile Payment Plans" name="mobile_payment_plans" domain="[('event_type', '=', 'mobile_payment_reconciliation')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Event Type" name="group_event_type" context="{'group_by': 'event_type'}"/>
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Rule" name="group_rule" context="{'group_by': 'rule_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_agri_accounting_posting_plan" model="ir.actions.act_window">
+        <field name="name">Posting Plans</field>
+        <field name="res_model">agri.accounting.posting.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_agri_accounting_posting_plan_search"/>
+        <field name="context">{'search_default_blocked': 1}</field>
+    </record>
+</odoo>

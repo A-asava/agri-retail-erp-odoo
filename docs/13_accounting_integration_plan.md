@@ -273,3 +273,20 @@ Validation commands:
     ./scripts/update_modules.sh
     ./scripts/test_modules.sh agri_accounting_engine
     ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine
+
+## Milestone 10G update - Native posting readiness
+
+The project now includes a native accounting posting-readiness layer through `agri_accounting_posting`.
+
+This layer adds posting rules and posting plans but does not create `account.move` records yet. It is designed to make the future posting step controlled, reviewable, and testable.
+
+Key additions:
+
+- Event-specific posting rules.
+- Provider-aware mobile-money posting rules.
+- Debit account, credit account, and journal mapping checks.
+- Idempotent posting plans generated from accounting bridge events.
+- Dry-run move-value generation for future `account.move` creation.
+- Blocked-state visibility when mappings are incomplete.
+
+Formal posting remains deferred until chart-of-accounts, taxes, journals, adapter profile, and accounting-engine adoption are approved.

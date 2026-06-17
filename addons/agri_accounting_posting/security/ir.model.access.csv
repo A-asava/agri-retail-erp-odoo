@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_agri_accounting_posting_rule_admin,agri.accounting.posting.rule admin,model_agri_accounting_posting_rule,agri_core.group_agri_admin,1,1,1,1
+access_agri_accounting_posting_rule_finance,agri.accounting.posting.rule finance,model_agri_accounting_posting_rule,agri_core.group_agri_finance_officer,1,1,1,0
+access_agri_accounting_posting_rule_ops,agri.accounting.posting.rule operations,model_agri_accounting_posting_rule,agri_core.group_agri_operations_manager,1,0,0,0
+access_agri_accounting_posting_plan_admin,agri.accounting.posting.plan admin,model_agri_accounting_posting_plan,agri_core.group_agri_admin,1,1,1,1
+access_agri_accounting_posting_plan_finance,agri.accounting.posting.plan finance,model_agri_accounting_posting_plan,agri_core.group_agri_finance_officer,1,1,1,0
+access_agri_accounting_posting_plan_ops,agri.accounting.posting.plan operations,model_agri_accounting_posting_plan,agri_core.group_agri_operations_manager,1,0,0,0

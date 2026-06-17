@@ -2,15 +2,15 @@
 
 ## Current phase
 
-Milestone 10H: selected native account.move accounting engine and controlled posting bridge.
+Milestone 11A review-remediation checkpoint after POS frontend professionalization.
 
 ## Current decision
 
-The project has selected the Native account.move Bridge as the correct engine for the main accounting baseline. Cybrosys Full Accounting Kit and OCA accounting modules remain evaluated candidates for future sandbox testing, but they are not hard dependencies in the production-style baseline.
+The project separates accounting-tool availability from posting authority. Cybrosys Full Accounting Kit is now vendored, attributed, installed, and validated as the Community accounting UI/reporting layer. Native account.move remains the selected posting engine for first-party agri accounting events. OCA accounting modules remain future candidates for separate evaluation.
 
 ## Reason
 
-The safest professional sequence is to finish the internal accounting bridge first, use Odoo's native account.move engine for controlled formal posting, and only then evaluate external accounting kits in isolated branches. This avoids locking the agri workflow to a third-party dependency before licensing, upgrade, security, and workflow behavior are proven.
+The safest professional sequence is to keep agri posting deterministic through native Odoo account moves while allowing vetted accounting tooling to improve the Community Edition accounting UI/reporting experience. Cybrosys is available in the runtime, but agri posting remains controlled by posting rules, posting plans, adapter guardrails, and Odoo's own account.move validation.
 
 ## Current coding target
 
@@ -847,7 +847,7 @@ Scope:
 - Updated README and accounting documentation.
 
 Design Decision:
-- Cybrosys Full Accounting Kit is treated as a serious candidate, not the default dependency.
+- Cybrosys Full Accounting Kit is now installed as an external accounting UI/reporting layer, not as the agri posting adapter.
 - Reason: a third-party accounting module must pass install, licensing, security, reporting, upgrade, and workflow tests before it becomes the accounting engine.
 - The bridge-event architecture remains stable regardless of the final accounting engine.
 

@@ -56,9 +56,9 @@ Reason:
 - A polished frontend over unstable business logic creates false confidence.
 - Backend tests now provide a stable foundation for stronger frontend work.
 
-Correct interview answer:
+Public technical explanation:
 
-I did not start with heavy OWL customization because the business domain needed to be correct first. Odoo XML views gave the project functional UI coverage while I hardened the models, constraints, workflows, reporting, and tests. The next milestone is to build a stronger OWL/POS experience on top of the validated backend.
+The project did not start with heavy OWL customization because the business domain needed to be correct first. Odoo XML views gave the project functional UI coverage while the models, constraints, workflows, reporting, and tests were hardened. The next milestone builds a stronger OWL/POS experience on top of the validated backend.
 
 ## Frontend goals
 

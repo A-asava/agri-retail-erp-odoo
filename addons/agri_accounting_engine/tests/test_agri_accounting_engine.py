@@ -12,17 +12,22 @@ class TestAgriAccountingEngine(TransactionCase):
 
         self.assertEqual(cybrosys.engine_key, "cybrosys")
         self.assertEqual(cybrosys.engine_category, "third_party")
-        self.assertEqual(cybrosys.license_review_state, "review_required")
+        self.assertEqual(cybrosys.license_review_state, "approved_for_internal_use")
+        self.assertIn("ui/reporting", (cybrosys.dependency_notes or "").lower())
         self.assertEqual(oca.community_edition_fit, "strong")
         self.assertEqual(native.install_strategy, "native_dependency")
 
-    def test_demo_evaluation_keeps_cybrosys_as_shortlisted_candidate_only(self):
+    def test_demo_evaluation_records_cybrosys_runtime_boundary(self):
         evaluation = self.env.ref("agri_accounting_engine.agri_accounting_engine_eval_cybrosys")
 
         self.assertEqual(evaluation.candidate_id.engine_key, "cybrosys")
         self.assertEqual(evaluation.evaluation_stage, "shortlisted")
         self.assertEqual(evaluation.decision_state, "shortlisted")
-        self.assertIn("sandbox", (evaluation.next_step or "").lower())
+        self.assertEqual(evaluation.installation_result, "pass")
+        self.assertEqual(evaluation.license_result, "pass")
+        self.assertEqual(evaluation.reporting_result, "pass")
+        self.assertNotEqual(evaluation.posting_workflow_result, "not_checked")
+        self.assertIn("not the agri posting adapter", (evaluation.decision_summary or "").lower())
 
     def test_evaluation_rejects_adoption_when_items_are_not_checked(self):
         candidate = self.env.ref("agri_accounting_engine.agri_accounting_engine_oca")

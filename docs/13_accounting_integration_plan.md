@@ -262,7 +262,7 @@ The following engines are candidates:
 - Cybrosys Full Accounting Kit.
 - Native `account.move` bridge.
 
-The project will not make Cybrosys, OCA, or any other external module a hard dependency until it passes install, licensing, security, posting workflow, reporting, and upgrade checks.
+The project will not make an external module responsible for agri posting until it passes install, licensing, security, posting workflow, reporting, and upgrade checks. Cybrosys has passed runtime installation and is available as the Community accounting UI/reporting layer; it is not the agri posting adapter.
 
 The safe default remains bridge events only. Formal posting is guarded by adapter profiles and future tests.
 
@@ -293,7 +293,7 @@ Formal posting remains deferred until chart-of-accounts, taxes, journals, adapte
 
 ## Selected Engine Decision - Native account.move Bridge
 
-The main baseline now uses Native account.move Bridge as the selected accounting engine. This decision keeps the system aligned with Odoo's native accounting objects while preserving the option to test Cybrosys Full Accounting Kit or OCA accounting modules later in isolated branches.
+The main baseline now uses Native account.move Bridge as the selected agri posting engine. Cybrosys Full Accounting Kit is installed as the Community accounting UI/reporting layer, while OCA accounting modules remain future candidates for isolated evaluation.
 
 The bridge sequence is:
 
@@ -303,7 +303,7 @@ agri.accounting.event -> agri.accounting.posting.plan -> account.move
 
 Formal posting is guarded. A plan must be ready, mapped, linked to the selected native adapter, and explicitly enabled through the posting rule before an account move can be created.
 
-Cybrosys remains a candidate, not a dependency. It should only be installed after a sandbox branch proves install safety, licensing suitability, upgrade path, and workflow compatibility.
+Cybrosys is now a vendored and installed accounting UI/reporting dependency. It should still not be treated as the agri posting adapter unless a future milestone proves direct workflow compatibility and adds targeted tests.
 
 ## Milestone 10I: Native Accounting Model Setup
 

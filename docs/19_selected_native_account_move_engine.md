@@ -2,21 +2,34 @@
 
 ## Decision
 
-The selected accounting engine for the current production-style portfolio baseline is the **Native account.move Bridge**.
+The selected posting engine for first-party agri accounting events is the **Native account.move Bridge**.
 
-Cybrosys Full Accounting Kit remains a valid candidate for future sandbox evaluation, and OCA accounting modules remain a strong community candidate, but neither should be installed into the main baseline until licensing, dependency, upgrade, security, and workflow tests pass in isolation.
+This decision means agri bridge events and posting plans create formal journal entries through Odoo's native `account.move` and `account.move.line` models when guardrails pass.
 
-## Why Native account.move is the correct next engine
+## Update after Milestone 10J
 
-The current project already depends on Odoo's native `account` module through the agri accounting layer. That gives the system access to Odoo's core accounting objects without adding an external accounting kit as a hard dependency.
+Cybrosys Full Accounting Kit was later vendored, attributed, installed, and validated as the Community accounting UI/reporting layer. That does not replace the selected agri posting engine.
 
-This is the safest next step because it allows the project to:
+Current boundary:
+
+- Cybrosys provides installed Community accounting screens, reports, budget support, assets, bank-statement import, and related accounting tools.
+- The agri posting adapter remains `agri_accounting_native_move`.
+- First-party posting still flows through posting rules, posting plans, native account.move preparation, and Odoo's own `move.action_post()` validation.
+- Direct Cybrosys-specific posting behavior is not used by the agri workflow.
+
+OCA accounting modules remain future candidates for separate evaluation.
+
+## Why Native account.move remains the correct posting engine
+
+The project already depends on Odoo's native `account` module through the agri accounting layer. That gives the system access to Odoo's core accounting objects without tying agri posting correctness to one third-party addon.
+
+This remains the safest posting path because it allows the project to:
 
 - keep the agri business workflow independent from any one third-party accounting kit;
 - convert validated posting plans into real accounting moves;
 - preserve clear idempotency from bridge event to posting plan to account move;
-- keep Cybrosys and OCA evaluation separate from production baseline stability;
-- demonstrate professional accounting architecture without pretending that chart-of-accounts and statutory reporting are already complete.
+- use Cybrosys for accounting UI/reporting without delegating agri posting logic to it;
+- demonstrate professional accounting architecture without pretending that statutory accounting automation is complete.
 
 ## What this milestone implements
 
@@ -37,7 +50,7 @@ It provides:
 
 This milestone does not:
 
-- install Cybrosys Full Accounting Kit;
+- make Cybrosys the agri posting adapter;
 - install OCA accounting/reporting addons;
 - create tax-specific invoice flows;
 - enable automatic posting globally;
@@ -72,11 +85,9 @@ A posting plan can only create a native account.move when all of the following a
 10. Debit and credit accounts are different.
 11. The amount is greater than zero.
 
-## Interview explanation
+## Public technical explanation
 
-Use this answer:
-
-> We evaluated Cybrosys, OCA, Enterprise Accounting, and a native account.move bridge. For the main baseline, I selected the native account.move bridge because it lets us convert our validated accounting events and posting plans into actual Odoo accounting moves without locking the project to an external kit too early. Cybrosys remains shortlisted for sandbox evaluation, but the production-style baseline now uses the native Odoo accounting engine with strict guardrails.
+The accounting architecture separates accounting-tool availability from posting authority. Cybrosys is installed as the Community accounting UI/reporting layer, but agri operational events still post through a guarded native `account.move` bridge. This keeps the core sales, mobile money, credit, and POS workflows deterministic while preserving access to richer accounting screens and reports.
 
 ## Validation commands
 

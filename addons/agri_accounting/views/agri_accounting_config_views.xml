@@ -1,0 +1,77 @@
+<odoo>
+    <record id="view_agri_accounting_config_list" model="ir.ui.view">
+        <field name="name">agri.accounting.config.list</field>
+        <field name="model">agri.accounting.config</field>
+        <field name="arch" type="xml">
+            <list string="Agri Accounting Configurations">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="readiness_state"/>
+                <field name="receivable_account_id" optional="hide"/>
+                <field name="revenue_account_id" optional="hide"/>
+                <field name="mpesa_journal_id" optional="show"/>
+                <field name="airtel_journal_id" optional="show"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_agri_accounting_config_form" model="ir.ui.view">
+        <field name="name">agri.accounting.config.form</field>
+        <field name="model">agri.accounting.config</field>
+        <field name="arch" type="xml">
+            <form string="Agri Accounting Configuration">
+                <sheet>
+                    <group>
+                        <group string="Profile">
+                            <field name="name"/>
+                            <field name="company_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Readiness">
+                            <field name="readiness_state" readonly="1"/>
+                            <field name="readiness_message" readonly="1" nolabel="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Accounts">
+                        <field name="receivable_account_id"/>
+                        <field name="revenue_account_id"/>
+                    </group>
+
+                    <group string="Journals">
+                        <field name="cash_journal_id"/>
+                        <field name="mpesa_journal_id"/>
+                        <field name="airtel_journal_id"/>
+                        <field name="credit_journal_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_agri_accounting_config_search" model="ir.ui.view">
+        <field name="name">agri.accounting.config.search</field>
+        <field name="model">agri.accounting.config</field>
+        <field name="arch" type="xml">
+            <search string="Search Accounting Configurations">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="readiness_state"/>
+                <filter string="Ready for Posting" name="ready_for_posting" domain="[('readiness_state', '=', 'ready_for_posting')]"/>
+                <filter string="Needs Review" name="needs_review" domain="[('readiness_state', 'in', ['missing_config', 'ready_for_review'])]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Readiness" name="group_readiness" context="{'group_by': 'readiness_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_agri_accounting_config" model="ir.actions.act_window">
+        <field name="name">Accounting Configurations</field>
+        <field name="res_model">agri.accounting.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_agri_accounting_config_search"/>
+    </record>
+</odoo>

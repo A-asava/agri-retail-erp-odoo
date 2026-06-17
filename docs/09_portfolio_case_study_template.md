@@ -95,7 +95,7 @@ The project includes targeted module tests and a combined custom suite.
 
 Run all custom tests:
 
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting
 
 Run reporting and acceptance tests:
 
@@ -177,10 +177,15 @@ Before presenting:
 
     git status --short
     ./scripts/update_modules.sh
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting
 
 Expected result:
 
 - clean git working tree
 - module update returns 0
 - combined custom suite returns 0
+
+
+## Accounting foundation talking point
+
+The accounting work is intentionally staged. The project does not immediately create posted journal entries because formal accounting needs chart-of-accounts and journal configuration. Instead, Milestone 10D adds accounting bridge events, linking sale orders and reconciled mobile payments to finance-review records with idempotency protection. This shows production-style caution: operational records are connected to accounting workflows without unsafe or premature statutory postings.

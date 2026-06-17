@@ -212,7 +212,7 @@ Run after each implementation sub-milestone:
 
     python3 -m compileall addons
     ./scripts/update_modules.sh
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting
 
 Run targeted tests when a specific module changes:
 
@@ -276,7 +276,7 @@ Validation required:
 - `python3 -m compileall addons`
 - `./scripts/update_modules.sh`
 - `./scripts/test_modules.sh agri_payments`
-- `./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces`
+- `./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting`
 
 Out of scope:
 
@@ -290,3 +290,32 @@ Out of scope:
 Expected result:
 
 The project can now truthfully say it has a payment-provider integration foundation, not merely manual mobile-money references.
+
+
+## Milestone 10D implementation update - Accounting integration foundation
+
+Milestone 10D adds a safe accounting bridge layer instead of jumping directly to posted accounting entries.
+
+Implemented deliverables:
+
+- New `agri_accounting` addon.
+- Accounting configuration model.
+- Accounting bridge event model.
+- Sale-order invoice-candidate bridge events.
+- Reconciled mobile-payment bridge events.
+- Idempotency controls.
+- Menu actions for finance review.
+- Demo readiness profile.
+- Test coverage for the accounting bridge flow.
+
+Important design boundary:
+
+This milestone does not yet post `account.move` records. That decision is deliberate. Formal accounting posting requires a confirmed chart of accounts, journals, tax policy, invoice policy, and review of whether OCA accounting modules should be included. The bridge event model gives the system a professional staging layer so the future posting step is controlled, reviewable, and testable.
+
+Validation commands:
+
+    bash scripts/scaffold_check.sh
+    python3 -m compileall addons
+    ./scripts/update_modules.sh
+    ./scripts/test_modules.sh agri_accounting
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting

@@ -11,6 +11,7 @@ required=(
   "addons/agri_pos/__manifest__.py"
   "addons/agri_reports/__manifest__.py"
   "addons/agri_workspaces/__manifest__.py"
+  "addons/agri_accounting/__manifest__.py"
   "docs/01_source_implementation_plan.md"
   "docs/02_testing_strategy.md"
 )

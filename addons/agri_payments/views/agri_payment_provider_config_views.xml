@@ -1,0 +1,98 @@
+<odoo>
+    <record id="view_agri_payment_provider_config_list" model="ir.ui.view">
+        <field name="name">agri.payment.provider.config.list</field>
+        <field name="model">agri.payment.provider.config</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="provider"/>
+                <field name="environment"/>
+                <field name="merchant_identifier"/>
+                <field name="readiness_state"/>
+                <field name="gateway_event_count"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_agri_payment_provider_config_form" model="ir.ui.view">
+        <field name="name">agri.payment.provider.config.form</field>
+        <field name="model">agri.payment.provider.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_gateway_events" type="object" class="oe_stat_button" icon="fa-exchange">
+                            <field name="gateway_event_count" widget="statinfo" string="Gateway Events"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group string="Provider">
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="provider"/>
+                            <field name="environment"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Gateway Readiness">
+                            <field name="readiness_state" readonly="1"/>
+                            <field name="readiness_message" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Provider Identifiers">
+                            <field name="merchant_identifier"/>
+                            <field name="consumer_key_reference"/>
+                            <field name="consumer_secret_reference"/>
+                        </group>
+                        <group string="Callback URLs">
+                            <field name="callback_url"/>
+                            <field name="validation_url"/>
+                            <field name="confirmation_url"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_agri_payment_provider_config_search" model="ir.ui.view">
+        <field name="name">agri.payment.provider.config.search</field>
+        <field name="model">agri.payment.provider.config</field>
+        <field name="arch" type="xml">
+            <search string="Search Payment Providers">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="provider"/>
+                <field name="environment"/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Sandbox" name="sandbox" domain="[('environment', '=', 'sandbox')]"/>
+                <filter string="Production" name="production" domain="[('environment', '=', 'production')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Provider" name="group_provider" context="{'group_by': 'provider'}"/>
+                    <filter string="Environment" name="group_environment" context="{'group_by': 'environment'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_agri_payment_provider_config" model="ir.actions.act_window">
+        <field name="name">Payment Providers</field>
+        <field name="res_model">agri.payment.provider.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_agri_payment_provider_config_search"/>
+    </record>
+
+    <menuitem id="menu_agri_payment_provider_config"
+              name="Payment Providers"
+              parent="agri_payments.menu_agri_payments"
+              action="action_agri_payment_provider_config"
+              sequence="5"
+              groups="agri_core.group_agri_finance_officer,agri_core.group_agri_operations_manager,agri_core.group_agri_admin"/>
+</odoo>

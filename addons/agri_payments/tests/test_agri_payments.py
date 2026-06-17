@@ -58,6 +58,42 @@ class TestAgriPayments(TransactionCase):
             "amount": amount,
         })
 
+    def _create_provider_config(self, provider="mpesa", ready=True):
+        vals = {
+            "name": f"{provider.title()} Test Provider {uuid4().hex[:6]}",
+            "code": self._unique_code("PROV"),
+            "provider": provider,
+            "environment": "sandbox",
+        }
+        if ready:
+            vals.update({
+                "merchant_identifier": "174379" if provider == "mpesa" else "AIRTEL-DEMO",
+                "callback_url": "https://example.com/agri/payment/callback",
+                "consumer_key_reference": f"env:{provider.upper()}_KEY",
+                "consumer_secret_reference": f"env:{provider.upper()}_SECRET",
+            })
+        return self.env["agri.payment.provider.config"].create(vals)
+
+    def _create_gateway_event(
+        self,
+        provider_config,
+        farmer=None,
+        sale_order=None,
+        amount=100.0,
+        reference=None,
+        phone="0712345678",
+    ):
+        return self.env["agri.payment.gateway.event"].create({
+            "provider_config_id": provider_config.id,
+            "event_type": "c2b_confirmation",
+            "external_reference": reference or self._unique_code("GATEPAY"),
+            "phone": phone,
+            "farmer_id": farmer.id if farmer else False,
+            "sale_order_id": sale_order.id if sale_order else False,
+            "amount": amount,
+            "raw_payload": '{"source": "test"}',
+        })
+
     def _create_ledger(self, farmer, sale_order=None, mobile_payment=None, debit=100.0, credit=0.0, due_date=False):
         return self.env["agri.credit.ledger"].create({
             "farmer_id": farmer.id,
@@ -95,6 +131,86 @@ class TestAgriPayments(TransactionCase):
 
         other_provider_payment = self._create_payment(farmer, reference=reference, provider="airtel")
         self.assertEqual(other_provider_payment.provider, "airtel")
+
+    def test_provider_config_reports_sandbox_readiness(self):
+        provider = self._create_provider_config(provider="mpesa", ready=True)
+
+        self.assertEqual(provider.code, provider.code.upper())
+        self.assertEqual(provider.readiness_state, "ready_for_sandbox")
+        self.assertIn("sandbox", provider.readiness_message.lower())
+
+    def test_provider_config_reports_missing_configuration(self):
+        provider = self._create_provider_config(provider="airtel", ready=False)
+
+        self.assertEqual(provider.readiness_state, "missing_config")
+        self.assertIn("Missing", provider.readiness_message)
+
+    def test_gateway_event_creates_confirmed_mobile_payment(self):
+        region = self._create_region()
+        duka = self._create_duka(region)
+        farmer = self._create_farmer(region, duka=duka)
+        order = self._create_order(farmer, duka)
+        provider_config = self._create_provider_config(provider="mpesa")
+        event = self._create_gateway_event(
+            provider_config,
+            farmer=farmer,
+            sale_order=order,
+            reference="mpesa-gateway-001",
+            amount=250.0,
+        )
+
+        event.action_process_event()
+
+        self.assertEqual(event.processing_state, "payment_created")
+        self.assertTrue(event.mobile_payment_id)
+        self.assertEqual(event.mobile_payment_id.state, "confirmed")
+        self.assertEqual(event.mobile_payment_id.source, "gateway")
+        self.assertEqual(event.mobile_payment_id.reference, "MPESA-GATEWAY-001")
+        self.assertEqual(event.mobile_payment_id.provider_config_id, provider_config)
+        self.assertEqual(event.mobile_payment_id.gateway_event_id, event)
+        self.assertEqual(order.agri_mobile_reference, "MPESA-GATEWAY-001")
+
+    def test_gateway_event_requires_farmer_before_payment_creation(self):
+        provider_config = self._create_provider_config(provider="airtel")
+        event = self._create_gateway_event(provider_config, farmer=False, amount=100.0)
+
+        event.action_process_event()
+
+        self.assertEqual(event.processing_state, "failed")
+        self.assertIn("farmer", event.error_message.lower())
+        self.assertFalse(event.mobile_payment_id)
+
+    def test_gateway_event_matches_existing_mobile_payment_reference(self):
+        region = self._create_region()
+        farmer = self._create_farmer(region)
+        provider_config = self._create_provider_config(provider="mpesa")
+        payment = self._create_payment(farmer, reference="gateway-existing-001", provider="mpesa")
+        event = self._create_gateway_event(
+            provider_config,
+            farmer=farmer,
+            reference="gateway-existing-001",
+            amount=payment.amount,
+        )
+
+        event.action_process_event()
+
+        self.assertEqual(event.processing_state, "matched")
+        self.assertEqual(event.mobile_payment_id, payment)
+
+    def test_gateway_event_normalizes_reference_and_phone(self):
+        region = self._create_region()
+        farmer = self._create_farmer(region)
+        provider_config = self._create_provider_config(provider="mpesa")
+        event = self._create_gateway_event(
+            provider_config,
+            farmer=farmer,
+            reference="  abc123  ",
+            phone="0712 345 678",
+        )
+
+        self.assertEqual(event.external_reference, "ABC123")
+        self.assertEqual(event.normalized_phone, "254712345678")
+        self.assertIn("ABC123", event.idempotency_key)
 
     def test_mobile_payment_requires_farmer_to_match_sale_order(self):
         region = self._create_region()

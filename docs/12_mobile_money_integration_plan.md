@@ -17,6 +17,11 @@ Current implemented behavior:
 - Payments can move through draft, confirmed, reconciled, rejected, and reset flows.
 - Reconciled payments can create credit-ledger repayment entries.
 - Sale-order payment status can be updated from payment activity.
+- Payment provider configuration records can be maintained for M-Pesa, Airtel Money, bank, and other providers.
+- Gateway callback/event records can be staged before creating internal mobile payment records.
+- Gateway events use normalized external references and idempotency keys.
+- Gateway events can create confirmed internal mobile payments when linked to a farmer.
+- Gateway events can match existing internal mobile payments without duplicating records.
 
 This is the correct foundation for real provider integration because external callbacks should update stable internal records, not directly mutate sales or credit logic in an uncontrolled way.
 
@@ -43,16 +48,18 @@ Adding provider APIs before the internal payment and credit model is stable woul
 
 ### Internal domain models
 
-Existing model:
+Existing implemented models:
 
 - `agri.mobile.payment`
+- `agri.payment.provider.config`
+- `agri.payment.gateway.event`
 
-Proposed new models:
+Future proposed models:
 
-- `agri.payment.provider`
 - `agri.payment.transaction.log`
-- `agri.payment.callback.event`
 - `agri.payment.reconciliation.job`
+- `agri.payment.gateway.request`
+- `agri.payment.webhook.audit`
 
 ### Provider abstraction
 
@@ -235,3 +242,28 @@ Before live rollout:
 - Finance officer workflow is documented.
 - Reconciliation reports are available.
 - Accounting posting behavior is integrated or explicitly deferred.
+
+
+## Milestone 10C implementation checkpoint
+
+Milestone 10C adds the provider and gateway-event foundation needed before live M-Pesa or Airtel Money API calls.
+
+Implemented scope:
+
+- `agri.payment.provider.config` for provider configuration, environment, merchant identifiers, callback URLs, and secret references.
+- `agri.payment.gateway.event` for staged provider events, callback references, phone numbers, payloads, processing state, idempotency keys, and mobile-payment linkage.
+- Extended `agri.mobile.payment` with provider configuration, gateway event, source, and idempotency metadata.
+- Added provider and gateway event menus under Payments and Credit.
+- Added demo sandbox provider configurations for M-Pesa and Airtel Money.
+- Added tests for provider readiness, missing configuration, gateway event processing, farmer requirement, existing payment matching, and reference/phone normalization.
+
+Still intentionally not implemented:
+
+- Live M-Pesa Daraja HTTP calls.
+- Live Airtel Money HTTP calls.
+- Public Odoo HTTP controllers for callbacks.
+- Secret storage beyond references to environment or secret-manager keys.
+- Production credential onboarding.
+- Automated reconciliation jobs.
+
+This milestone narrows the gap between internal payment operations and live provider integration without introducing production secrets or untested external API behavior.

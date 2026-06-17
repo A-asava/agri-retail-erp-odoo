@@ -8,7 +8,10 @@
     "depends": ["agri_sales", "account"],
     "data": [
         "security/ir.model.access.csv",
+        "data/agri_payment_provider_demo.xml",
         "views/agri_payments_menus.xml",
+        "views/agri_payment_provider_config_views.xml",
+        "views/agri_payment_gateway_event_views.xml",
         "views/agri_mobile_payment_views.xml",
         "views/agri_credit_ledger_views.xml",
         "views/sale_order_payment_views.xml",

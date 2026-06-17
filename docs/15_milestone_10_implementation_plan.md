@@ -63,8 +63,8 @@ Validation:
 
 Status:
 
-- Implemented in the `agri_workspaces` addon.
-- Full validation still needs to be run in the developer environment after applying the drop-in package.
+- Complete.
+- Merged into `main` as the persona workspaces milestone.
 
 Goal:
 
@@ -242,3 +242,51 @@ Milestone 10 is complete when:
 - Production deployment requirements are documented.
 - Full custom suite passes.
 - README and PROJECT_STATUS reflect the new baseline.
+
+
+## Milestone 10C - Mobile money provider and gateway-event foundation
+
+Status:
+
+- Ready for local validation after applying the drop-in package.
+
+Goal:
+
+Move the payments module from simple internal reference tracking toward a safe live-integration foundation without calling external APIs yet.
+
+Why this milestone exists:
+
+Live M-Pesa and Airtel Money integrations require provider credentials, callback URLs, webhook controllers, idempotency handling, provider logs, retries, and reconciliation logic. Before adding live API calls, the system needs internal provider configuration and callback-event staging models.
+
+Deliverables:
+
+- Add `agri.payment.provider.config`.
+- Add `agri.payment.gateway.event`.
+- Extend `agri.mobile.payment` with provider configuration, gateway source, gateway event, and idempotency metadata.
+- Add provider readiness computation.
+- Add gateway event processing that can create confirmed mobile payments.
+- Add gateway event matching to avoid duplicate internal payments.
+- Add M-Pesa and Airtel Money sandbox provider demo records.
+- Add provider and gateway-event menus.
+- Add tests for readiness, missing configuration, gateway processing, farmer requirements, duplicate matching, and normalization.
+- Update README, mobile money plan, implementation plan, and project status.
+
+Validation required:
+
+- `python3 -m compileall addons`
+- `./scripts/update_modules.sh`
+- `./scripts/test_modules.sh agri_payments`
+- `./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces`
+
+Out of scope:
+
+- Real M-Pesa Daraja API calls.
+- Real Airtel Money API calls.
+- Public HTTP callback controllers.
+- Production secrets.
+- Automated bank/mobile-money reconciliation jobs.
+- Formal accounting postings.
+
+Expected result:
+
+The project can now truthfully say it has a payment-provider integration foundation, not merely manual mobile-money references.

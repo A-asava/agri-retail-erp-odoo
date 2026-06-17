@@ -8,7 +8,7 @@ This project demonstrates how Odoo can be extended into a domain-specific platfo
 
 The goal is to model a realistic rural retail workflow where farmers buy agricultural inputs through local dukas and field teams. The system connects operational records across the full chain:
 
-Core -> Inventory -> Product Catalog -> Sales -> Payments and Credit -> POS -> Reports -> Workspaces
+Core -> Inventory -> Product Catalog -> Sales -> Payments and Credit -> Payment Gateway Foundation -> POS -> Reports -> Workspaces
 
 The implementation is designed as a portfolio-grade engineering project, with modular Odoo addons, business constraints, demo data, automated tests, end-to-end acceptance coverage, CI validation, and persona-specific workspace navigation.
 
@@ -76,6 +76,9 @@ Mobile money and credit ledger module.
 Covers:
 
 * mobile payment references
+* payment provider configuration
+* gateway callback/event staging
+* idempotency keys for provider events
 * payment confirmation
 * payment reconciliation
 * credit ledger entries
@@ -237,6 +240,7 @@ The current validated mainline includes:
 * Test-driven hardening by milestone.
 * End-to-end acceptance test covering the full business flow.
 * Docker-backed GitHub Actions workflow for real Odoo module tests.
+* Mobile-money gateway-event staging with provider configuration and idempotency safeguards.
 * Controlled product synchronization strategy to avoid unsafe product-template writes.
 * Product sync readiness is surfaced directly in the input product model and UI.
 * POS placeholder assets replaced with frontend contract helpers and QWeb / OWL-ready template structure.

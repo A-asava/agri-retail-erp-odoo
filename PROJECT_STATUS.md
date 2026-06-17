@@ -2,26 +2,28 @@
 
 ## Current phase
 
-Milestone 10B: persona workspaces, role groups, and scoped actions.
+Milestone 10C: mobile money provider and gateway-event foundation.
 
 ## Current decision
 
-The project has a validated review-remediation baseline on `main`. The current production-readiness work adds a role-aware workspace layer so field agents, duka managers, inventory officers, finance officers, reporting users, and administrators have focused navigation paths through the ERP.
+The project now has a validated persona-workspace baseline on `main`. The next production-readiness step is to move mobile-money handling beyond manual reference tracking by adding provider configuration and gateway-event staging while still avoiding untested live external API calls.
 
 ## Reason
 
-The project has a strong backend workflow. The next professional gap is user experience by role: each operational persona needs focused menus, safe record access, and clear demo paths. The new workspace layer addresses that gap without prematurely creating demo login users that could trigger fragile partner/accounting schema side effects.
+Live M-Pesa and Airtel Money integrations require provider credentials, public callback URLs, webhook controllers, idempotency controls, retry handling, provider logs, and reconciliation workflows. Before adding real HTTP calls, the ERP needs safe internal provider and callback-event models that can normalize, stage, match, and process gateway events without duplicating payments.
 
 ## Current coding target
 
-1. Add the `agri_workspaces` addon.
-2. Register operational workspace personas.
-3. Add role groups for inventory, finance, POS cashier, and reporting users.
-4. Add persona-specific workspace menus and scoped actions.
-5. Add workspace tests.
-6. Update README, testing docs, and implementation roadmap.
-7. Run full module update and combined custom test suite with `agri_workspaces`.
-8. Commit and merge the milestone after validation.
+1. Add payment provider configuration records.
+2. Add gateway event staging records.
+3. Extend mobile payments with provider configuration, gateway event, source, and idempotency metadata.
+4. Add gateway event processing and existing-payment matching.
+5. Add sandbox provider demo records for M-Pesa and Airtel Money.
+6. Add provider and gateway-event views and menus.
+7. Add tests for provider readiness, gateway processing, matching, and normalization.
+8. Update README, mobile-money plan, implementation roadmap, and project status.
+9. Run module update and combined custom test suite.
+10. Commit and merge the milestone after validation.
 
 ## Checkpoint 1 - Bootstrap Baseline Complete
 
@@ -671,7 +673,7 @@ Git:
 
 ## Milestone 10B - Persona Workspaces, Role Groups, and Scoped Actions
 
-Status: Ready for local validation
+Status: Complete
 
 Scope:
 - Added new `agri_workspaces` addon.
@@ -707,12 +709,48 @@ Design Decision:
 - Reason: this Odoo database previously exposed accounting-related `res.partner` schema constraints. Since `res.users` creation can create or require partner records, demo login users should be created only after partner/accounting schema review.
 - Milestone 10B therefore implements role groups, persona registry, workspaces, action domains, and tests without introducing fragile login-user XML data.
 
+Validation:
+- bash scripts/scaffold_check.sh returned 0.
+- python3 -m compileall addons returned 0.
+- ./scripts/update_modules.sh returned 0.
+- ./scripts/test_modules.sh agri_workspaces returned 0.
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces returned 0.
+
+Git:
+- Commit: bde0c98 Add persona workspaces and role navigation
+- Merge commit: fb93337 Merge persona workspaces milestone
+
+
+
+## Milestone 10C - Mobile Money Provider and Gateway-Event Foundation
+
+Status: Ready for local validation
+
+Scope:
+- Added `agri.payment.provider.config` for M-Pesa, Airtel Money, bank, and other provider configurations.
+- Added provider environment tracking for sandbox and production.
+- Added provider readiness state and readiness message computation.
+- Added provider fields for merchant identifier, callback URLs, and secret references.
+- Added `agri.payment.gateway.event` for staged gateway callbacks/imported provider events.
+- Added gateway event fields for external reference, transaction identifiers, phone, amount, farmer, sale order, raw payload, processing state, and idempotency key.
+- Extended `agri.mobile.payment` with provider configuration, gateway event, source, and idempotency metadata.
+- Added gateway event processing that creates confirmed mobile payments when a farmer is linked.
+- Added gateway event matching so existing mobile payments are reused instead of duplicated.
+- Added sandbox provider demo records for M-Pesa and Airtel Money.
+- Added provider configuration and gateway event menus under Payments and Credit.
+- Added tests for provider readiness, missing configuration, gateway payment creation, farmer requirement, existing-payment matching, and reference/phone normalization.
+- Updated README, mobile-money plan, and Milestone 10 implementation plan.
+
+Design Decision:
+- Live M-Pesa Daraja and Airtel Money API calls remain intentionally deferred.
+- Reason: production API calls require credentials, public callback URLs, controller routing, provider approval, secret storage, retry handling, and reconciliation monitoring.
+- This milestone adds the safe internal integration foundation first, so future HTTP adapters can plug into tested provider/event/payment models.
+
 Validation Required After Applying Drop-In Zip:
 - python3 -m compileall addons
 - ./scripts/update_modules.sh
-- ./scripts/test_modules.sh agri_workspaces
+- ./scripts/test_modules.sh agri_payments
 - ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
 
 Git:
 - Pending local validation and commit.
-

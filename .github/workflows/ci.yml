@@ -55,7 +55,7 @@ jobs:
         run: ./scripts/update_modules.sh
 
       - name: Run full custom Odoo test suite
-        run: ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+        run: ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
 
       - name: Upload Odoo logs
         if: always()

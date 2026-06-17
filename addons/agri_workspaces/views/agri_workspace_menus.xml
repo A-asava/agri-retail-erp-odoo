@@ -1,0 +1,128 @@
+<odoo>
+    <!-- Field Agent workspace -->
+    <record id="action_agri_workspace_field_agent_farmers" model="ir.actions.act_window">
+        <field name="name">My Farmers</field>
+        <field name="res_model">agri.farmer</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('field_agent_id.user_id', '=', uid)]</field>
+        <field name="context">{'search_default_active_farmers': 1}</field>
+    </record>
+
+    <record id="action_agri_workspace_field_agent_groups" model="ir.actions.act_window">
+        <field name="name">My Farmer Groups</field>
+        <field name="res_model">agri.farmer.group</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('field_agent_id.user_id', '=', uid)]</field>
+        <field name="context">{'search_default_active_groups': 1}</field>
+    </record>
+
+    <menuitem id="menu_agri_workspace_field_agent" name="Field Agent Workspace" parent="agri_core.menu_agri_root" sequence="12" groups="agri_core.group_agri_field_agent"/>
+    <menuitem id="menu_agri_workspace_field_agent_farmers" name="My Farmers" parent="menu_agri_workspace_field_agent" action="action_agri_workspace_field_agent_farmers" sequence="10" groups="agri_core.group_agri_field_agent"/>
+    <menuitem id="menu_agri_workspace_field_agent_groups" name="My Farmer Groups" parent="menu_agri_workspace_field_agent" action="action_agri_workspace_field_agent_groups" sequence="20" groups="agri_core.group_agri_field_agent"/>
+    <menuitem id="menu_agri_workspace_field_agent_stock_counts" name="Record Stock Counts" parent="menu_agri_workspace_field_agent" action="agri_inventory.action_agri_duka_stock_observation" sequence="30" groups="agri_core.group_agri_field_agent"/>
+
+    <!-- Duka Manager workspace -->
+    <record id="action_agri_workspace_duka_my_dukas" model="ir.actions.act_window">
+        <field name="name">My Dukas</field>
+        <field name="res_model">agri.duka</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('manager_user_id', '=', uid)]</field>
+        <field name="context">{'search_default_active_dukas': 1}</field>
+    </record>
+
+    <record id="action_agri_workspace_duka_farmers" model="ir.actions.act_window">
+        <field name="name">My Duka Farmers</field>
+        <field name="res_model">agri.farmer</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('preferred_duka_id.manager_user_id', '=', uid)]</field>
+        <field name="context">{'search_default_active_farmers': 1}</field>
+    </record>
+
+    <record id="action_agri_workspace_duka_stock_policies" model="ir.actions.act_window">
+        <field name="name">My Duka Stock Policies</field>
+        <field name="res_model">agri.stock.policy</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('duka_id.manager_user_id', '=', uid)]</field>
+    </record>
+
+    <record id="action_agri_workspace_duka_stock_observations" model="ir.actions.act_window">
+        <field name="name">My Duka Stock Observations</field>
+        <field name="res_model">agri.duka.stock.observation</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('duka_id.manager_user_id', '=', uid)]</field>
+    </record>
+
+    <record id="action_agri_workspace_duka_sales" model="ir.actions.act_window">
+        <field name="name">My Duka Sales</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('agri_duka_id.manager_user_id', '=', uid)]</field>
+    </record>
+
+    <record id="action_agri_workspace_duka_pos_orders" model="ir.actions.act_window">
+        <field name="name">My Duka POS Orders</field>
+        <field name="res_model">pos.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('agri_duka_id.manager_user_id', '=', uid)]</field>
+    </record>
+
+    <menuitem id="menu_agri_workspace_duka" name="Duka Manager Workspace" parent="agri_core.menu_agri_root" sequence="14" groups="agri_core.group_agri_duka_manager"/>
+    <menuitem id="menu_agri_workspace_duka_my_dukas" name="My Dukas" parent="menu_agri_workspace_duka" action="action_agri_workspace_duka_my_dukas" sequence="10" groups="agri_core.group_agri_duka_manager"/>
+    <menuitem id="menu_agri_workspace_duka_farmers" name="My Duka Farmers" parent="menu_agri_workspace_duka" action="action_agri_workspace_duka_farmers" sequence="20" groups="agri_core.group_agri_duka_manager"/>
+    <menuitem id="menu_agri_workspace_duka_stock_policies" name="Stock Policies" parent="menu_agri_workspace_duka" action="action_agri_workspace_duka_stock_policies" sequence="30" groups="agri_core.group_agri_duka_manager"/>
+    <menuitem id="menu_agri_workspace_duka_stock_observations" name="Stock Observations" parent="menu_agri_workspace_duka" action="action_agri_workspace_duka_stock_observations" sequence="40" groups="agri_core.group_agri_duka_manager"/>
+    <menuitem id="menu_agri_workspace_duka_sales" name="Duka Sales" parent="menu_agri_workspace_duka" action="action_agri_workspace_duka_sales" sequence="50" groups="agri_core.group_agri_duka_manager"/>
+    <menuitem id="menu_agri_workspace_duka_pos_orders" name="POS Orders" parent="menu_agri_workspace_duka" action="action_agri_workspace_duka_pos_orders" sequence="60" groups="agri_core.group_agri_duka_manager"/>
+
+    <!-- Inventory workspace -->
+    <record id="action_agri_workspace_inventory_stockouts" model="ir.actions.act_window">
+        <field name="name">Stockouts</field>
+        <field name="res_model">agri.duka.stock.observation</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'stockout')]</field>
+    </record>
+
+    <record id="action_agri_workspace_inventory_reorder_signals" model="ir.actions.act_window">
+        <field name="name">Reorder Signals</field>
+        <field name="res_model">agri.duka.stock.observation</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', 'in', ('stockout', 'low'))]</field>
+    </record>
+
+    <menuitem id="menu_agri_workspace_inventory" name="Inventory Officer Workspace" parent="agri_core.menu_agri_root" sequence="16" groups="agri_core.group_agri_inventory_officer"/>
+    <menuitem id="menu_agri_workspace_inventory_policies" name="Stock Policies" parent="menu_agri_workspace_inventory" action="agri_inventory.action_agri_stock_policy" sequence="10" groups="agri_core.group_agri_inventory_officer"/>
+    <menuitem id="menu_agri_workspace_inventory_observations" name="Stock Observations" parent="menu_agri_workspace_inventory" action="agri_inventory.action_agri_duka_stock_observation" sequence="20" groups="agri_core.group_agri_inventory_officer"/>
+    <menuitem id="menu_agri_workspace_inventory_stockouts" name="Stockouts" parent="menu_agri_workspace_inventory" action="action_agri_workspace_inventory_stockouts" sequence="30" groups="agri_core.group_agri_inventory_officer"/>
+    <menuitem id="menu_agri_workspace_inventory_reorders" name="Reorder Signals" parent="menu_agri_workspace_inventory" action="action_agri_workspace_inventory_reorder_signals" sequence="40" groups="agri_core.group_agri_inventory_officer"/>
+    <menuitem id="menu_agri_workspace_inventory_catalog" name="Input Catalog" parent="menu_agri_workspace_inventory" action="agri_inventory.action_agri_input_product" sequence="50" groups="agri_core.group_agri_inventory_officer"/>
+
+    <!-- Finance workspace -->
+    <record id="action_agri_workspace_finance_payments_to_reconcile" model="ir.actions.act_window">
+        <field name="name">Payments to Reconcile</field>
+        <field name="res_model">agri.mobile.payment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', 'in', ('draft', 'confirmed'))]</field>
+    </record>
+
+    <record id="action_agri_workspace_finance_open_credit" model="ir.actions.act_window">
+        <field name="name">Open Credit Balances</field>
+        <field name="res_model">agri.credit.ledger</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', 'in', ('open', 'partially_paid', 'overdue'))]</field>
+    </record>
+
+    <menuitem id="menu_agri_workspace_finance" name="Finance Workspace" parent="agri_core.menu_agri_root" sequence="18" groups="agri_core.group_agri_finance_officer"/>
+    <menuitem id="menu_agri_workspace_finance_payments" name="Mobile Payments" parent="menu_agri_workspace_finance" action="agri_payments.action_agri_mobile_payment" sequence="10" groups="agri_core.group_agri_finance_officer"/>
+    <menuitem id="menu_agri_workspace_finance_to_reconcile" name="Payments to Reconcile" parent="menu_agri_workspace_finance" action="action_agri_workspace_finance_payments_to_reconcile" sequence="20" groups="agri_core.group_agri_finance_officer"/>
+    <menuitem id="menu_agri_workspace_finance_credit" name="Credit Ledger" parent="menu_agri_workspace_finance" action="agri_payments.action_agri_credit_ledger" sequence="30" groups="agri_core.group_agri_finance_officer"/>
+    <menuitem id="menu_agri_workspace_finance_open_credit" name="Open Credit Balances" parent="menu_agri_workspace_finance" action="action_agri_workspace_finance_open_credit" sequence="40" groups="agri_core.group_agri_finance_officer"/>
+
+    <!-- Reporting and administration workspace -->
+    <menuitem id="menu_agri_workspace_reporting" name="Reporting Workspace" parent="agri_core.menu_agri_root" sequence="88" groups="agri_core.group_agri_reporting_user,agri_core.group_agri_operations_manager"/>
+    <menuitem id="menu_agri_workspace_reporting_snapshots" name="Operational Snapshots" parent="menu_agri_workspace_reporting" action="agri_reports.action_agri_operational_snapshot" sequence="10" groups="agri_core.group_agri_reporting_user,agri_core.group_agri_operations_manager"/>
+    <menuitem id="menu_agri_workspace_reporting_farmers" name="Farmer Register" parent="menu_agri_workspace_reporting" action="agri_core.action_agri_farmer" sequence="20" groups="agri_core.group_agri_reporting_user,agri_core.group_agri_operations_manager"/>
+    <menuitem id="menu_agri_workspace_reporting_credit" name="Credit Ledger" parent="menu_agri_workspace_reporting" action="agri_payments.action_agri_credit_ledger" sequence="30" groups="agri_core.group_agri_reporting_user,agri_core.group_agri_operations_manager"/>
+
+    <menuitem id="menu_agri_workspace_admin" name="Workspace Administration" parent="agri_core.menu_agri_root" sequence="95" groups="agri_core.group_agri_admin"/>
+    <menuitem id="menu_agri_workspace_personas" name="Workspace Personas" parent="menu_agri_workspace_admin" action="action_agri_workspace_persona" sequence="10" groups="agri_core.group_agri_admin"/>
+</odoo>

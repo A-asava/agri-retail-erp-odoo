@@ -1,0 +1,76 @@
+<odoo>
+    <record id="view_agri_workspace_persona_search" model="ir.ui.view">
+        <field name="name">agri.workspace.persona.search</field>
+        <field name="model">agri.workspace.persona</field>
+        <field name="arch" type="xml">
+            <search string="Search Workspace Personas">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="persona_type"/>
+                <field name="primary_group_id"/>
+                <filter string="Active" name="active_personas" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="archived_personas" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Persona Type" name="group_persona_type" context="{'group_by': 'persona_type'}"/>
+                    <filter string="Primary Group" name="group_primary_group" context="{'group_by': 'primary_group_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_agri_workspace_persona_tree" model="ir.ui.view">
+        <field name="name">agri.workspace.persona.list</field>
+        <field name="model">agri.workspace.persona</field>
+        <field name="arch" type="xml">
+            <list string="Workspace Personas">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="persona_type"/>
+                <field name="primary_group_id"/>
+                <field name="menu_summary"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_agri_workspace_persona_form" model="ir.ui.view">
+        <field name="name">agri.workspace.persona.form</field>
+        <field name="model">agri.workspace.persona</field>
+        <field name="arch" type="xml">
+            <form string="Workspace Persona">
+                <sheet>
+                    <group>
+                        <group string="Persona">
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="persona_type"/>
+                            <field name="primary_group_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Workspace Summary">
+                            <field name="menu_summary"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Workflow">
+                            <field name="workflow_summary"/>
+                        </page>
+                        <page string="Implementation Notes">
+                            <field name="implementation_notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_agri_workspace_persona" model="ir.actions.act_window">
+        <field name="name">Workspace Personas</field>
+        <field name="res_model">agri.workspace.persona</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_agri_workspace_persona_search"/>
+        <field name="context">{'search_default_active_personas': 1}</field>
+    </record>
+</odoo>

@@ -153,7 +153,7 @@ The demo catalog intentionally avoids creating new Odoo product-template fixture
 Run these before demo:
 
     ./scripts/update_modules.sh
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
 
 Expected result: both commands return exit code 0.
 

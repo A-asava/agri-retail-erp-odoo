@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_agri_workspace_persona_user,agri.workspace.persona user,model_agri_workspace_persona,agri_core.group_agri_user,1,0,0,0
+access_agri_workspace_persona_operations_manager,agri.workspace.persona operations manager,model_agri_workspace_persona,agri_core.group_agri_operations_manager,1,1,1,0
+access_agri_workspace_persona_admin,agri.workspace.persona admin,model_agri_workspace_persona,agri_core.group_agri_admin,1,1,1,1

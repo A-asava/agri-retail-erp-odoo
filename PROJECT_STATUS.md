@@ -2,32 +2,26 @@
 
 ## Current phase
 
-Milestone 10A: production readiness planning and implementation roadmap.
+Milestone 10B: persona workspaces, role groups, and scoped actions.
 
 ## Current decision
 
-The project has a validated v0.9.0 review-remediation baseline on `main`. The next phase is production-readiness hardening: users and scoped views, formal accounting integration, mobile-money provider architecture, Odoo OWL/POS frontend professionalization, and production deployment readiness.
+The project has a validated review-remediation baseline on `main`. The current production-readiness work adds a role-aware workspace layer so field agents, duka managers, inventory officers, finance officers, reporting users, and administrators have focused navigation paths through the ERP.
 
 ## Reason
 
-External review remediation is complete. The next professional questions are now clear and should be handled deliberately:
-
-* Who are the real Odoo login users, and what should each role see?
-* How should operational payments and credit become formal accounting records?
-* How should M-Pesa and Airtel Money connect without destabilizing payment logic?
-* How should the POS and Odoo frontend move from backend-aware views to a polished user experience?
-* What remains before production deployment?
+The project has a strong backend workflow. The next professional gap is user experience by role: each operational persona needs focused menus, safe record access, and clear demo paths. The new workspace layer addresses that gap without prematurely creating demo login users that could trigger fragile partner/accounting schema side effects.
 
 ## Current coding target
 
-1. Add production-readiness gap analysis.
-2. Add user roles and persona-specific views plan.
-3. Add mobile-money integration plan for M-Pesa and Airtel Money provider architecture.
-4. Add accounting integration plan for journals, receivables, invoices/account moves, and OCA evaluation.
-5. Add Odoo frontend, OWL, and POS professionalization plan.
-6. Add Milestone 10 implementation plan.
-7. Update README documentation index and status.
-8. Validate documentation package and commit Milestone 10A.
+1. Add the `agri_workspaces` addon.
+2. Register operational workspace personas.
+3. Add role groups for inventory, finance, POS cashier, and reporting users.
+4. Add persona-specific workspace menus and scoped actions.
+5. Add workspace tests.
+6. Update README, testing docs, and implementation roadmap.
+7. Run full module update and combined custom test suite with `agri_workspaces`.
+8. Commit and merge the milestone after validation.
 
 ## Checkpoint 1 - Bootstrap Baseline Complete
 
@@ -654,29 +648,71 @@ Validation:
 
 Git:
 
-* Commit: 4d689fe Address review feedback on CI POS and product sync
-* Merge: c96b012 Merge review remediation milestone
+* Pending commit after final validation.
 
-## Milestone 10A - Production Readiness Planning Pack
+## Milestone 10A - Production Readiness Roadmap Documentation
 
-Status: Ready for Validation
+Status: Complete
 
 Scope:
+- Added production-readiness gap analysis.
+- Added user roles and persona views plan.
+- Added mobile money integration plan.
+- Added accounting integration plan.
+- Added Odoo frontend/OWL/POS plan.
+- Added Milestone 10 implementation plan.
+- Updated README and project status documentation.
 
-* Added production-readiness gap analysis for live mobile money, role-based users, OWL/POS frontend work, accounting, deployment, security, and observability.
-* Added user roles and persona-specific views plan covering administrators, operations managers, duka managers, field agents, inventory officers, finance officers, POS cashiers, and reporting users.
-* Added mobile-money integration plan for a provider abstraction layer, M-Pesa and Airtel Money adapters, callback handling, idempotency, transaction logs, and reconciliation dashboards.
-* Added accounting integration plan distinguishing operational finance from formal accounting and defining a staged path toward journals, invoices/account moves, receivables, mobile-payment postings, and OCA accounting evaluation.
-* Added Odoo frontend, OWL, and POS professionalization plan for role workspaces, cashier context, farmer selection, duka guard, mobile-reference capture, stock warnings, and credit warnings.
-* Added Milestone 10 implementation plan with sub-milestones for users/views, accounting, mobile money, POS/OWL frontend, and production deployment.
-* Updated README documentation index and status to reflect the v0.9.0 baseline and the Milestone 10 roadmap.
-
-Validation Required:
-
-* python3 -m compileall addons
-* ./scripts/update_modules.sh
-* ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+Validation:
+- python3 -m compileall addons returned 0.
 
 Git:
+- Commit: 7a3251e Document production readiness roadmap
 
-* Pending commit after validation.
+## Milestone 10B - Persona Workspaces, Role Groups, and Scoped Actions
+
+Status: Ready for local validation
+
+Scope:
+- Added new `agri_workspaces` addon.
+- Added `agri.workspace.persona` model for the workspace persona registry.
+- Registered eight personas:
+  - Agri Administrator
+  - Operations Manager
+  - Duka Manager
+  - Field Agent
+  - Inventory Officer
+  - Finance Officer
+  - POS Cashier
+  - Reporting User
+- Added new operational groups:
+  - Agri Inventory Officer
+  - Agri Finance Officer
+  - Agri POS Cashier
+  - Agri Reporting User
+- Added Field Agent Workspace.
+- Added Duka Manager Workspace.
+- Added Inventory Officer Workspace.
+- Added Finance Workspace.
+- Added Reporting Workspace.
+- Added Workspace Administration.
+- Added scoped actions using the logged-in user where applicable.
+- Added focused operational queues for stockouts, reorder signals, payments to reconcile, and open credit balances.
+- Added tests for personas, groups, actions, and scoped domains.
+- Updated scripts and CI module lists to include `agri_workspaces`.
+- Updated README and Milestone 10 documentation.
+
+Design Decision:
+- Real demo login users remain intentionally deferred.
+- Reason: this Odoo database previously exposed accounting-related `res.partner` schema constraints. Since `res.users` creation can create or require partner records, demo login users should be created only after partner/accounting schema review.
+- Milestone 10B therefore implements role groups, persona registry, workspaces, action domains, and tests without introducing fragile login-user XML data.
+
+Validation Required After Applying Drop-In Zip:
+- python3 -m compileall addons
+- ./scripts/update_modules.sh
+- ./scripts/test_modules.sh agri_workspaces
+- ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
+
+Git:
+- Pending local validation and commit.
+

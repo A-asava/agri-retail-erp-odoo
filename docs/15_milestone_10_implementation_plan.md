@@ -32,7 +32,7 @@ The current baseline includes:
 
 Status:
 
-- Ready for implementation.
+- Complete.
 
 Scope:
 
@@ -59,31 +59,48 @@ Validation:
 - No code behavior change.
 - Optional compile check remains safe.
 
-## Milestone 10B - Demo users, roles, and scoped views
+## Milestone 10B - Persona workspaces, role groups, and scoped actions
+
+Status:
+
+- Implemented in the `agri_workspaces` addon.
+- Full validation still needs to be run in the developer environment after applying the drop-in package.
 
 Goal:
 
-Create a realistic user layer for demonstrations and future production hardening.
+Create a realistic role-aware workspace layer for demonstrations and future production hardening without prematurely creating fragile demo login users.
 
 Deliverables:
 
-- Demo user data file.
-- Role/group assignment data.
+- `agri_workspaces` addon.
+- Workspace persona registry model.
+- Eight persona registry records.
+- New role groups for inventory, finance, POS cashier, and reporting.
 - Role-specific menu actions.
-- Duka manager workspace.
-- Field agent workspace.
-- Finance officer workspace.
-- Inventory officer workspace.
-- Operations manager workspace.
-- Record-rule plan implementation.
-- Tests for access and visibility.
+- Duka Manager Workspace.
+- Field Agent Workspace.
+- Finance Workspace.
+- Inventory Officer Workspace.
+- Reporting Workspace.
+- Workspace Administration.
+- Scoped action domains for duka and field-agent workflows.
+- Tests for personas, groups, actions, and domains.
+
+Deferred intentionally:
+
+- Demo login user creation.
+- Strict global record rules.
+
+These are deferred because `res.users` creation can trigger `res.partner` creation, and this database previously showed accounting-related partner schema constraints. Login users and record rules should be added after partner/accounting schema review.
 
 Acceptance criteria:
 
-- Demo users can log in.
-- Each role sees relevant menus.
-- Restricted users cannot access unrelated records.
-- Combined custom suite passes.
+- `agri_workspaces` installs.
+- Workspace persona records exist.
+- New groups exist.
+- Role workspaces and action domains load.
+- Full custom suite passes with `agri_workspaces` included.
+- Real demo login users remain a documented next step.
 
 ## Milestone 10C - Accounting integration foundation
 
@@ -195,7 +212,7 @@ Run after each implementation sub-milestone:
 
     python3 -m compileall addons
     ./scripts/update_modules.sh
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
 
 Run targeted tests when a specific module changes:
 
@@ -205,12 +222,13 @@ Run targeted tests when a specific module changes:
     ./scripts/test_modules.sh agri_payments
     ./scripts/test_modules.sh agri_pos
     ./scripts/test_modules.sh agri_reports
+    ./scripts/test_modules.sh agri_workspaces
 
 ## Interview defense for this milestone
 
 If asked why the project does not yet have full M-Pesa, Airtel, accounting, and OWL frontend, answer:
 
-The project already has a validated operational ERP foundation. I intentionally built and tested the core business workflow before integrating external payment APIs, formal accounting postings, and custom POS frontend work. Milestone 10 is the productionization phase: users and views first, then accounting, then provider integration, then frontend professionalization. That sequence reduces risk because each later integration connects to stable internal models.
+The project already has a validated operational ERP foundation. I intentionally built and tested the core business workflow before integrating external payment APIs, formal accounting postings, and custom POS frontend work. Milestone 10 starts productionization by adding role-aware workspaces and persona documentation without prematurely creating fragile demo login users. Accounting, provider integration, and deeper frontend work will connect to this stable internal structure.
 
 ## Definition of done for Milestone 10
 

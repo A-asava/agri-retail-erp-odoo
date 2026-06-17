@@ -106,7 +106,7 @@ Run one module test suite:
 Run the full custom suite:
 
 ```
-./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
 ```
 
 Internally, the test script runs Odoo with:
@@ -126,7 +126,7 @@ GitHub Actions validates the project in three layers:
 The Odoo CI job runs the same command used locally:
 
 ```
-./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
 ```
 
 The CI workflow also runs:

@@ -95,7 +95,7 @@ The project includes targeted module tests and a combined custom suite.
 
 Run all custom tests:
 
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
 
 Run reporting and acceptance tests:
 
@@ -177,7 +177,7 @@ Before presenting:
 
     git status --short
     ./scripts/update_modules.sh
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
 
 Expected result:
 

@@ -15,3 +15,7 @@ access_agri_input_category_admin,agri.input.category admin,model_agri_input_cate
 access_agri_input_product_user,agri.input.product user,model_agri_input_product,agri_core.group_agri_user,1,0,0,0
 access_agri_input_product_operations_manager,agri.input.product operations manager,model_agri_input_product,agri_core.group_agri_operations_manager,1,1,1,0
 access_agri_input_product_admin,agri.input.product admin,model_agri_input_product,agri_core.group_agri_admin,1,1,1,1
+access_agri_stock_policy_inventory_officer,agri.stock.policy inventory officer,model_agri_stock_policy,agri_core.group_agri_inventory_officer,1,1,1,0
+access_agri_duka_stock_observation_inventory_officer,agri.duka.stock.observation inventory officer,model_agri_duka_stock_observation,agri_core.group_agri_inventory_officer,1,1,1,0
+access_agri_input_category_inventory_officer,agri.input.category inventory officer,model_agri_input_category,agri_core.group_agri_inventory_officer,1,0,0,0
+access_agri_input_product_inventory_officer,agri.input.product inventory officer,model_agri_input_product,agri_core.group_agri_inventory_officer,1,0,0,0

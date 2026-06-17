@@ -1,3 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_agri_operational_snapshot_ops_manager,access.agri.operational.snapshot.ops.manager,model_agri_operational_snapshot,agri_core.group_agri_operations_manager,1,1,1,1
 access_agri_operational_snapshot_admin,access.agri.operational.snapshot.admin,model_agri_operational_snapshot,agri_core.group_agri_admin,1,1,1,1
+access_agri_operational_snapshot_reporting_user,access.agri.operational.snapshot.reporting.user,model_agri_operational_snapshot,agri_core.group_agri_reporting_user,1,0,0,0

@@ -1,10 +1,10 @@
-# User Roles and Persona-Specific Views Plan
+# User Roles and Persona-Specific Views
 
 ## Purpose
 
-This document defines the user and view strategy for turning the current Agri Retail ERP backend into a role-aware operational system.
+This document defines the user and view strategy for turning the Agri Retail ERP backend into a role-aware operational system.
 
-The project currently has security groups, model access controls, and functional backend views. The next step is to create a polished set of demo users, record rules, role-specific menus, and persona-focused workflows.
+The project now has security groups, model access controls, backend views, a workspace persona registry, and persona-specific menus through the `agri_workspaces` addon.
 
 ## Important distinction
 
@@ -25,12 +25,55 @@ Business actors already exist in the domain:
 - Finance/payment records.
 - Stock observations.
 
-Odoo login users need further hardening:
+Odoo login users are supported through security groups and scoped workspace actions, but the project still intentionally avoids auto-creating demo login users in XML. Earlier work exposed that this Odoo database can contain accounting-related `res.partner` schema constraints. Because Odoo users create or link partners, demo login users should be added only after the partner/accounting schema is stabilized.
 
-- Demo users need to be created.
-- Users need to be assigned to security groups.
-- Users need scoped access to records.
-- Users need role-specific menus and views.
+## Implemented in Milestone 10A
+
+Milestone 10A adds the `agri_workspaces` addon.
+
+Implemented deliverables:
+
+- Workspace persona registry model: `agri.workspace.persona`.
+- Eight registered personas.
+- New operational security groups:
+  - Agri Inventory Officer.
+  - Agri Finance Officer.
+  - Agri POS Cashier.
+  - Agri Reporting User.
+- Field Agent Workspace.
+- Duka Manager Workspace.
+- Inventory Officer Workspace.
+- Finance Workspace.
+- Reporting Workspace.
+- Workspace Administration menu.
+- Scoped actions using the logged-in user where safe:
+  - My Farmers.
+  - My Farmer Groups.
+  - My Dukas.
+  - My Duka Farmers.
+  - My Duka Stock Policies.
+  - My Duka Stock Observations.
+  - My Duka Sales.
+  - My Duka POS Orders.
+- Exception-focused operational queues:
+  - Stockouts.
+  - Reorder Signals.
+  - Payments to Reconcile.
+  - Open Credit Balances.
+- Tests confirming personas, groups, actions, and scoped domains are installed.
+
+## Implemented personas
+
+| Persona | Primary group | Workspace coverage |
+|---|---|---|
+| Agri Administrator | Agri Administrator | Workspace administration and full Agri Retail ERP access |
+| Operations Manager | Agri Operations Manager | Reports, drill-downs, and cross-module oversight |
+| Duka Manager | Agri Duka Manager | My dukas, farmers, stock, sales, and POS records |
+| Field Agent | Agri Field Agent | My farmers, my farmer groups, and stock count entry |
+| Inventory Officer | Agri Inventory Officer | Stock policies, observations, stockouts, reorder signals, and catalog |
+| Finance Officer | Agri Finance Officer | Mobile payments, reconciliation, credit ledger, and open balances |
+| POS Cashier | Agri POS Cashier | Agri POS role marker for cashier-facing POS hardening |
+| Reporting User | Agri Reporting User | Read-focused operational snapshots and monitoring |
 
 ## Target user roles
 
@@ -43,22 +86,11 @@ Purpose:
 - Assign users and roles.
 - Access all records.
 
-Typical actions:
+Implemented views:
 
-- Create regions.
-- Create dukas.
-- Create field agents.
-- Configure input categories and products.
-- Configure security groups.
-- Review all reports.
-
-Required views:
-
-- Full configuration menus.
-- Region and duka management.
-- User setup guide.
-- Product synchronization status views.
-- Global operational snapshots.
+- Workspace Administration.
+- Workspace Personas.
+- Existing core, inventory, sales, payments, POS, and reporting menus through administrative access.
 
 ### 2. Operations Manager
 
@@ -67,20 +99,13 @@ Purpose:
 - Oversee field operations across regions and dukas.
 - Monitor sales, inventory, payments, and credit health.
 
-Typical actions:
+Implemented views:
 
-- Review operational snapshots.
-- Drill down into stockouts and overdue credit.
-- Review duka performance.
-- Monitor field-agent activity.
-
-Required views:
-
-- Operations dashboard.
-- Operational snapshots.
-- Stockout and reorder-signal views.
-- Credit-health views.
-- Duka and region filters.
+- Existing operational reports.
+- Reporting Workspace.
+- Operational Snapshots.
+- Farmer Register.
+- Credit Ledger.
 
 ### 3. Duka Manager
 
@@ -89,22 +114,17 @@ Purpose:
 - Manage one or more dukas.
 - Monitor local stock, sales, POS orders, and pickup/delivery status.
 
-Typical actions:
+Implemented views:
 
-- Review duka stock policies.
-- Record or review stock observations.
-- Confirm local sale readiness.
-- Review local POS orders.
-- Review duka payment and credit status.
+- Duka Manager Workspace.
+- My Dukas.
+- My Duka Farmers.
+- Stock Policies.
+- Stock Observations.
+- Duka Sales.
+- POS Orders.
 
-Required views:
-
-- My Duka dashboard.
-- My stock policies.
-- My stock observations.
-- My sale orders.
-- My POS orders.
-- My reorder alerts.
+Scoped actions use the current logged-in user through `manager_user_id` on the duka.
 
 ### 4. Field Agent
 
@@ -112,21 +132,14 @@ Purpose:
 
 - Register farmers and support field sales workflows.
 
-Typical actions:
+Implemented views:
 
-- Register farmers.
-- Assign farmers to groups.
-- Capture farmer status and credit status.
-- Support farmer orders.
-- Review farmer purchase history.
+- Field Agent Workspace.
+- My Farmers.
+- My Farmer Groups.
+- Record Stock Counts.
 
-Required views:
-
-- My farmers.
-- New farmer form.
-- Farmer group list.
-- Farmer order history.
-- Field-agent activity list.
+Scoped actions use the current logged-in user through `field_agent_id.user_id`.
 
 ### 5. Inventory Officer
 
@@ -134,22 +147,14 @@ Purpose:
 
 - Manage input catalog, stock policies, and observations.
 
-Typical actions:
+Implemented views:
 
-- Maintain input categories.
-- Maintain input products.
-- Review product sync status.
-- Configure stock thresholds.
-- Record observations.
-- Investigate low stock or stockout.
-
-Required views:
-
-- Input catalog.
-- Product sync readiness filters.
-- Stock policies.
-- Stock observations.
-- Low stock and stockout action views.
+- Inventory Officer Workspace.
+- Stock Policies.
+- Stock Observations.
+- Stockouts.
+- Reorder Signals.
+- Input Catalog.
 
 ### 6. Finance Officer
 
@@ -157,23 +162,13 @@ Purpose:
 
 - Manage payments, reconciliation, and credit records.
 
-Typical actions:
+Implemented views:
 
-- Confirm mobile payment references.
-- Reconcile payments.
-- Reject invalid payments.
-- Review credit ledger balances.
-- Review overdue or partially paid credit.
-
-Required views:
-
-- Mobile payments dashboard.
-- Draft payments.
-- Confirmed payments.
-- Reconciled payments.
-- Rejected payments.
-- Credit ledger.
-- Overdue credit.
+- Finance Workspace.
+- Mobile Payments.
+- Payments to Reconcile.
+- Credit Ledger.
+- Open Credit Balances.
 
 ### 7. POS Cashier
 
@@ -181,23 +176,16 @@ Purpose:
 
 - Process shop transactions at the duka.
 
-Typical actions:
+Current implementation:
 
-- Start POS session.
-- Select duka context.
-- Select or capture farmer context.
-- Add agri input products.
-- Capture mobile reference.
-- Process cash, mobile, credit, or mixed sale.
+- Security group marker added.
+- Persona registry entry added.
+- POS backend and frontend contract assets already exist from Milestone 9A.
 
-Required views:
+Remaining work:
 
-- POS screen with agri context.
-- Farmer badge.
-- Duka badge.
-- Mobile reference input.
-- Stock warning display.
-- Credit warning display.
+- Add standard Odoo POS user permission mapping during actual user creation.
+- Build deeper OWL/POS cashier interface in the POS frontend milestone.
 
 ### 8. Reporting User
 
@@ -205,22 +193,18 @@ Purpose:
 
 - Review operational reports without full write access.
 
-Typical actions:
+Implemented views:
 
-- Open dashboards.
-- Review snapshots.
-- Use drill-downs where permitted.
-- Export reports where permitted.
+- Reporting Workspace.
+- Operational Snapshots.
+- Farmer Register.
+- Credit Ledger.
 
-Required views:
+Reporting users receive read-focused report access.
 
-- Operational snapshot read-only views.
-- Duka and region filters.
-- Farmer, stock, sales, POS, payment, and credit metrics.
+## Proposed demo login users
 
-## Proposed demo users
-
-The following demo users should be added in a future data file only for demo/dev environments:
+The following demo users should be added after partner/accounting schema stabilization:
 
 | Login | Role | Scope |
 |---|---|---|
@@ -234,92 +218,41 @@ The following demo users should be added in a future data file only for demo/dev
 | cashier.kakamega@example.com | POS Cashier | Kakamega Demo Duka |
 | reports.agri@example.com | Reporting User | Read-only reporting |
 
-## Required security hardening
+These login users are deliberately not created yet because `res.users` creation may create or require `res.partner` records. That should be handled after the accounting/partner schema is reviewed.
 
-### Access controls
-
-Current model access should be reviewed for:
-
-- Read access.
-- Create access.
-- Write access.
-- Delete access.
-
-Delete access should be limited. Operational systems should prefer archiving or state transitions over deletion.
+## Required security hardening still remaining
 
 ### Record rules
 
-Record rules should be added after demo users are stable.
+The current milestone adds scoped action domains, not strict global record rules.
 
-Target rules:
+Future rules:
 
-- Field agents can see farmers assigned to their region or themselves.
-- Duka managers can see records linked to their duka.
+- Field agents can only see farmers assigned to themselves or their region.
+- Duka managers can only see records linked to their assigned duka.
 - Finance officers can see payment and credit records, with optional regional scoping.
 - Operations managers can see region-level records.
 - Administrators can see all records.
-- Reporting users can read reports but not modify operational records.
 
-### View visibility
+Record rules should be added carefully after real login users are created and tested, because overly aggressive rules can break reports, integrations, and Odoo internal workflows.
 
-Menu visibility should align with role groups:
+## Acceptance criteria for Milestone 10A
 
-- Field agents should not see accounting configuration.
-- Cashiers should not see global reporting configuration.
-- Finance officers should not manage stock thresholds unless granted inventory rights.
-- Duka managers should see local stock and sales, not every duka by default.
+Milestone 10A is complete when:
 
-## Role-specific workspace plan
+- `agri_workspaces` installs.
+- Workspace persona records exist.
+- Role-specific groups exist.
+- Workspace menus and actions load.
+- Scoped domains reference the current logged-in user where appropriate.
+- Inventory, finance, and reporting groups have the minimum required model access.
+- The full custom test suite includes `agri_workspaces` and passes.
 
-### Phase 1: Backend role menus
+## Next milestone
 
-Add role-friendly menu groups:
+The next logical milestone is one of:
 
-- My Field Work.
-- My Duka.
-- Inventory Control.
-- Payments and Credit.
-- POS Operations.
-- Operations Reporting.
-- Configuration.
-
-### Phase 2: Search defaults and action domains
-
-Create actions with default domains:
-
-- My duka stock policies.
-- My duka stock observations.
-- My farmers.
-- My unpaid orders.
-- My unreconciled payments.
-- My overdue credit.
-
-### Phase 3: Dashboards
-
-Add dashboard-style action windows:
-
-- Duka manager dashboard.
-- Finance dashboard.
-- Inventory dashboard.
-- Operations dashboard.
-
-### Phase 4: Tests
-
-Add tests for:
-
-- Group membership.
-- Read/write permissions.
-- Record-rule isolation.
-- Menu/action availability.
-- User-specific domains.
-
-## Acceptance criteria
-
-This milestone is complete when:
-
-- Demo users can be loaded safely.
-- Each role has a clear menu path.
-- Record access is scoped correctly.
-- Each user can perform their expected workflow.
-- Tests prove that restricted users cannot access records outside their scope.
-- Documentation explains the intended user experience.
+1. Real demo login users after partner/accounting schema review.
+2. Accounting integration foundation.
+3. Mobile money provider abstraction.
+4. POS/OWL cashier frontend professionalization.

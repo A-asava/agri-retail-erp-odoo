@@ -1,0 +1,89 @@
+<odoo>
+    <record id="persona_agri_admin" model="agri.workspace.persona">
+        <field name="name">Agri Administrator</field>
+        <field name="code">PERSONA-ADMIN</field>
+        <field name="sequence">10</field>
+        <field name="persona_type">administrator</field>
+        <field name="primary_group_id" ref="agri_core.group_agri_admin"/>
+        <field name="menu_summary">Workspace Administration and full Agri Retail ERP access.</field>
+        <field name="workflow_summary">Owns setup, master data, role assignment, and cross-module operational governance.</field>
+        <field name="implementation_notes">This persona is implemented as a security group and workspace registry entry. Demo login account creation remains intentionally separate to avoid fragile partner/accounting schema side effects.</field>
+    </record>
+
+    <record id="persona_operations_manager" model="agri.workspace.persona">
+        <field name="name">Operations Manager</field>
+        <field name="code">PERSONA-OPS</field>
+        <field name="sequence">20</field>
+        <field name="persona_type">operations_manager</field>
+        <field name="primary_group_id" ref="agri_core.group_agri_operations_manager"/>
+        <field name="menu_summary">Reports, drill-downs, core operations, inventory, sales, payments, and POS oversight.</field>
+        <field name="workflow_summary">Reviews performance across regions and dukas, monitors exceptions, and opens source records from operational snapshots.</field>
+        <field name="implementation_notes">Operations management uses existing module menus plus the reporting workspace for focused review workflows.</field>
+    </record>
+
+    <record id="persona_duka_manager" model="agri.workspace.persona">
+        <field name="name">Duka Manager</field>
+        <field name="code">PERSONA-DUKA</field>
+        <field name="sequence">30</field>
+        <field name="persona_type">duka_manager</field>
+        <field name="primary_group_id" ref="agri_core.group_agri_duka_manager"/>
+        <field name="menu_summary">Duka Manager Workspace: my dukas, farmers, stock policies, stock observations, sales, and POS orders.</field>
+        <field name="workflow_summary">Manages daily branch-level operations for assigned dukas, including stock visibility, farmer servicing, and local sales review.</field>
+        <field name="implementation_notes">Scoped actions use the logged-in user through duka manager assignments. Real demo login users can be added after the partner/accounting schema is stabilized.</field>
+    </record>
+
+    <record id="persona_field_agent" model="agri.workspace.persona">
+        <field name="name">Field Agent</field>
+        <field name="code">PERSONA-AGENT</field>
+        <field name="sequence">40</field>
+        <field name="persona_type">field_agent</field>
+        <field name="primary_group_id" ref="agri_core.group_agri_field_agent"/>
+        <field name="menu_summary">Field Agent Workspace: my farmers, my farmer groups, and stock count entry.</field>
+        <field name="workflow_summary">Registers and supports farmers, keeps farmer groups aligned, and records field or duka stock observations when assigned.</field>
+        <field name="implementation_notes">Scoped farmer actions use field_agent_id.user_id. The model already supports linking field agents to Odoo users.</field>
+    </record>
+
+    <record id="persona_inventory_officer" model="agri.workspace.persona">
+        <field name="name">Inventory Officer</field>
+        <field name="code">PERSONA-INVENTORY</field>
+        <field name="sequence">50</field>
+        <field name="persona_type">inventory_officer</field>
+        <field name="primary_group_id" ref="agri_core.group_agri_inventory_officer"/>
+        <field name="menu_summary">Inventory Officer Workspace: stock policies, stock observations, stockouts, reorder signals, and input catalog.</field>
+        <field name="workflow_summary">Maintains operational inventory visibility, reviews stockouts and low-stock signals, and supports reorder decisions.</field>
+        <field name="implementation_notes">Inventory officer access is explicitly granted for stock policy and observation workflows.</field>
+    </record>
+
+    <record id="persona_finance_officer" model="agri.workspace.persona">
+        <field name="name">Finance Officer</field>
+        <field name="code">PERSONA-FINANCE</field>
+        <field name="sequence">60</field>
+        <field name="persona_type">finance_officer</field>
+        <field name="primary_group_id" ref="agri_core.group_agri_finance_officer"/>
+        <field name="menu_summary">Finance Workspace: mobile payments, payments to reconcile, credit ledger, and open balances.</field>
+        <field name="workflow_summary">Confirms, reconciles, rejects, and reviews mobile payment records while tracking credit ledger balances.</field>
+        <field name="implementation_notes">This is operational finance. Formal account.move posting remains planned under the accounting integration milestone.</field>
+    </record>
+
+    <record id="persona_pos_cashier" model="agri.workspace.persona">
+        <field name="name">POS Cashier</field>
+        <field name="code">PERSONA-POS</field>
+        <field name="sequence">70</field>
+        <field name="persona_type">pos_cashier</field>
+        <field name="primary_group_id" ref="agri_core.group_agri_pos_cashier"/>
+        <field name="menu_summary">POS cashier role marker for agri-aware point-of-sale operation.</field>
+        <field name="workflow_summary">Handles walk-in and farmer-linked POS transactions with duka, payment mode, and mobile reference context.</field>
+        <field name="implementation_notes">Agri POS cashier users should also receive standard Odoo POS user permissions. Deeper OWL/POS screen work remains a future frontend milestone.</field>
+    </record>
+
+    <record id="persona_reporting_user" model="agri.workspace.persona">
+        <field name="name">Reporting User</field>
+        <field name="code">PERSONA-REPORTING</field>
+        <field name="sequence">80</field>
+        <field name="persona_type">reporting_user</field>
+        <field name="primary_group_id" ref="agri_core.group_agri_reporting_user"/>
+        <field name="menu_summary">Reporting Workspace: operational snapshots, farmer register, and credit ledger review.</field>
+        <field name="workflow_summary">Reviews readonly operational performance and exception data for monitoring and decision support.</field>
+        <field name="implementation_notes">Reporting user access is intentionally read-focused; operational managers retain create/refresh privileges.</field>
+    </record>
+</odoo>

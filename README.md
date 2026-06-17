@@ -8,9 +8,9 @@ This project demonstrates how Odoo can be extended into a domain-specific platfo
 
 The goal is to model a realistic rural retail workflow where farmers buy agricultural inputs through local dukas and field teams. The system connects operational records across the full chain:
 
-Core -> Inventory -> Product Catalog -> Sales -> Payments and Credit -> POS -> Reports
+Core -> Inventory -> Product Catalog -> Sales -> Payments and Credit -> POS -> Reports -> Workspaces
 
-The implementation is designed as a portfolio-grade engineering project, with modular Odoo addons, business constraints, demo data, automated tests, end-to-end acceptance coverage, and CI validation.
+The implementation is designed as a portfolio-grade engineering project, with modular Odoo addons, business constraints, demo data, automated tests, end-to-end acceptance coverage, CI validation, and persona-specific workspace navigation.
 
 ## Technology stack
 
@@ -96,6 +96,23 @@ Covers:
 * frontend contract helpers for agri POS order context
 * QWeb / OWL-ready agri POS context badge template
 
+
+### agri_workspaces
+
+Persona workspace module for role-specific navigation.
+
+Covers:
+
+* workspace persona registry
+* Field Agent Workspace
+* Duka Manager Workspace
+* Inventory Officer Workspace
+* Finance Workspace
+* Reporting Workspace
+* Workspace Administration
+* scoped actions based on the logged-in user where applicable
+* focused exception queues such as stockouts, reorder signals, payments to reconcile, and open credit balances
+
 ### agri_reports
 
 Operational reporting module.
@@ -103,6 +120,7 @@ Operational reporting module.
 Covers:
 
 * operational snapshots
+* workspace personas
 * farmer, duka, stock, sales, POS, payment, and credit metrics
 * stock health and credit health summaries
 * attention-required indicators
@@ -142,6 +160,7 @@ The project includes demo data for:
 * stock policies
 * stock observations
 * operational snapshots
+* workspace personas
 
 See:
 
@@ -166,7 +185,7 @@ Run one module test suite:
 Run the full custom suite:
 
 ```
-./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
 ```
 
 Expected result: all validation commands return exit code 0.
@@ -182,7 +201,7 @@ GitHub Actions validates the project in three layers:
 The CI Odoo job starts PostgreSQL, initializes an Odoo database, updates the custom modules, and runs:
 
 ```
-./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces
 ```
 
 This means CI validates behavior, not only file structure or Python syntax.
@@ -202,22 +221,11 @@ The current validated mainline includes:
 * POS backend/product/inventory/payment awareness
 * POS frontend contract assets replacing placeholder static files
 * operational reports and drill-downs
+* persona-specific workspace navigation
 * end-to-end acceptance testing
 * demo script and reporting demo data
 * portfolio-ready README and case study documentation
-
-## Production-readiness roadmap
-
-The validated v0.9.0 baseline is intentionally honest about what remains before production use. The next implementation roadmap is documented in:
-
-- `docs/10_production_readiness_gap_analysis.md`
-- `docs/11_user_roles_and_persona_views.md`
-- `docs/12_mobile_money_integration_plan.md`
-- `docs/13_accounting_integration_plan.md`
-- `docs/14_odoo_frontend_owl_pos_plan.md`
-- `docs/15_milestone_10_implementation_plan.md`
-
-These documents capture the next professional hardening areas: role-based users and scoped views, formal accounting integration, live M-Pesa/Airtel Money provider architecture, deeper Odoo OWL/POS frontend work, and production deployment readiness.
+* production readiness roadmap documentation
 
 ## Engineering highlights
 
@@ -225,6 +233,7 @@ These documents capture the next professional hardening areas: role-based users 
 * Cross-module business rule enforcement.
 * PostgreSQL-backed Odoo ORM workflows.
 * Modular security and menu structure.
+* Persona-specific Odoo workspace actions for field, duka, inventory, finance, reporting, and administration users.
 * Test-driven hardening by milestone.
 * End-to-end acceptance test covering the full business flow.
 * Docker-backed GitHub Actions workflow for real Odoo module tests.
@@ -258,6 +267,7 @@ addons/
   agri_payments/
   agri_pos/
   agri_reports/
+  agri_workspaces/
 
 docs/
   00_project_charter.md
@@ -286,5 +296,5 @@ scripts/
 
 ## Status
 
-The project has completed the v0.9.0 review-remediation baseline and is entering Milestone 10 production-readiness planning. The next work focuses on role-based users and scoped views, accounting integration, mobile-money provider architecture, Odoo OWL/POS frontend professionalization, and production deployment readiness.
+The project is in production-readiness hardening. Milestone 10A adds persona-specific workspace navigation and a workspace persona registry on top of the validated Odoo ERP baseline.
 

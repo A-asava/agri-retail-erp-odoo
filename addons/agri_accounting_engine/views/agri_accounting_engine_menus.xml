@@ -1,0 +1,28 @@
+<odoo>
+    <menuitem id="menu_agri_accounting_engine"
+              name="Engine Evaluation"
+              parent="agri_accounting.menu_agri_accounting"
+              sequence="30"
+              groups="agri_core.group_agri_finance_officer,agri_core.group_agri_operations_manager,agri_core.group_agri_admin"/>
+
+    <menuitem id="menu_agri_accounting_engine_candidates"
+              name="Engine Candidates"
+              parent="menu_agri_accounting_engine"
+              action="action_agri_accounting_engine_candidate"
+              sequence="10"
+              groups="agri_core.group_agri_finance_officer,agri_core.group_agri_operations_manager,agri_core.group_agri_admin"/>
+
+    <menuitem id="menu_agri_accounting_engine_evaluations"
+              name="Evaluation Matrix"
+              parent="menu_agri_accounting_engine"
+              action="action_agri_accounting_engine_evaluation"
+              sequence="20"
+              groups="agri_core.group_agri_finance_officer,agri_core.group_agri_operations_manager,agri_core.group_agri_admin"/>
+
+    <menuitem id="menu_agri_accounting_adapter_profiles"
+              name="Adapter Profiles"
+              parent="menu_agri_accounting_engine"
+              action="action_agri_accounting_adapter_profile"
+              sequence="30"
+              groups="agri_core.group_agri_finance_officer,agri_core.group_agri_operations_manager,agri_core.group_agri_admin"/>
+</odoo>

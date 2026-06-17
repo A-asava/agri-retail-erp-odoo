@@ -100,6 +100,19 @@ Covers:
 * idempotency protection for repeated bridge-event creation
 * finance review queues before formal posting
 
+### agri_accounting_engine
+
+Accounting engine evaluation and adapter-readiness module.
+
+Covers:
+
+* accounting engine candidate registry
+* Odoo Enterprise, OCA, Cybrosys, and native account.move evaluation paths
+* licensing, security, install, reporting, upgrade, and posting-workflow checks
+* adapter profiles that keep formal posting disabled until adoption criteria pass
+* safe bridge-only default profile
+* finance review workflow before selecting an accounting engine
+
 ### agri_pos
 
 POS readiness module.
@@ -203,7 +216,7 @@ Run one module test suite:
 Run the full custom suite:
 
 ```
-./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine
 ```
 
 Expected result: all validation commands return exit code 0.
@@ -219,7 +232,7 @@ GitHub Actions validates the project in three layers:
 The CI Odoo job starts PostgreSQL, initializes an Odoo database, updates the custom modules, and runs:
 
 ```
-./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine
 ```
 
 This means CI validates behavior, not only file structure or Python syntax.
@@ -257,6 +270,7 @@ The current validated mainline includes:
 * Docker-backed GitHub Actions workflow for real Odoo module tests.
 * Mobile-money gateway-event staging with provider configuration and idempotency safeguards.
 * Accounting readiness profiles and bridge events for invoice/payment posting preparation.
+* Accounting engine evaluation layer for Odoo Enterprise, OCA, Cybrosys, and native account.move adoption decisions.
 * Controlled product synchronization strategy to avoid unsafe product-template writes.
 * Product sync readiness is surfaced directly in the input product model and UI.
 * POS placeholder assets replaced with frontend contract helpers and QWeb / OWL-ready template structure.
@@ -289,6 +303,8 @@ addons/
   agri_reports/
   agri_workspaces/
   agri_accounting/
+  agri_demo_access/
+  agri_accounting_engine/
 
 docs/
   00_project_charter.md
@@ -307,6 +323,8 @@ docs/
   13_accounting_integration_plan.md
   14_odoo_frontend_owl_pos_plan.md
   15_milestone_10_implementation_plan.md
+  16_demo_access_and_login_matrix.md
+  17_accounting_engine_evaluation.md
 
 scripts/
   update_modules.sh
@@ -317,7 +335,7 @@ scripts/
 
 ## Status
 
-The project is in production-readiness hardening. Milestone 10D adds an accounting foundation through accounting readiness profiles and bridge events that prepare sale orders and reconciled mobile payments for future formal Odoo postings.
+The project is in production-readiness hardening. Milestone 10F adds accounting engine evaluation and adapter readiness so Odoo Enterprise Accounting, OCA modules, Cybrosys Full Accounting Kit, and native account.move posting can be assessed without prematurely locking the business workflow to one engine.
 
 
 
@@ -331,4 +349,15 @@ This design keeps the project honest: it proves the role and login plan while av
 
 Full validation now includes:
 
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_demo_access
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_engine
+
+
+## Accounting engine evaluation
+
+Milestone 10F adds `agri_accounting_engine`, an explicit accounting-engine decision layer. The project does not blindly install Cybrosys, OCA, or any other accounting package into the core workflow. Instead, finance users can compare accounting engine candidates, record install/licensing/security/reporting/upgrade/posting results, and keep the adapter in bridge-only mode until an engine is adopted.
+
+The safe default remains bridge events only. Formal `account.move` posting is still guarded until chart-of-accounts, journals, taxes, invoice policy, and the selected accounting engine pass tests.
+
+Full validation now includes:
+
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine

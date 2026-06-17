@@ -352,3 +352,36 @@ Validation commands:
     ./scripts/update_modules.sh
     ./scripts/test_modules.sh agri_demo_access
     ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_demo_access
+
+## Milestone 10F - Accounting engine evaluation and adapter readiness
+
+Goal:
+
+Choose the accounting-engine path professionally instead of prematurely installing a third-party kit.
+
+Implemented deliverables:
+
+- New `agri_accounting_engine` addon.
+- Accounting engine candidate registry.
+- Candidate records for Odoo Enterprise Accounting, OCA Accounting Modules, Cybrosys Full Accounting Kit, and Native account.move Bridge.
+- Evaluation matrix covering installation, licensing, security, posting workflow, reporting, and upgrade path.
+- Adoption guardrails: failed or unchecked candidates cannot be adopted.
+- Adapter profile model with bridge-only safe default.
+- Cybrosys shortlisted as a candidate only, not a core dependency.
+- Tests for candidate records, evaluation adoption controls, and adapter profile safety.
+
+Out of scope:
+
+- Installing Cybrosys.
+- Installing OCA addons.
+- Enterprise subscription setup.
+- Formal `account.move` posting.
+- Posting journal entries from agri bridge events.
+
+Validation commands:
+
+    bash scripts/scaffold_check.sh
+    python3 -m compileall addons
+    ./scripts/update_modules.sh
+    ./scripts/test_modules.sh agri_accounting_engine
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine

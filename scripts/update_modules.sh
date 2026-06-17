@@ -2,7 +2,7 @@
 set -euo pipefail
 
 DB_NAME="${ODOO_DB_NAME:-agri_retail_erp}"
-MODULES="${1:-agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access}"
+MODULES="${1:-agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine}"
 
 echo "Updating modules in database: ${DB_NAME}"
 echo "Modules: ${MODULES}"

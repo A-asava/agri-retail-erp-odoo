@@ -1,0 +1,77 @@
+<odoo noupdate="1">
+    <record id="agri_accounting_engine_odoo_enterprise" model="agri.accounting.engine.candidate">
+        <field name="name">Odoo Enterprise Accounting</field>
+        <field name="sequence">10</field>
+        <field name="engine_key">odoo_enterprise</field>
+        <field name="engine_category">official</field>
+        <field name="install_strategy">enterprise_subscription</field>
+        <field name="community_edition_fit">not_applicable</field>
+        <field name="license_review_state">review_required</field>
+        <field name="risk_level">low</field>
+        <field name="dependency_notes">Requires Enterprise licensing and deployment decision.</field>
+        <field name="accounting_scope">Best official route for full accounting when Enterprise licensing is available.</field>
+    </record>
+
+    <record id="agri_accounting_engine_oca" model="agri.accounting.engine.candidate">
+        <field name="name">OCA Accounting Modules</field>
+        <field name="sequence">20</field>
+        <field name="engine_key">oca</field>
+        <field name="engine_category">community</field>
+        <field name="install_strategy">external_addons_path</field>
+        <field name="community_edition_fit">strong</field>
+        <field name="license_review_state">review_required</field>
+        <field name="risk_level">medium</field>
+        <field name="dependency_notes">Requires curated OCA addons path, module selection, compatibility testing, and update strategy.</field>
+        <field name="accounting_scope">Potential source of community-grade accounting tools and reports.</field>
+    </record>
+
+    <record id="agri_accounting_engine_cybrosys" model="agri.accounting.engine.candidate">
+        <field name="name">Cybrosys Full Accounting Kit</field>
+        <field name="sequence">30</field>
+        <field name="engine_key">cybrosys</field>
+        <field name="engine_category">third_party</field>
+        <field name="install_strategy">external_addons_path</field>
+        <field name="community_edition_fit">possible</field>
+        <field name="license_review_state">review_required</field>
+        <field name="risk_level">medium</field>
+        <field name="dependency_notes">Candidate only until install, licensing, upgrade, and posting workflow tests pass in a separate branch.</field>
+        <field name="accounting_scope">Potential accounting extension for Community Edition, subject to validation.</field>
+    </record>
+
+    <record id="agri_accounting_engine_native_account_move" model="agri.accounting.engine.candidate">
+        <field name="name">Native account.move Bridge</field>
+        <field name="sequence">40</field>
+        <field name="engine_key">native_account_move</field>
+        <field name="engine_category">custom</field>
+        <field name="install_strategy">native_dependency</field>
+        <field name="community_edition_fit">strong</field>
+        <field name="license_review_state">approved_for_internal_use</field>
+        <field name="risk_level">medium</field>
+        <field name="dependency_notes">Uses native account models already available through the account dependency.</field>
+        <field name="accounting_scope">Minimal controlled posting adapter for sale invoice candidates and reconciled mobile payments.</field>
+    </record>
+
+    <record id="agri_accounting_engine_eval_cybrosys" model="agri.accounting.engine.evaluation">
+        <field name="candidate_id" ref="agri_accounting_engine_cybrosys"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="evaluation_stage">shortlisted</field>
+        <field name="installation_result">not_checked</field>
+        <field name="license_result">not_checked</field>
+        <field name="security_result">not_checked</field>
+        <field name="posting_workflow_result">not_checked</field>
+        <field name="reporting_result">not_checked</field>
+        <field name="upgrade_result">not_checked</field>
+        <field name="decision_summary">Shortlisted for sandbox evaluation only. Do not install into production baseline until validated.</field>
+        <field name="next_step">Create an isolated branch, add the external addon path, install the kit, and run the full suite.</field>
+    </record>
+
+    <record id="agri_accounting_adapter_bridge_only_demo" model="agri.accounting.adapter.profile">
+        <field name="name">Bridge Events Only - Safe Default</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="candidate_id" ref="agri_accounting_engine_native_account_move"/>
+        <field name="accounting_config_id" ref="agri_accounting.agri_accounting_config_demo"/>
+        <field name="posting_mode">bridge_only</field>
+        <field name="allow_formal_posting">0</field>
+        <field name="notes">Safe default after Milestone 10D. Formal account.move posting remains disabled.</field>
+    </record>
+</odoo>

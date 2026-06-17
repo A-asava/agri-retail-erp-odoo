@@ -136,3 +136,9 @@ python3 -m compileall addons
 ## Handoff to Milestone 10H
 
 Milestone 10H completes the bridge by selecting the Native account.move Bridge as the main baseline engine and adding guarded real account.move creation from approved posting plans. The dry-run values created in this milestone become the reviewable blueprint for the real move posted in the next layer.
+
+## Native Model Binding Completion
+
+Milestone 10I adds the accounting model binding step that must happen before wider frontend work. It ensures that the native accounting bridge is connected to concrete Odoo accounting records rather than abstract planning fields only.
+
+The new binding profile can create a portfolio-safe demo chart subset, sync the agri accounting bridge configuration, and apply the mapped accounts/journals to the posting rules. This validates that bridge events can flow into posting plans using real `account.account` and `account.journal` records while formal posting remains controlled by the native move guardrails.

@@ -905,5 +905,21 @@ Validation target:
 * `python3 -m compileall addons`
 * `./scripts/update_modules.sh`
 * `./scripts/test_modules.sh agri_accounting_native_move`
-* `./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move`
+* `./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move,agri_accounting_model_setup`
 
+
+## Milestone 10I: Accounting Model Setup and Bridge Verification
+
+Status: Implementation package prepared.
+
+Milestone 10I adds the `agri_accounting_model_setup` module. It binds the selected native accounting engine to actual Odoo accounting models and provides controlled setup actions for demo accounts, journals, bridge configuration synchronization, and posting-rule mapping.
+
+Validation target:
+
+```bash
+bash scripts/scaffold_check.sh
+python3 -m compileall addons
+./scripts/update_modules.sh
+./scripts/test_modules.sh agri_accounting_model_setup
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move,agri_accounting_model_setup
+```

@@ -221,7 +221,25 @@ Required commands:
 
 ```bash
 ./scripts/test_modules.sh agri_accounting_native_move
-./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move,agri_accounting_model_setup
 ```
 
 The tests must prove that native posting is guarded by default, blocked when mappings are incomplete, creates a posted `account.move` only when the adapter and rule are ready, and does not create duplicate moves.
+
+## Milestone 10I Accounting Model Setup Tests
+
+Milestone 10I adds `agri_accounting_model_setup` to prove that the accounting bridge is bound to native Odoo accounting models before POS frontend work begins.
+
+Targeted validation:
+
+```bash
+./scripts/test_modules.sh agri_accounting_model_setup
+```
+
+Full validation:
+
+```bash
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move,agri_accounting_model_setup
+```
+
+The tests verify native model availability, demo account/journal setup, bridge configuration synchronization, posting-rule mapping, dry-run posting readiness, and formal posting guardrails.

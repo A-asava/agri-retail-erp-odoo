@@ -392,3 +392,9 @@ The safe default remains bridge events only. Formal `account.move` posting is st
 Full validation now includes:
 
     ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine
+
+### Milestone 10I: Accounting Model Setup
+
+The accounting baseline now includes `agri_accounting_model_setup`, a setup layer that binds the selected native `account.move` engine to concrete Odoo accounting records. It maps farmer receivables, agri revenue, M-Pesa clearing, Airtel clearing, cash clearing, credit-control accounts, and the corresponding journals into the bridge configuration and posting rules.
+
+This is the final bridge-hardening step before POS frontend professionalization. Formal posting remains guarded by default.

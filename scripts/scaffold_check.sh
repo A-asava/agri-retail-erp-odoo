@@ -16,6 +16,7 @@ required=(
   "addons/agri_accounting_engine/__manifest__.py"
   "addons/agri_accounting_posting/__manifest__.py"
   "addons/agri_accounting_native_move/__manifest__.py"
+  "addons/agri_accounting_model_setup/__manifest__.py"
   "docs/01_source_implementation_plan.md"
   "docs/02_testing_strategy.md"
 )

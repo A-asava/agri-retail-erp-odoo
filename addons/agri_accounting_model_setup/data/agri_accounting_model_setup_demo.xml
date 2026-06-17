@@ -1,0 +1,8 @@
+<odoo noupdate="1">
+    <record id="agri_accounting_model_binding_demo" model="agri.accounting.model.binding">
+        <field name="name">Native Odoo Accounting Model Binding - Demo</field>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="adapter_profile_id" ref="agri_accounting_native_move.agri_accounting_adapter_native_selected"/>
+        <field name="notes">Use Create Demo Accounting Models to create portfolio-safe demo accounts and journals, then Sync Bridge Configuration and Apply Posting Rules before formal account.move posting.</field>
+    </record>
+</odoo>

@@ -304,3 +304,17 @@ agri.accounting.event -> agri.accounting.posting.plan -> account.move
 Formal posting is guarded. A plan must be ready, mapped, linked to the selected native adapter, and explicitly enabled through the posting rule before an account move can be created.
 
 Cybrosys remains a candidate, not a dependency. It should only be installed after a sandbox branch proves install safety, licensing suitability, upgrade path, and workflow compatibility.
+
+## Milestone 10I: Native Accounting Model Setup
+
+Milestone 10I closes the gap between the selected native `account.move` engine and the actual Odoo accounting models it depends on. The bridge now has a dedicated setup layer for binding the agri workflow to native Odoo accounting records before the project moves to POS frontend work.
+
+The setup layer uses the native `account` module models directly:
+
+- `account.account` for farmer receivables, agri revenue, mobile-money clearing, cash clearing, and credit-control accounts.
+- `account.journal` for sale, cash, M-Pesa, Airtel Money, and credit posting journals.
+- `account.move` and `account.move.line` for formal native posting.
+- `account.tax` as an explicit future tax mapping placeholder.
+- `res.partner` and `sale.order` as partner/order sources for accounting references.
+
+The bridge is still guarded. Milestone 10I maps models and rules, syncs bridge configuration, and proves dry-run posting readiness. It does not turn on automatic formal posting by default.

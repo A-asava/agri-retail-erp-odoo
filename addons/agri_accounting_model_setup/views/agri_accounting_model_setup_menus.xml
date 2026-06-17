@@ -1,0 +1,14 @@
+<odoo>
+    <menuitem id="menu_agri_accounting_model_setup_root"
+              name="Accounting Model Setup"
+              parent="agri_accounting.agri_accounting_root_menu"
+              sequence="35"
+              groups="agri_core.group_agri_operations_manager,agri_core.group_agri_administrator"/>
+
+    <menuitem id="menu_agri_accounting_model_bindings"
+              name="Native Model Bindings"
+              parent="menu_agri_accounting_model_setup_root"
+              action="action_agri_accounting_model_binding"
+              sequence="10"
+              groups="agri_core.group_agri_operations_manager,agri_core.group_agri_administrator"/>
+</odoo>

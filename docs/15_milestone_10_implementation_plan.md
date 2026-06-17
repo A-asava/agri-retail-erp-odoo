@@ -457,8 +457,30 @@ Validation commands:
     python3 -m compileall addons
     ./scripts/update_modules.sh
     ./scripts/test_modules.sh agri_accounting_native_move
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move,agri_accounting_model_setup
 
 Next milestone:
 
 After 10H is merged, move to POS frontend professionalization.
+
+## Milestone 10I: Accounting Model Setup and Bridge Verification
+
+Status: Ready for implementation.
+
+Scope:
+
+- Add `agri_accounting_model_setup`.
+- Bind native Odoo accounting models to the agri accounting bridge.
+- Create or reuse demo accounts and journals through controlled ORM actions.
+- Sync `agri.accounting.config` from the model binding.
+- Apply concrete accounts and journals to default posting rules.
+- Keep automatic posting disabled by default.
+- Prove bridge readiness through targeted and full-suite tests.
+
+Acceptance criteria:
+
+- Scaffold check passes.
+- Python compile check passes.
+- Module update passes.
+- `agri_accounting_model_setup` tests pass.
+- Full custom suite passes with `agri_accounting_model_setup` included.

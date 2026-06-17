@@ -1,0 +1,112 @@
+<odoo>
+    <record id="view_agri_accounting_model_binding_tree" model="ir.ui.view">
+        <field name="name">agri.accounting.model.binding.tree</field>
+        <field name="model">agri.accounting.model.binding</field>
+        <field name="arch" type="xml">
+            <list string="Accounting Model Bindings">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="adapter_profile_id"/>
+                <field name="accounting_config_id"/>
+                <field name="setup_state"/>
+                <field name="native_account_models_ready"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_agri_accounting_model_binding_search" model="ir.ui.view">
+        <field name="name">agri.accounting.model.binding.search</field>
+        <field name="model">agri.accounting.model.binding</field>
+        <field name="arch" type="xml">
+            <search string="Accounting Model Bindings">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="setup_state"/>
+                <filter string="Ready for Bridge" name="ready_for_bridge" domain="[('setup_state', '=', 'ready_for_bridge')]"/>
+                <filter string="Missing Mapping" name="missing_mapping" domain="[('setup_state', '=', 'missing_mapping')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Setup State" name="group_setup_state" context="{'group_by': 'setup_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_agri_accounting_model_binding_form" model="ir.ui.view">
+        <field name="name">agri.accounting.model.binding.form</field>
+        <field name="model">agri.accounting.model.binding</field>
+        <field name="arch" type="xml">
+            <form string="Accounting Model Binding">
+                <header>
+                    <button name="action_create_demo_native_model_setup" type="object" string="Create Demo Accounting Models" class="btn-primary"/>
+                    <button name="action_sync_bridge_configuration" type="object" string="Sync Bridge Configuration"/>
+                    <button name="action_apply_to_posting_rules" type="object" string="Apply Posting Rules"/>
+                    <button name="action_open_bridge_config" type="object" string="Open Bridge Config"/>
+                    <field name="setup_state" widget="statusbar" statusbar_visible="missing_native_models,missing_mapping,ready_for_bridge"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Context">
+                            <field name="active"/>
+                            <field name="company_id"/>
+                            <field name="adapter_profile_id"/>
+                            <field name="accounting_config_id"/>
+                            <field name="native_account_models_ready" readonly="1"/>
+                        </group>
+                        <group string="Readiness">
+                            <field name="setup_state" readonly="1"/>
+                            <field name="readiness_message" readonly="1" nolabel="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Accounts">
+                            <group>
+                                <group>
+                                    <field name="receivable_account_id"/>
+                                    <field name="revenue_account_id"/>
+                                    <field name="credit_control_account_id"/>
+                                </group>
+                                <group>
+                                    <field name="cash_clearing_account_id"/>
+                                    <field name="mpesa_clearing_account_id"/>
+                                    <field name="airtel_clearing_account_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Journals">
+                            <group>
+                                <group>
+                                    <field name="sale_journal_id"/>
+                                    <field name="credit_journal_id"/>
+                                    <field name="cash_journal_id"/>
+                                </group>
+                                <group>
+                                    <field name="mpesa_journal_id"/>
+                                    <field name="airtel_journal_id"/>
+                                    <field name="output_tax_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Native Models">
+                            <field name="required_model_summary" readonly="1" nolabel="1"/>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_agri_accounting_model_binding" model="ir.actions.act_window">
+        <field name="name">Native Model Bindings</field>
+        <field name="res_model">agri.accounting.model.binding</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_setup_state': 1}</field>
+    </record>
+</odoo>

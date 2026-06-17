@@ -216,3 +216,7 @@ Milestone 10G demonstrates disciplined accounting design. Instead of posting jou
 Native account.move Bridge selection demonstrates that the project does not blindly install third-party accounting kits. The system evaluates Cybrosys, OCA, Enterprise Accounting, and native account.move, then selects the native account.move path for the main baseline because it is controlled, testable, and already compatible with the Odoo accounting dependency.
 
 This is a strong interview point: external kits remain candidates, while the core agri workflow now has a validated bridge from operational events to real Odoo accounting moves.
+
+## Milestone 10I Portfolio Note
+
+The accounting bridge was finalized with a native model setup layer. This demonstrates that the selected native `account.move` engine is not floating above the ERP. It is bound to real Odoo accounting models and can map agri sales/mobile-money events to concrete journals and accounts while keeping formal posting guarded.

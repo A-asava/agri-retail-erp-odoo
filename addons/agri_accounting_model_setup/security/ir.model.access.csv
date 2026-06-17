@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_agri_accounting_model_binding_user,agri.accounting.model.binding user,model_agri_accounting_model_binding,agri_core.group_agri_user,1,0,0,0
+access_agri_accounting_model_binding_ops,agri.accounting.model.binding operations,model_agri_accounting_model_binding,agri_core.group_agri_operations_manager,1,1,1,0
+access_agri_accounting_model_binding_admin,agri.accounting.model.binding admin,model_agri_accounting_model_binding,agri_core.group_agri_administrator,1,1,1,1

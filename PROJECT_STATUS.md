@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Milestone 11A review-remediation checkpoint after POS frontend professionalization.
+Post-v0.19.3 production-readiness documentation alignment after Cybrosys evidence hardening.
 
 ## Current decision
 
@@ -14,12 +14,38 @@ The safest professional sequence is to keep agri posting deterministic through n
 
 ## Current coding target
 
-1. Add a native account.move posting adapter addon.
-2. Mark Native account.move Bridge as the selected accounting engine for the baseline.
-3. Keep formal posting guarded by rule, adapter, company, account, and journal checks.
-4. Allow approved posting plans to create real account.move records.
-5. Preserve idempotency and link moves back to posting plans and bridge events.
-6. Update accounting documentation before moving to POS frontend professionalization.
+1. Keep Cybrosys documented as locally installed accounting UI/reporting support, not as the agri posting adapter.
+2. Keep native `account.move` as the selected controlled posting path for first-party agri accounting events.
+3. Keep production-readiness claims tied to evidence in `docs/23_cybrosys_runtime_evidence_register.md` and `docs/24_production_readiness_operating_model.md`.
+4. Confirm hosted CI is green for the current main branch.
+5. Move next toward R4 pilot-candidate work: record-rule tests, backup/restore drill, deployment runbook, monitoring, and live payment-provider sandbox hardening.
+
+## Milestone 11D - Production Readiness Operating Model
+
+Status: Complete on local main after validation.
+
+Scope:
+
+* Added `docs/24_production_readiness_operating_model.md` as the project-level production-readiness control document.
+* Linked the production-readiness model from README documentation listings.
+* Kept production-readiness wording explicitly bounded: the system is locally validated and demo/portfolio-ready, not production-deployed.
+* Defined R0-R5 readiness levels, evidence requirements, accounting production policy, security and compliance policy, data readiness policy, operational readiness requirements, and go/no-go checklists.
+* Added the production-readiness document to scaffold validation.
+
+Validation evidence:
+
+* `bash scripts/scaffold_check.sh` returned `0`.
+* `python3 -m compileall addons/agri_accounting_engine addons/agri_pos` returned `0`.
+* `./scripts/update_modules.sh` returned `0`.
+* `./scripts/check_cybrosys_runtime.sh` returned `0`.
+* Focused `agri_accounting_engine,agri_pos` test run returned `0`.
+* Wider custom suite returned `0`.
+
+Boundary:
+
+* This milestone improves governance and release-readiness discipline.
+* It does not declare the system production-deployed.
+* R4/R5 work remains open until security, backup/restore, monitoring, deployment, payment-provider, and accounting-report validation evidence exists.
 
 ## Checkpoint 1 - Bootstrap Baseline Complete
 
@@ -604,7 +630,7 @@ Scope:
 
 * Replaced the project README with a portfolio-ready overview.
 * Documented project purpose, technology stack, custom addons, business workflow, demo data, validation commands, engineering highlights, and repository structure.
-* Replaced the portfolio case-study template with a structured case study covering problem, solution, architecture, milestones, testing strategy, demo narrative, and interview talking points.
+* Replaced the portfolio case-study template with a structured case study covering problem, solution, architecture, milestones, testing strategy, demo narrative, and technical defense notes.
 * Preserved the existing validated technical baseline while improving presentation readiness.
 
 Validation:

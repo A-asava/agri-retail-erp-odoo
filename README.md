@@ -100,7 +100,7 @@ Covers:
 * idempotency protection for repeated bridge-event creation
 * finance review queues before formal posting
 
-### agri_accounting_engine
+### agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move,agri_accounting_model_setup
 
 Accounting engine evaluation and adapter-readiness module.
 
@@ -236,10 +236,16 @@ docs/07_demo_script.md
 
 ## Validation
 
-Update all custom modules:
+Update all custom modules and accounting runtime dependencies:
 
 ```
 ./scripts/update_modules.sh
+```
+
+Check the Cybrosys runtime boundary after module update:
+
+```
+./scripts/check_cybrosys_runtime.sh
 ```
 
 Run one module test suite:
@@ -251,26 +257,28 @@ Run one module test suite:
 Run the full custom suite:
 
 ```
-./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move,agri_accounting_model_setup
 ```
 
 Expected result: all validation commands return exit code 0.
 
 ## Continuous integration
 
-GitHub Actions validates the project in three layers:
+GitHub Actions validates the project in four layers:
 
 1. Scaffold check.
 2. Python syntax compilation.
-3. Docker-backed Odoo module update and full custom test suite.
+3. Docker-backed Odoo image build and module update.
+4. Cybrosys runtime-boundary check and full custom test suite.
 
-The CI Odoo job starts PostgreSQL, initializes an Odoo database, updates the custom modules, and runs:
+The CI Odoo job starts PostgreSQL, initializes an Odoo database, updates the custom modules, checks the Cybrosys runtime boundary, and runs:
 
 ```
-./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine
+./scripts/check_cybrosys_runtime.sh
+./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move,agri_accounting_model_setup
 ```
 
-This means CI validates behavior, not only file structure or Python syntax.
+This means CI validates behavior, runtime dependencies, accounting-boundary assumptions, and not only file structure or Python syntax.
 
 CI also uploads Odoo logs as artifacts when the workflow runs, making failed module updates or test failures easier to inspect.
 
@@ -369,10 +377,13 @@ docs/
   20_accounting_model_setup.md
   21_pos_frontend_professionalization.md
   22_reviewer_remediation_accounting_truth.md
+  23_cybrosys_runtime_evidence_register.md
+  24_production_readiness_operating_model.md
 
 scripts/
   update_modules.sh
   test_modules.sh
+  check_cybrosys_runtime.sh
   init_db.sh
   scaffold_check.sh
 ```
@@ -381,11 +392,16 @@ scripts/
 
 The project is in production-readiness hardening. Milestone 10J installs Cybrosys Full Accounting Kit as the Community accounting UI/reporting layer while preserving the native account.move bridge as the controlled posting engine for agri operational events.
 
+The current documentation baseline includes two explicit governance documents:
+
+* `docs/23_cybrosys_runtime_evidence_register.md` for accounting-tool evidence and forbidden overclaims.
+* `docs/24_production_readiness_operating_model.md` for R0-R5 release levels, production gates, and go/no-go criteria.
+
 
 
 ## Demo access and login matrix
 
-Milestone 10E adds `agri_demo_access`, a demo access foundation for local interview/demo readiness.
+Milestone 10E adds `agri_demo_access`, a demo access foundation for local role-based demo readiness.
 
 The module registers demo user profiles for administrator, operations, duka manager, field agent, inventory, finance, POS cashier, and reporting personas. It deliberately avoids automatic XML-created `res.users` records. Instead, an administrator can review the profile matrix and use a controlled Create or Update Demo User action to prepare local demo accounts.
 
@@ -393,7 +409,7 @@ This design keeps the project honest: it proves the role and login plan while av
 
 Full validation now includes:
 
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_engine
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move,agri_accounting_model_setup
 
 
 ## Accounting engine evaluation
@@ -404,7 +420,7 @@ The safe default remains bridge events only. Formal `account.move` posting is st
 
 Full validation now includes:
 
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move,agri_accounting_model_setup
 
 ### Milestone 10I: Accounting Model Setup
 

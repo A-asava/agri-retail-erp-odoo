@@ -262,7 +262,7 @@ The following engines are candidates:
 - Cybrosys Full Accounting Kit.
 - Native `account.move` bridge.
 
-The project will not make an external module responsible for agri posting until it passes install, licensing, security, posting workflow, reporting, and upgrade checks. Cybrosys has passed runtime installation and is available as the Community accounting UI/reporting layer; it is not the agri posting adapter.
+The project will not make an external module responsible for agri posting until it passes install, licensing, security, posting workflow, reporting, and upgrade checks. Cybrosys has passed local runtime installation and is available as the Community accounting UI/reporting layer; it is not the agri posting adapter, and deeper reporting/security/upgrade validation remains future work.
 
 The safe default remains bridge events only. Formal posting is guarded by adapter profiles and future tests.
 
@@ -293,7 +293,7 @@ Formal posting remains deferred until chart-of-accounts, taxes, journals, adapte
 
 ## Selected Engine Decision - Native account.move Bridge
 
-The main baseline now uses Native account.move Bridge as the selected agri posting engine. Cybrosys Full Accounting Kit is installed as the Community accounting UI/reporting layer, while OCA accounting modules remain future candidates for isolated evaluation.
+The main baseline now uses Native account.move Bridge as the selected agri posting engine. Cybrosys Full Accounting Kit is installed in the local validation runtime as the Community accounting UI/reporting layer, while OCA accounting modules remain future candidates for isolated evaluation.
 
 The bridge sequence is:
 

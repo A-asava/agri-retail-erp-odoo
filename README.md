@@ -137,7 +137,7 @@ Selected native accounting-engine posting module.
 Covers:
 
 * Native account.move Bridge selected as the controlled accounting engine for the main baseline
-* Cybrosys installed as the Community accounting UI/reporting layer; native account.move remains the agri posting engine; OCA retained as a future evaluation candidate
+* Cybrosys installed in the local validation runtime as the Community accounting UI/reporting layer; native account.move remains the agri posting engine; OCA retained as a future evaluation candidate
 * guarded account.move creation from approved posting plans
 * partner-aware debit and credit line preparation
 * idempotent posting behavior once a move exists
@@ -369,17 +369,19 @@ docs/
   20_accounting_model_setup.md
   21_pos_frontend_professionalization.md
   22_reviewer_remediation_accounting_truth.md
+  23_cybrosys_runtime_evidence_register.md
 
 scripts/
   update_modules.sh
   test_modules.sh
   init_db.sh
   scaffold_check.sh
+  check_cybrosys_runtime.sh
 ```
 
 ## Status
 
-The project is in production-readiness hardening. Milestone 10J installs Cybrosys Full Accounting Kit as the Community accounting UI/reporting layer while preserving the native account.move bridge as the controlled posting engine for agri operational events.
+The project is in production-readiness hardening. Milestone 10J installs Cybrosys Full Accounting Kit in the local validation runtime as the Community accounting UI/reporting layer while preserving the native account.move bridge as the controlled posting engine for agri operational events.
 
 
 
@@ -393,17 +395,19 @@ This design keeps the project honest: it proves the role and login plan while av
 
 Full validation now includes:
 
-    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine,agri_accounting_engine
+    ./scripts/check_cybrosys_runtime.sh
+    ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine
 
 
 ## Accounting engine evaluation
 
-Milestone 10F adds `agri_accounting_engine`, an explicit accounting-engine decision layer. Milestone 10J records the next step in that decision trail: Cybrosys is installed as the Community accounting UI/reporting layer, while native account.move remains the guarded agri posting engine. Finance users can still compare future candidates such as OCA or Enterprise Accounting without changing the core operational posting path.
+Milestone 10F adds `agri_accounting_engine`, an explicit accounting-engine decision layer. Milestone 10J records the next step in that decision trail: Cybrosys is installed in the local validation runtime as the Community accounting UI/reporting layer, while native account.move remains the guarded agri posting engine. Finance users can still compare future candidates such as OCA or Enterprise Accounting without changing the core operational posting path.
 
 The safe default remains bridge events only. Formal `account.move` posting is still guarded until chart-of-accounts, journals, taxes, invoice policy, and the selected accounting engine pass tests.
 
 Full validation now includes:
 
+    ./scripts/check_cybrosys_runtime.sh
     ./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting,agri_demo_access,agri_accounting_engine
 
 ### Milestone 10I: Accounting Model Setup

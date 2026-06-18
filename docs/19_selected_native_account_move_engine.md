@@ -8,11 +8,11 @@ This decision means agri bridge events and posting plans create formal journal e
 
 ## Update after Milestone 10J
 
-Cybrosys Full Accounting Kit was later vendored, attributed, installed, and validated as the Community accounting UI/reporting layer. That does not replace the selected agri posting engine.
+Cybrosys Full Accounting Kit was later vendored, attributed, and installed in the local validation runtime as the Community accounting UI/reporting layer. That does not replace the selected agri posting engine.
 
 Current boundary:
 
-- Cybrosys provides installed Community accounting screens, reports, budget support, assets, bank-statement import, and related accounting tools.
+- Cybrosys provides locally installed Community accounting screens, report menus, budget support, assets, bank-statement import, and related accounting tools; report-by-report production validation remains future work.
 - The agri posting adapter remains `agri_accounting_native_move`.
 - First-party posting still flows through posting rules, posting plans, native account.move preparation, and Odoo's own `move.action_post()` validation.
 - Direct Cybrosys-specific posting behavior is not used by the agri workflow.
@@ -87,7 +87,7 @@ A posting plan can only create a native account.move when all of the following a
 
 ## Public technical explanation
 
-The accounting architecture separates accounting-tool availability from posting authority. Cybrosys is installed as the Community accounting UI/reporting layer, but agri operational events still post through a guarded native `account.move` bridge. This keeps the core sales, mobile money, credit, and POS workflows deterministic while preserving access to richer accounting screens and reports.
+The accounting architecture separates accounting-tool availability from posting authority. Cybrosys is installed in the local validation runtime as the Community accounting UI/reporting layer, but agri operational events still post through a guarded native `account.move` bridge. This keeps the core sales, mobile money, credit, and POS workflows deterministic while preserving access to richer accounting screens and reports.
 
 ## Validation commands
 

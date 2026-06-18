@@ -188,6 +188,7 @@ Accounting engine selection is now tested through `agri_accounting_engine`.
 
 Targeted validation:
 
+    ./scripts/check_cybrosys_runtime.sh
     ./scripts/test_modules.sh agri_accounting_engine
 
 Full custom suite:
@@ -197,7 +198,9 @@ Full custom suite:
 Required coverage:
 
 - Accounting engine candidate records exist.
-- Cybrosys remains a shortlisted candidate, not a hard dependency.
+- Cybrosys Python dependencies are importable inside the local Odoo image.
+- Cybrosys runtime modules are installed in the Odoo module registry.
+- Cybrosys is installed in the local validation runtime as a Community accounting UI/reporting layer, but it is not a first-party agri dependency or posting adapter.
 - Candidates with failed checks cannot be shortlisted or adopted.
 - Candidates with unchecked items cannot be adopted.
 - Only evaluated candidates can become adapter candidates for formal posting.

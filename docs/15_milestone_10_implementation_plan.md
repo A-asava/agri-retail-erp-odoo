@@ -429,7 +429,7 @@ Finish the accounting bridge by selecting the native Odoo `account.move` path as
 Decision:
 
 - Native account.move Bridge is selected for the main baseline.
-- Cybrosys Full Accounting Kit is installed as the Community accounting UI/reporting layer after Milestone 10J.
+- Cybrosys Full Accounting Kit is installed in the local validation runtime as the Community accounting UI/reporting layer after Milestone 10J.
 - OCA accounting modules remain a future community accounting/reporting candidate.
 - The project does not hard-wire any external kit before isolated validation.
 

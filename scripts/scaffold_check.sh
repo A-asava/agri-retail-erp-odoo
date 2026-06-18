@@ -19,6 +19,9 @@ required=(
   "addons/agri_accounting_model_setup/__manifest__.py"
   "docs/01_source_implementation_plan.md"
   "docs/02_testing_strategy.md"
+  "scripts/update_modules.sh"
+  "scripts/test_modules.sh"
+  "scripts/check_cybrosys_runtime.sh"
 )
 
 for item in "${required[@]}"; do

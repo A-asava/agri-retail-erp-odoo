@@ -6,7 +6,7 @@ Milestone 11A review-remediation checkpoint after POS frontend professionalizati
 
 ## Current decision
 
-The project separates accounting-tool availability from posting authority. Cybrosys Full Accounting Kit is now vendored, attributed, installed, and validated as the Community accounting UI/reporting layer. Native account.move remains the selected posting engine for first-party agri accounting events. OCA accounting modules remain future candidates for separate evaluation.
+The project separates accounting-tool availability from posting authority. Cybrosys Full Accounting Kit is now vendored, attributed, and installed in the local validation runtime as the Community accounting UI/reporting layer. Native account.move remains the selected posting engine for first-party agri accounting events. OCA accounting modules remain future candidates for separate evaluation.
 
 ## Reason
 
@@ -840,14 +840,14 @@ Scope:
 - Added `agri.accounting.engine.evaluation` for install, licensing, security, reporting, upgrade, and posting workflow checks.
 - Added adoption guardrails so a failed or unchecked engine cannot be adopted.
 - Added `agri.accounting.adapter.profile` to keep the safe bridge-only default until an engine is adopted.
-- Added a shortlisted Cybrosys evaluation record without making Cybrosys a hard dependency.
+- Added a Cybrosys runtime-availability evidence record without making Cybrosys a first-party agri posting dependency.
 - Added menus under Accounting Foundation > Engine Evaluation.
 - Added tests for candidate records, Cybrosys shortlist status, adoption guardrails, and bridge-only adapter safety.
 - Updated scripts and CI module lists to include `agri_accounting_engine`.
 - Updated README and accounting documentation.
 
 Design Decision:
-- Cybrosys Full Accounting Kit is now installed as an external accounting UI/reporting layer, not as the agri posting adapter.
+- Cybrosys Full Accounting Kit is installed in the local validation runtime as an external accounting UI/reporting layer, not as the agri posting adapter.
 - Reason: a third-party accounting module must pass install, licensing, security, reporting, upgrade, and workflow tests before it becomes the accounting engine.
 - The bridge-event architecture remains stable regardless of the final accounting engine.
 
@@ -894,7 +894,7 @@ Scope:
 
 * Add `agri_accounting_native_move`.
 * Select Native account.move Bridge as the baseline accounting engine.
-* Keep Cybrosys Full Accounting Kit and OCA accounting modules as sandbox candidates only.
+* Keep Cybrosys out of the agri posting path; OCA accounting modules remain sandbox candidates only.
 * Add guarded posting from approved posting plans to real `account.move` records.
 * Link generated account moves back to posting plans and accounting bridge events.
 * Add tests for guarded default behavior, blocked posting, successful posting, and idempotency.
@@ -945,3 +945,63 @@ Validation target:
 * ./scripts/test_modules.sh agri_pos
 * combined custom suite
 
+
+## Milestone 10J - Cybrosys Runtime Availability Evidence
+
+Status: Complete
+
+Scope:
+- Vendored Cybrosys `base_account_budget` and `base_accounting_kit` under `addons/vendor/cybrosys`.
+- Preserved Cybrosys attribution and LGPL-3 licensing in the vendored modules.
+- Added a local Odoo Docker image extension with `openpyxl`, `ofxparse`, and `qifparse==0.5`.
+- Updated the Odoo addon path to include `addons/vendor/cybrosys`.
+- Installed `account_check_printing`, `base_account_budget`, and `base_accounting_kit` in the local validation database.
+- Kept first-party agri posting on the guarded native `account.move` bridge.
+- Did not add a first-party agri dependency on `base_accounting_kit`.
+
+Validation evidence:
+- `docker compose build odoo` completed successfully.
+- `openpyxl`, `ofxparse`, and `qifparse` were verified inside the Odoo container.
+- The Cybrosys install command completed with exit code `0`.
+- `ir_module_module` showed `base_account_budget` and `base_accounting_kit` installed.
+- Focused accounting bridge tests returned `0`.
+- Wider custom suite returned `0`.
+
+Git evidence:
+- Runtime registration commit: `533f0e2 Register Cybrosys accounting engine`
+- Merge commit: `11b9fb1 Merge Cybrosys accounting engine milestone`
+
+Boundary:
+- Cybrosys is available as the Community accounting UI/reporting layer.
+- Cybrosys is not the agri posting adapter.
+- The selected agri posting path remains the native `account.move` / `account.move.line` bridge.
+- Security review, reporting-depth checks, upgrade validation, and direct Cybrosys-specific workflow integration remain separate future validation areas.
+
+## Milestone 11C - Cybrosys Evidence Boundary Hardening
+
+Status: Drop-in prepared
+
+Scope:
+- Hardened the Cybrosys runtime evidence boundary after reviewer feedback.
+- Updated Docker image dependencies to cover all Python dependencies declared by the Cybrosys accounting kit: `openpyxl`, `ofxparse`, and `qifparse==0.5`.
+- Added `scripts/check_cybrosys_runtime.sh` to verify Python imports, Odoo module registry state, and the absence of direct first-party agri dependencies on Cybrosys modules.
+- Updated `scripts/update_modules.sh` so accounting-related first-party updates also update Cybrosys runtime modules first.
+- Updated `scripts/test_modules.sh` so accounting-engine tests update Cybrosys runtime modules while keeping test tags focused on first-party modules.
+- Updated CI to build the local Odoo image before running Odoo tests and to run the Cybrosys runtime boundary check.
+- Aligned Cybrosys candidate and evaluation data so source XML, runtime XML, tests, README, and documentation all tell the same story.
+- Added `docs/23_cybrosys_runtime_evidence_register.md` as the canonical evidence register.
+
+Boundary:
+- Cybrosys is vendored, attributed, and installed in the local validation runtime as a Community accounting UI/reporting layer.
+- Cybrosys is not the agri posting adapter.
+- First-party agri modules must not depend directly on `base_accounting_kit` or `base_account_budget`.
+- The selected agri posting path remains the native `account.move` / `account.move.line` bridge.
+- Security review, report-by-report production validation, upgrade validation, and direct Cybrosys workflow integration remain future validation areas.
+
+Validation target:
+- `bash scripts/scaffold_check.sh`
+- `python3 -m compileall addons/agri_accounting_engine addons/agri_pos`
+- `./scripts/update_modules.sh`
+- `./scripts/check_cybrosys_runtime.sh`
+- `./scripts/test_modules.sh agri_accounting_engine,agri_pos`
+- `./scripts/test_modules.sh agri_core,agri_inventory,agri_sales,agri_payments,agri_pos,agri_reports,agri_workspaces,agri_accounting_engine,agri_accounting_posting,agri_accounting_native_move,agri_accounting_model_setup`

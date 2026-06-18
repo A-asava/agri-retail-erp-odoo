@@ -31,11 +31,11 @@
         <field name="engine_key">cybrosys</field>
         <field name="engine_category">third_party</field>
         <field name="install_strategy">external_addons_path</field>
-        <field name="community_edition_fit">possible</field>
-        <field name="license_review_state">review_required</field>
+        <field name="community_edition_fit">strong</field>
+        <field name="license_review_state">approved_for_internal_use</field>
         <field name="risk_level">medium</field>
-        <field name="dependency_notes">Candidate only until install, licensing, upgrade, and posting workflow tests pass in a separate branch.</field>
-        <field name="accounting_scope">Potential accounting extension for Community Edition, subject to validation.</field>
+        <field name="dependency_notes">Vendored under addons/vendor/cybrosys and installed in the local validation runtime with openpyxl, ofxparse, and qifparse Python dependencies available through the local Odoo image. Used as a Community accounting UI/reporting layer, not as the agri posting adapter.</field>
+        <field name="accounting_scope">Installed Community accounting kit for accounting screens, reports, assets, budgets, bank statement import, and related accounting workflows. Agri posting remains controlled through the native account.move bridge.</field>
     </record>
 
     <record id="agri_accounting_engine_native_account_move" model="agri.accounting.engine.candidate">
@@ -54,15 +54,15 @@
     <record id="agri_accounting_engine_eval_cybrosys" model="agri.accounting.engine.evaluation">
         <field name="candidate_id" ref="agri_accounting_engine_cybrosys"/>
         <field name="company_id" ref="base.main_company"/>
-        <field name="evaluation_stage">shortlisted</field>
-        <field name="installation_result">not_checked</field>
-        <field name="license_result">not_checked</field>
-        <field name="security_result">not_checked</field>
-        <field name="posting_workflow_result">not_checked</field>
-        <field name="reporting_result">not_checked</field>
+        <field name="evaluation_stage">sandbox_install</field>
+        <field name="installation_result">pass</field>
+        <field name="license_result">pass</field>
+        <field name="security_result">warning</field>
+        <field name="posting_workflow_result">warning</field>
+        <field name="reporting_result">warning</field>
         <field name="upgrade_result">not_checked</field>
-        <field name="decision_summary">Shortlisted for sandbox evaluation only. Do not install into production baseline until validated.</field>
-        <field name="next_step">Create an isolated branch, add the external addon path, install the kit, and run the full suite.</field>
+        <field name="decision_summary">Cybrosys Full Accounting Kit was installed successfully in the local Docker/Odoo validation runtime and is available as a Community accounting UI/reporting layer. This does not make Cybrosys the agri posting adapter; formal agri posting remains guarded through the native account.move bridge.</field>
+        <field name="next_step">Keep Cybrosys available for accounting UI/reporting while treating security review, reporting-depth checks, upgrade validation, and any direct Cybrosys-specific posting workflow as separate future validation work.</field>
     </record>
 
     <record id="agri_accounting_adapter_bridge_only_demo" model="agri.accounting.adapter.profile">

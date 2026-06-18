@@ -19,6 +19,7 @@ required=(
   "addons/agri_accounting_model_setup/__manifest__.py"
   "docs/01_source_implementation_plan.md"
   "docs/02_testing_strategy.md"
+  "docs/24_production_readiness_operating_model.md"
   "scripts/update_modules.sh"
   "scripts/test_modules.sh"
   "scripts/check_cybrosys_runtime.sh"

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document records the current production-readiness gaps in the Agri Retail ERP project after the validated review-remediation baseline.
+This document records the current production-readiness gaps in the Agri Retail ERP project after the validated review-remediation baseline. It is paired with `docs/24_production_readiness_operating_model.md`, which defines the release levels, evidence gates, and go/no-go checklists.
 
 The project already has a strong operational ERP foundation: modular Odoo addons, tested domain models, inventory-aware sales, payment-reference tracking, credit ledger logic, POS backend awareness, operational reporting, CI validation, and end-to-end acceptance coverage.
 
@@ -172,11 +172,9 @@ Reason:
 - POS frontend should sit on stable user, inventory, payment, and accounting rules.
 - Deployment should happen after the internal workflows are stable.
 
-## Interview-positioning answer
+## Scope rationale
 
-If asked why the system does not yet have these features, answer:
-
-The current system is a validated operational ERP foundation. I intentionally built the domain model, constraints, workflows, tests, CI, and reporting first. Live payment integrations, full accounting postings, role-specific workspaces, and OWL/POS frontend work are productionization milestones. Adding them after the validated backend foundation reduces risk and gives each integration a stable model to connect to.
+The current system is a validated operational ERP foundation rather than a field-production deployment. The domain model, constraints, workflows, tests, CI, reporting, accounting-boundary checks, and Cybrosys runtime evidence were built before live integrations and deployment hardening so later production work has a stable base to connect to. The detailed production release gates are now maintained in `docs/24_production_readiness_operating_model.md`.
 
 ## Definition of done for production-readiness phase
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document records the review-driven cleanup after Milestone 11A. The reviewer correctly identified that some documentation still described Cybrosys as only a future candidate, while the runtime had already moved ahead in Milestone 10J and installed Cybrosys Full Accounting Kit.
+This document records the review-driven cleanup after Milestone 11A. The reviewer correctly identified that some documentation used outdated candidate-only wording for Cybrosys, while Milestone 10J had already installed Cybrosys Full Accounting Kit in the local validation runtime.
 
 ## Corrected architecture statement
 
@@ -40,7 +40,7 @@ It also removes public-facing scripted interview language from committed documen
 ## Current status after remediation
 
 - Cybrosys Full Accounting Kit is vendored, attributed, and installed.
-- Cybrosys supports the Community accounting UI/reporting layer.
+- Cybrosys supports the Community accounting UI/reporting layer; deep reporting, security, and upgrade validation remain separate future checks.
 - Native account.move remains the formal posting engine for agri events.
 - OCA modules remain future candidates for separate evaluation.
 - POS frontend work remains scoped to operator experience and does not change accounting posting behavior.

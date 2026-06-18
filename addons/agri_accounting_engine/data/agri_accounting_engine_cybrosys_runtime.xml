@@ -4,7 +4,7 @@
         <value eval="{
             'community_edition_fit': 'strong',
             'license_review_state': 'approved_for_internal_use',
-            'dependency_notes': 'Vendored under addons/vendor/cybrosys and installed in Milestone 10J with the qifparse Docker dependency. Used as the Community accounting UI/reporting layer, not as the agri posting adapter.',
+            'dependency_notes': 'Vendored under addons/vendor/cybrosys and installed in the local validation runtime with openpyxl, ofxparse, and qifparse Python dependencies available through the local Odoo image. Used as a Community accounting UI/reporting layer, not as the agri posting adapter.',
             'accounting_scope': 'Installed Community accounting kit for accounting screens, reports, assets, budgets, bank statement import, and related accounting workflows. Agri posting remains controlled through the native account.move bridge.'
         }"/>
     </function>
@@ -12,15 +12,15 @@
     <function model="agri.accounting.engine.evaluation" name="write">
         <value model="agri.accounting.engine.evaluation" eval="[ref('agri_accounting_engine.agri_accounting_engine_eval_cybrosys')]"/>
         <value eval="{
-            'evaluation_stage': 'shortlisted',
+            'evaluation_stage': 'sandbox_install',
             'installation_result': 'pass',
             'license_result': 'pass',
             'security_result': 'warning',
             'posting_workflow_result': 'warning',
-            'reporting_result': 'pass',
-            'upgrade_result': 'warning',
-            'decision_summary': 'Milestone 10J installed and validated Cybrosys Full Accounting Kit as the Community accounting UI/reporting layer. It is intentionally not the agri posting adapter; formal agri posting remains guarded through the native account.move bridge.',
-            'next_step': 'Keep Cybrosys available for accounting UI/reporting while validating POS-to-accounting events through the native account.move bridge before enabling broader accounting automation.'
+            'reporting_result': 'warning',
+            'upgrade_result': 'not_checked',
+            'decision_summary': 'Cybrosys Full Accounting Kit was installed successfully in the local Docker/Odoo validation runtime and is available as a Community accounting UI/reporting layer. This does not make Cybrosys the agri posting adapter; formal agri posting remains guarded through the native account.move bridge.',
+            'next_step': 'Keep Cybrosys available for accounting UI/reporting while treating security review, reporting-depth checks, upgrade validation, and any direct Cybrosys-specific posting workflow as separate future validation work.'
         }"/>
     </function>
 </odoo>

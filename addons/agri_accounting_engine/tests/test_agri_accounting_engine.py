@@ -1,4 +1,5 @@
 from uuid import uuid4
+import importlib.util
 
 from odoo.exceptions import ValidationError
 from odoo.tests.common import TransactionCase
@@ -17,17 +18,48 @@ class TestAgriAccountingEngine(TransactionCase):
         self.assertEqual(oca.community_edition_fit, "strong")
         self.assertEqual(native.install_strategy, "native_dependency")
 
-    def test_demo_evaluation_records_cybrosys_runtime_boundary(self):
+    def test_cybrosys_runtime_record_matches_installed_module_boundary(self):
         evaluation = self.env.ref("agri_accounting_engine.agri_accounting_engine_eval_cybrosys")
+        cybrosys = evaluation.candidate_id
 
-        self.assertEqual(evaluation.candidate_id.engine_key, "cybrosys")
-        self.assertEqual(evaluation.evaluation_stage, "shortlisted")
-        self.assertEqual(evaluation.decision_state, "shortlisted")
+        self.assertEqual(cybrosys.engine_key, "cybrosys")
+        self.assertEqual(evaluation.evaluation_stage, "sandbox_install")
+        self.assertEqual(evaluation.decision_state, "under_review")
+
+        module_names = {"account_check_printing", "base_account_budget", "base_accounting_kit"}
+        modules = self.env["ir.module.module"].search([("name", "in", list(module_names))])
+        installed_modules = {module.name for module in modules if module.state == "installed"}
+
+        self.assertEqual(module_names, installed_modules)
+
         self.assertEqual(evaluation.installation_result, "pass")
         self.assertEqual(evaluation.license_result, "pass")
-        self.assertEqual(evaluation.reporting_result, "pass")
-        self.assertNotEqual(evaluation.posting_workflow_result, "not_checked")
-        self.assertIn("not the agri posting adapter", (evaluation.decision_summary or "").lower())
+        self.assertEqual(evaluation.security_result, "warning")
+        self.assertEqual(evaluation.posting_workflow_result, "warning")
+        self.assertEqual(evaluation.reporting_result, "warning")
+        self.assertEqual(evaluation.upgrade_result, "not_checked")
+
+        self.assertIn("does not make Cybrosys the agri posting adapter", evaluation.decision_summary)
+        self.assertIn("native account.move bridge", evaluation.decision_summary)
+
+    def test_cybrosys_python_dependencies_are_available(self):
+        for module_name in ("openpyxl", "ofxparse", "qifparse"):
+            self.assertIsNotNone(
+                importlib.util.find_spec(module_name),
+                "%s must be available for the Cybrosys accounting runtime" % module_name,
+            )
+
+    def test_first_party_agri_modules_do_not_depend_directly_on_cybrosys(self):
+        agri_modules = self.env["ir.module.module"].search([("name", "like", "agri_%")])
+        dependencies = self.env["ir.module.module.dependency"].search([
+            ("module_id", "in", agri_modules.ids),
+            ("name", "in", ["base_account_budget", "base_accounting_kit"]),
+        ])
+
+        self.assertFalse(
+            dependencies,
+            "First-party agri modules must not depend directly on Cybrosys modules.",
+        )
 
     def test_evaluation_rejects_adoption_when_items_are_not_checked(self):
         candidate = self.env.ref("agri_accounting_engine.agri_accounting_engine_oca")
@@ -38,7 +70,7 @@ class TestAgriAccountingEngine(TransactionCase):
             "license_result": "pass",
             "security_result": "pass",
             "posting_workflow_result": "not_checked",
-            "reporting_result": "pass",
+            "reporting_result": "warning",
             "upgrade_result": "pass",
         })
 

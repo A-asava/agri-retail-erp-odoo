@@ -20,7 +20,7 @@ Agri sales / payments / credit workflows
         -> native Odoo account.move / account.move.line
 ```
 
-Cybrosys Full Accounting Kit is now vendored, attributed, installed, and validated as the Community accounting UI/reporting layer. It is available through `addons/vendor/cybrosys` and supported by the custom Odoo Docker image that installs `qifparse`.
+Cybrosys Full Accounting Kit is now vendored, attributed, and installed in the local validation runtime as the Community accounting UI/reporting layer. It is available through `addons/vendor/cybrosys` and supported by the custom Odoo Docker image that installs `openpyxl`, `ofxparse`, and `qifparse`.
 
 The agri posting adapter is still the native `account.move` bridge. First-party agri modules do not delegate sales, mobile payment, credit, or POS posting to Cybrosys-specific posting APIs. This keeps operational posting deterministic and testable while allowing the Odoo instance to use the Cybrosys accounting screens and reports.
 
@@ -57,13 +57,13 @@ Risks:
 
 ### 3. Cybrosys Full Accounting Kit
 
-Milestone 10J moved Cybrosys from a purely shortlisted candidate to an installed external accounting layer.
+Milestone 10J moved Cybrosys from a purely shortlisted candidate to a locally installed external accounting layer, while leaving it outside the agri posting path.
 
 Confirmed role:
 
 - Third-party accounting UI/reporting layer for Odoo Community.
 - Vendored under `addons/vendor/cybrosys` with original attribution and LGPL-3 licensing intact.
-- Supported by the local Docker image dependency `qifparse==0.5`.
+- Supported by the local Docker image dependencies `openpyxl`, `ofxparse`, and `qifparse==0.5`.
 - Installed together with `base_account_budget`, `base_accounting_kit`, and `account_check_printing`.
 
 Boundary:
@@ -129,7 +129,7 @@ Future mode for a third-party or Enterprise/OCA-driven accounting engine. This i
 Milestone 10J completed the Cybrosys runtime check:
 
 - added Cybrosys modules under `addons/vendor/cybrosys`;
-- added a reproducible local Odoo Docker image with `qifparse==0.5`;
+- added a reproducible local Odoo Docker image with `openpyxl`, `ofxparse`, and `qifparse==0.5`;
 - installed `account_check_printing`, `base_account_budget`, and `base_accounting_kit`;
 - confirmed the native accounting models remain available;
 - ran the accounting bridge tests and wider custom suite successfully.

@@ -4,7 +4,7 @@ USER root
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends python3-pip \
-    && python3 -m pip install --break-system-packages --no-cache-dir qifparse==0.5 \
+    && python3 -m pip install --break-system-packages --no-cache-dir openpyxl ofxparse qifparse==0.5 \
     && rm -rf /var/lib/apt/lists/*
 
 USER odoo

@@ -6,7 +6,7 @@ Planned implementation drop-in.
 
 ## Purpose
 
-Milestone 11A professionalizes the Agri Retail POS frontend contract without changing the accounting bridge. The accounting baseline now has two separate layers: Cybrosys Full Accounting Kit is installed as the Community accounting UI/reporting layer, while agri operational posting remains guarded through the native account.move bridge. POS frontend work should now focus on the operator experience at the duka counter.
+Milestone 11A professionalizes the Agri Retail POS frontend contract without changing the accounting bridge. The accounting baseline now has two separate layers: Cybrosys Full Accounting Kit is installed in the local validation runtime as the Community accounting UI/reporting layer, while agri operational posting remains guarded through the native account.move bridge. POS frontend work should now focus on the operator experience at the duka counter.
 
 ## Scope
 

@@ -201,7 +201,7 @@ The project now includes an accounting engine evaluation layer instead of blindl
 
 This is important because formal accounting affects invoices, receivables, journals, mobile-money reconciliation, taxes, reporting, auditability, and upgrade safety.
 
-The implementation demonstrates that Cybrosys Full Accounting Kit was evaluated before runtime use. It is installed as the Community accounting UI/reporting layer, while native account.move remains the controlled agri posting engine. The same evaluation path also supports future review of Odoo Enterprise Accounting and OCA accounting modules.
+The implementation demonstrates that Cybrosys Full Accounting Kit passed local runtime installation checks before being documented as available. It is installed in the local validation runtime as the Community accounting UI/reporting layer, while native account.move remains the controlled agri posting engine. The same evaluation path also supports future review of Odoo Enterprise Accounting and OCA accounting modules.
 
 Interview framing:
 
@@ -212,7 +212,7 @@ Milestone 10G demonstrates disciplined accounting design. Instead of posting jou
 
 ## Accounting Engine Selection Portfolio Note
 
-Native account.move Bridge selection demonstrates that the project separates accounting UI/reporting tools from posting authority. The system can run Cybrosys for Community accounting screens and reports, while the first-party agri workflow posts through a controlled, testable native account.move path.
+Native account.move Bridge selection demonstrates that the project separates accounting UI/reporting tools from posting authority. The system can load Cybrosys for Community accounting screens and reports, while the first-party agri workflow posts through a controlled, testable native account.move path.
 
 This is the public technical narrative: external accounting tools can extend the runtime, while the core agri workflow has a validated bridge from operational events to real Odoo accounting moves.
 

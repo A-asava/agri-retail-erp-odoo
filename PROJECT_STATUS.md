@@ -977,10 +977,10 @@ Validation target:
 Status: Complete
 
 Scope:
-- Vendored Cybrosys `base_account_budget` and `base_accounting_kit` under `addons/vendor/cybrosys`.
+- Vendored Cybrosys `base_account_budget` and `base_accounting_kit` under `vendor_addons/cybrosys`.
 - Preserved Cybrosys attribution and LGPL-3 licensing in the vendored modules.
 - Added a local Odoo Docker image extension with `qifparse==0.5`.
-- Updated the Odoo addon path to include `addons/vendor/cybrosys`.
+- Updated the Odoo addon path to include `vendor_addons/cybrosys`.
 - Installed `account_check_printing`, `base_account_budget`, and `base_accounting_kit` in the local validation database.
 - Kept first-party agri posting on the guarded native `account.move` bridge.
 - Did not add a first-party agri dependency on `base_accounting_kit`.
@@ -1002,3 +1002,31 @@ Boundary:
 - Cybrosys is not the agri posting adapter.
 - The selected agri posting path remains the native `account.move` / `account.move.line` bridge.
 - Security review, reporting-depth checks, upgrade validation, and direct Cybrosys-specific workflow integration remain separate future validation areas.
+
+## Post-v0.19.4 Fix - Cybrosys Vendor Addon Asset Path Isolation
+
+Status: Locally validated
+
+Scope:
+- Moved Cybrosys modules from `addons/vendor/cybrosys` to `vendor_addons/cybrosys`.
+- Updated `config/odoo.conf` to use `/mnt/vendor-addons/cybrosys`.
+- Updated `docker-compose.yml` to mount `./vendor_addons/cybrosys:/mnt/vendor-addons/cybrosys`.
+- Preserved Cybrosys runtime availability and accounting boundary semantics.
+- Removed the `/mnt/extra-addons/vendor` path that caused Odoo/Bootstrap Sass import resolution to look for `/mnt/extra-addons/vendor/rfs`.
+- Added `docs/25_cybrosys_vendor_asset_path_fix.md` to record the root cause, fix, and validation rule.
+
+Validation evidence from local run:
+- Odoo service recreated with `agri-retail-erp-odoo:18.0-local`.
+- Generated backend CSS asset no longer contains `css error`, `vendor/rfs`, or `File to import`.
+- `./scripts/update_modules.sh` returned `0`.
+- `./scripts/check_cybrosys_runtime.sh` returned `0`.
+- `bash scripts/scaffold_check.sh` returned `0`.
+- `python3 -m compileall addons/agri_accounting_engine addons/agri_pos` returned `0`.
+- `./scripts/test_modules.sh agri_accounting_engine,agri_pos` returned `0`.
+
+Boundary:
+- This is a vendor-path and documentation alignment fix, not a change to first-party agri posting behavior.
+- Cybrosys remains available as a Community accounting UI/reporting layer.
+- Native `account.move` remains the selected agri posting authority.
+- Security, reporting-depth, direct workflow integration, and upgrade checks remain future production-readiness gates.
+

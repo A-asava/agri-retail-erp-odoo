@@ -31,6 +31,7 @@ services:
       - agri_retail_erp_odoo_data:/var/lib/odoo
       - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
       - ./addons:/mnt/extra-addons
+      - ./vendor_addons/cybrosys:/mnt/vendor-addons/cybrosys
       - ./logs:/var/log/odoo
     environment:
       HOST: db

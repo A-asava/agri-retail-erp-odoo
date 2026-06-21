@@ -11,7 +11,7 @@ The accurate architecture is:
 ```text
 Cybrosys Full Accounting Kit
         -> installed Community accounting UI/reporting layer
-        -> available through addons/vendor/cybrosys
+        -> available through vendor_addons/cybrosys
         -> supported by Docker qifparse dependency
 
 Agri accounting bridge
@@ -58,3 +58,8 @@ python3 -m compileall addons/agri_accounting_engine addons/agri_pos
 ```
 
 The milestone is complete when those commands pass and the branch is merged cleanly into `main`.
+
+
+## Post-remediation asset path note
+
+A later vendor path isolation fix moved Cybrosys from `addons/vendor/cybrosys` to `vendor_addons/cybrosys` and mounted it at `/mnt/vendor-addons/cybrosys`. This preserves the accounting evidence boundary while avoiding an Odoo backend asset compilation conflict where Bootstrap's `vendor/rfs` Sass import could be resolved against `/mnt/extra-addons/vendor/rfs`.

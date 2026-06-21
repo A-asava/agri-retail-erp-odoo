@@ -14,9 +14,9 @@ The selected agri posting path remains the guarded native `account.move` / `acco
 
 | Area | Expected evidence | Status |
 | --- | --- | --- |
-| Vendor isolation | Cybrosys modules live under `addons/vendor/cybrosys` | Complete |
+| Vendor isolation | Cybrosys modules live under `vendor_addons/cybrosys` | Complete |
 | Attribution | Original Cybrosys copyright/LGPL headers remain intact | Complete |
-| Addon path | `config/odoo.conf` includes `/mnt/extra-addons/vendor/cybrosys` | Complete |
+| Addon path | `config/odoo.conf` includes `/mnt/vendor-addons/cybrosys` | Complete |
 | Docker dependencies | Local Odoo image installs `openpyxl`, `ofxparse`, and `qifparse==0.5` | Complete |
 | Runtime installation | `account_check_printing`, `base_account_budget`, and `base_accounting_kit` install in the validation database | Complete |
 | Agri dependency boundary | First-party `agri_*` manifests do not depend directly on `base_accounting_kit` | Complete |
@@ -25,6 +25,11 @@ The selected agri posting path remains the guarded native `account.move` / `acco
 | Reporting-depth validation | Separate report-by-report validation required before marking pass | Warning |
 | Upgrade validation | Not checked |
 | Direct Cybrosys workflow integration | Future milestone only | Warning |
+
+
+## Vendor path isolation update
+
+Cybrosys modules are intentionally stored under `vendor_addons/cybrosys`, not under `addons/vendor/cybrosys`. This prevents a top-level `vendor` directory inside `/mnt/extra-addons` from shadowing Bootstrap/Odoo Sass imports such as `vendor/rfs` during backend asset compilation. See `docs/25_cybrosys_vendor_asset_path_fix.md` for the remediation details.
 
 ## Validation command
 

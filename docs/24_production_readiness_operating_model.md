@@ -124,7 +124,7 @@ Current R5 gaps:
 | Reporting | Locally validated | `agri_reports` tests and drill-downs | Production dashboards, alerts, and scheduled reports |
 | Workspaces | Locally validated | `agri_workspaces` module | Role-specific record rules and real user provisioning |
 | Accounting bridge | Locally validated | posting, native move, model setup tests | Fiscal review, chart mapping, tax, statement reconciliation |
-| Cybrosys accounting kit | Sandbox-installed / locally validated runtime availability | Docker dependency install, Odoo registry check, boundary tests | Security review, report-depth validation, upgrade rehearsal |
+| Cybrosys accounting kit | Sandbox-installed / locally validated runtime availability | Docker dependency install, Odoo registry check, boundary tests, isolated `vendor_addons/cybrosys` path | Security review, report-depth validation, upgrade rehearsal |
 | CI | Locally and workflow-defined | GitHub workflow, Docker-backed scripts | Confirm latest hosted CI run is green |
 | Deployment | Not production-ready | Docker Compose local setup | Production deployment runbook, backups, SSL, monitoring |
 | Observability | Partial | Logs and operational reports | Alerts, health checks, incident workflows |

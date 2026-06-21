@@ -4,7 +4,7 @@
         <value eval="{
             'community_edition_fit': 'strong',
             'license_review_state': 'approved_for_internal_use',
-            'dependency_notes': 'Vendored under addons/vendor/cybrosys and installed in the local validation runtime with openpyxl, ofxparse, and qifparse Python dependencies available through the local Odoo image. Used as a Community accounting UI/reporting layer, not as the agri posting adapter.',
+            'dependency_notes': 'Vendored under vendor_addons/cybrosys and installed in the local validation runtime with openpyxl, ofxparse, and qifparse Python dependencies available through the local Odoo image. Used as a Community accounting UI/reporting layer, not as the agri posting adapter.',
             'accounting_scope': 'Installed Community accounting kit for accounting screens, reports, assets, budgets, bank statement import, and related accounting workflows. Agri posting remains controlled through the native account.move bridge.'
         }"/>
     </function>

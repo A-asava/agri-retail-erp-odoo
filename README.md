@@ -351,7 +351,11 @@ addons/
   agri_accounting_posting/
   agri_accounting_native_move/
   agri_accounting_model_setup/
-  vendor/cybrosys/
+
+vendor_addons/
+  cybrosys/
+    base_account_budget/
+    base_accounting_kit/
 
 docs/
   00_project_charter.md
@@ -379,6 +383,7 @@ docs/
   22_reviewer_remediation_accounting_truth.md
   23_cybrosys_runtime_evidence_register.md
   24_production_readiness_operating_model.md
+  25_cybrosys_vendor_asset_path_fix.md
 
 scripts/
   update_modules.sh
@@ -392,10 +397,13 @@ scripts/
 
 The project is in production-readiness hardening. Milestone 10J installs Cybrosys Full Accounting Kit as the Community accounting UI/reporting layer while preserving the native account.move bridge as the controlled posting engine for agri operational events.
 
-The current documentation baseline includes two explicit governance documents:
+Cybrosys third-party modules are isolated under `vendor_addons/cybrosys` and mounted at `/mnt/vendor-addons/cybrosys`. They are intentionally kept outside `/mnt/extra-addons/vendor` so Odoo's backend Sass compiler does not confuse Bootstrap's internal `vendor/rfs` import with a project vendor folder.
+
+The current documentation baseline includes three explicit governance and remediation documents:
 
 * `docs/23_cybrosys_runtime_evidence_register.md` for accounting-tool evidence and forbidden overclaims.
 * `docs/24_production_readiness_operating_model.md` for R0-R5 release levels, production gates, and go/no-go criteria.
+* `docs/25_cybrosys_vendor_asset_path_fix.md` for the Cybrosys vendor path isolation fix that prevents Odoo/Bootstrap Sass `vendor/rfs` resolution conflicts.
 
 
 

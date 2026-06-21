@@ -20,7 +20,9 @@ Agri sales / payments / credit workflows
         -> native Odoo account.move / account.move.line
 ```
 
-Cybrosys Full Accounting Kit is now vendored, attributed, and installed in the local validation runtime as the Community accounting UI/reporting layer. It is available through `addons/vendor/cybrosys` and supported by the custom Odoo Docker image that installs `openpyxl`, `ofxparse`, and `qifparse`.
+Cybrosys Full Accounting Kit is now vendored, attributed, and installed in the local validation runtime as the Community accounting UI/reporting layer. It is available through `vendor_addons/cybrosys` and supported by the custom Odoo Docker image that installs `openpyxl`, `ofxparse`, and `qifparse`.
+
+Vendor path note: Cybrosys is kept under `vendor_addons/cybrosys` and mounted separately at `/mnt/vendor-addons/cybrosys`. It must not live under `addons/vendor/cybrosys`, because a top-level `vendor` folder inside `/mnt/extra-addons` can interfere with Odoo/Bootstrap Sass imports such as `vendor/rfs` during backend asset compilation.
 
 The agri posting adapter is still the native `account.move` bridge. First-party agri modules do not delegate sales, mobile payment, credit, or POS posting to Cybrosys-specific posting APIs. This keeps operational posting deterministic and testable while allowing the Odoo instance to use the Cybrosys accounting screens and reports.
 
@@ -62,7 +64,7 @@ Milestone 10J moved Cybrosys from a purely shortlisted candidate to a locally in
 Confirmed role:
 
 - Third-party accounting UI/reporting layer for Odoo Community.
-- Vendored under `addons/vendor/cybrosys` with original attribution and LGPL-3 licensing intact.
+- Vendored under `vendor_addons/cybrosys` with original attribution and LGPL-3 licensing intact.
 - Supported by the local Docker image dependencies `openpyxl`, `ofxparse`, and `qifparse==0.5`.
 - Installed together with `base_account_budget`, `base_accounting_kit`, and `account_check_printing`.
 
@@ -128,7 +130,7 @@ Future mode for a third-party or Enterprise/OCA-driven accounting engine. This i
 
 Milestone 10J completed the Cybrosys runtime check:
 
-- added Cybrosys modules under `addons/vendor/cybrosys`;
+- added Cybrosys modules under `vendor_addons/cybrosys`;
 - added a reproducible local Odoo Docker image with `openpyxl`, `ofxparse`, and `qifparse==0.5`;
 - installed `account_check_printing`, `base_account_budget`, and `base_accounting_kit`;
 - confirmed the native accounting models remain available;
